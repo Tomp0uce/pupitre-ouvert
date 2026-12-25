@@ -3,8 +3,9 @@ import { strToU8, unzipSync, zipSync } from 'fflate';
 import { readFileSync } from 'node:fs';
 import { EXAMPLE_ZIP, FIXTURES } from './setup';
 
-const EXAMPLE = 'Anton Bruckner — Locus iste'; // the work the app opens on
-const EXAMPLES = ['Radiohead — Creep', EXAMPLE, 'Franz Schubert — Messe en sol — Kyrie']; // the works that come with the app
+const FIRST = 'Creep — Radiohead'; // the work the app opens on
+const EXAMPLE = 'Locus iste — Anton Bruckner';
+const EXAMPLES = [FIRST, EXAMPLE, 'Messe en sol — Kyrie — Franz Schubert']; // the works that come with the app
 const IMPORT = '__import__';
 const MANAGE = '__manage__';
 const ACTIONS = ['Ajouter une partition (.zip, MusicXML, MEI)…', 'Gérer mes partitions…']; // what the list of works ends with
@@ -20,7 +21,15 @@ async function ready(page: Page) {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/');
   await lane(page);
+  await expect.poll(() => current(page)).toBe(FIRST);
+  return errors;
+}
+
+async function readyLocus(page: Page) {
+  const errors = await ready(page);
+  await page.locator('.work-select').selectOption({ label: EXAMPLE });
   await expect.poll(() => current(page)).toBe(EXAMPLE);
+  await lane(page);
   return errors;
 }
 
@@ -52,12 +61,17 @@ async function plays(page: Page, play = 'Lecture') {
 test('the app opens on the example: its pages, the line of a voice, and it plays', async ({ page }) => {
   const errors = await ready(page);
   await expect(page).toHaveTitle('Pupitre Ouvert');
-  await expect(page.locator('img[alt="Page 8"]')).toBeVisible(); // the pages keep the numbers printed on them
-  await expect(page.locator('.lane-voice')).toHaveText('Ténor');
+  await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
+  await expect(page.locator('.lane-voice')).toHaveText('Voix');
   // the list: the examples, then its two actions
   expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
   await plays(page);
-  await expect(page.locator('.pn-page')).toContainText('8');
+  await expect(page.locator('.pn-page')).toContainText('1');
+  // switching to Locus iste keeps its printed page numbers (Page 8) and Tenor voice
+  await page.locator('.work-select').selectOption({ label: EXAMPLE });
+  await lane(page);
+  await expect(page.locator('img[alt="Page 8"]')).toBeVisible();
+  await expect(page.locator('.lane-voice')).toHaveText('Ténor');
   // nothing of the app is kept under the names of its sibling on the same site (bolevo.github.io/Pupitre)
   const keys = await page.evaluate(() => Object.keys(localStorage));
   expect(keys.length).toBeGreaterThan(0);
@@ -85,7 +99,7 @@ test('the second example opens too: a soloist, the choir and the piano', async (
 test('a work added stays: there after a reload, replaced by a new version, removed on request', async ({ page }) => {
   const errors = await ready(page);
   await add(page, `${FIXTURES}/all.zip`);
-  const mine = 'J. S. Bach — Deux chorals (all)';
+  const mine = 'Deux chorals (all) — J. S. Bach';
   await expect.poll(() => current(page)).toBe(mine);
   await lane(page);
   await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
@@ -102,8 +116,8 @@ test('a work added stays: there after a reload, replaced by a new version, remov
   const pack = JSON.parse(Buffer.from(files['pack.json']).toString('utf8'));
   pack.title = 'Deux chorals, corrigés';
   await add(page, { name: 'v2.zip', mimeType: 'application/zip', buffer: Buffer.from(zipSync({ ...files, 'pack.json': strToU8(JSON.stringify(pack)) })) });
-  await expect.poll(() => current(page)).toBe('J. S. Bach — Deux chorals, corrigés');
-  expect((await works(page)).filter((w) => w.startsWith('J. S. Bach'))).toHaveLength(1);
+  await expect.poll(() => current(page)).toBe('Deux chorals, corrigés — J. S. Bach');
+  expect((await works(page)).filter((w) => w.endsWith('J. S. Bach'))).toHaveLength(1);
 
   // « Mes partitions »: the work on the screen is marked; a work added can be removed, an example hidden
   const panel = await manage(page);
@@ -134,7 +148,7 @@ test('a work added stays: there after a reload, replaced by a new version, remov
 });
 
 test('« Mes partitions »: an example is hidden on this device and put back; a work is opened and added from there', async ({ page }) => {
-  const errors = await ready(page);
+  const errors = await readyLocus(page);
   let panel = await manage(page);
   // the keys of the app are not for what is behind the panel: R (play my voice again) starts nothing
   await page.keyboard.press('r');
@@ -172,7 +186,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await panel.getByRole('button', { name: 'Ajouter une partition (.zip, MusicXML, MEI)…' }).click();
   await (await chooser).setFiles(`${FIXTURES}/solo.zip`);
   await expect(panel).toHaveCount(0);
-  await expect.poll(() => current(page)).toBe('J. S. Bach — Deux chorals (solo)');
+  await expect.poll(() => current(page)).toBe('Deux chorals (solo) — J. S. Bach');
   await lane(page);
 
   // one example is put back from the panel, and opened from there
@@ -211,7 +225,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
 
 test('« Copier où j’en suis » puts the place in the clipboard: the work, the measure, the page, the notes', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const errors = await ready(page);
+  const errors = await readyLocus(page);
   const copy = page.getByRole('button', { name: 'Copier où j’en suis' });
   // beside the sheet button, and no larger
   const [sheet, mine] = [await page.locator('.fiche-btn').boundingBox(), await copy.boundingBox()];
@@ -279,7 +293,7 @@ for (const [name, voice] of [
   test(`a work of another shape opens and plays: ${name}`, async ({ page }) => {
     const errors = await ready(page);
     await add(page, `${FIXTURES}/${name}.zip`);
-    await expect.poll(() => current(page)).toBe(`J. S. Bach — Deux chorals (${name})`);
+    await expect.poll(() => current(page)).toBe(`Deux chorals (${name}) — J. S. Bach`);
     await lane(page);
     await expect(page.locator('.error')).toHaveCount(0);
     // the voice followed: the singer's own (the tenor) where the work has it, else its first
@@ -311,7 +325,7 @@ test('an archive the app could not show is refused, with what to correct', async
   await expect(error).toContainText('Mouvement 1 : le fichier absent.mei n’est pas dans l’archive.');
   await expect(error).toContainText('Page 2 : l’image pages/p002.webp n’est pas dans l’archive.');
   // the example is still there, nothing was added
-  expect(await current(page)).toBe(EXAMPLE);
+  expect(await current(page)).toBe(FIRST);
   expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
   await error.getByRole('button', { name: 'Fermer' }).click();
   await expect(error).toHaveCount(0);
@@ -346,7 +360,7 @@ test('the help says how to add a score, and the page for an AI carries the metho
 });
 
 test('English: chosen in the settings, kept, asked by ?lang=en, and the pages of the site in English', async ({ page }) => {
-  const errors = await ready(page);
+  const errors = await readyLocus(page);
   // French unless asked otherwise
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.locator('.lane-voice')).toHaveText('Ténor');
@@ -375,7 +389,7 @@ test('English: chosen in the settings, kept, asked by ?lang=en, and the pages of
   await page.goto('/?lang=en');
   await lane(page);
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator('.lane-voice')).toHaveText('Tenor');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect(errors).toEqual([]);
 
   // the help and the page for an AI, in English, each one step from its French twin

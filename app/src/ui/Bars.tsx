@@ -41,7 +41,7 @@ export function TopBar() {
           {/* no work on the screen: the list shows its name, and its two actions can be chosen */}
           {!w && <option value="">{tt('Mes partitions')}</option>}
           {works.value.map((x) => (
-            <option value={x.id}>{x.composer ? `${x.composer} — ${x.title}` : x.title}</option>
+            <option value={x.id}>{x.composer ? `${x.title} — ${x.composer}` : x.title}</option>
           ))}
           <hr />
           <option value={IMPORT}>{tt('Ajouter une partition (.zip, MusicXML, MEI)…')}</option>

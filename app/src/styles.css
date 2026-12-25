@@ -567,23 +567,47 @@ button:disabled {
 @media (max-width: 720px), (orientation: landscape) and (max-height: 500px), (orientation: landscape) and (max-height: 760px) and (hover: none), (hover: none) and (max-aspect-ratio: 9/16) {
   .topbar {
     flex-wrap: wrap;
-    gap: 6px 10px;
-    padding: 6px 10px;
+    gap: 6px;
+    padding: 6px 8px;
     padding-top: calc(6px + var(--safe-top));
   }
   .mv-row {
+    order: 2;
+    width: auto;
+    flex: none;
+    gap: 4px;
+  }
+  .mv-row:has(.movements) {
     order: 3;
     width: 100%;
   }
   .topbar .title {
-    flex: 1;
+    flex: 1 1 95px;
     min-width: 0;
   }
   .work-select {
     width: 100%;
+    padding: 6px 6px;
+    font-size: 14px;
   }
+  .metro,
   .end-mode {
     margin-left: 0;
+  }
+  .metro > button {
+    padding: 0 6px;
+  }
+  .metro-more {
+    padding: 0 4px;
+  }
+  .end-mode button {
+    padding: 0 7px;
+  }
+  .topbar .fiche-btn,
+  .topbar .where-btn {
+    width: 36px;
+    height: 40px;
+    padding: 0;
   }
   /* touch targets: at least 40 px */
   .metro,
