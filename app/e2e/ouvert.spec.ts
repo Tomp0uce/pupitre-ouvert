@@ -283,13 +283,13 @@ for (const [name, voice] of [
     await expect(page.locator('.error')).toHaveCount(0);
     // the voice followed: the singer's own (the tenor) where the work has it, else its first
     await expect(page.locator('.lane-voice')).toHaveText(voice);
-    await expect(page.locator('.engraved-sheet svg')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.engraved-sheet > svg')).toBeVisible({ timeout: 15_000 });
     await plays(page);
     if (name === 'solo') {
       // the app started on a work without pages: the pages of the next work opened are shown
       await page.reload();
       await lane(page);
-      await expect(page.locator('.engraved-sheet svg')).toBeVisible({ timeout: 15_000 });
+      await expect(page.locator('.engraved-sheet > svg')).toBeVisible({ timeout: 15_000 });
       await page.locator('.work-select').selectOption({ label: EXAMPLE });
       await expect(page.locator('img[alt="Page 8"]')).toBeVisible();
     }
@@ -442,6 +442,6 @@ test('importing a MusicXML score directly renders the engraved score and lane', 
   await expect.poll(() => current(page)).toBe('Mélodie Test');
   await lane(page);
   await expect(page.locator('.lane-voice')).toHaveText('Flûte');
-  await expect(page.locator('.engraved-sheet svg')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.engraved-sheet > svg')).toBeVisible({ timeout: 15_000 });
   expect(errors).toEqual([]);
 });

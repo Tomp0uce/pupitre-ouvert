@@ -33,7 +33,8 @@ self.onmessage = async (e: MessageEvent<Req>) => {
       const loaded = tk!.loadData(req.data);
       if (!loaded) throw new Error('Verovio could not parse the score');
       const mei = tk!.getMEI();
-      const timemap = JSON.parse(tk!.renderToTimemap({ includeMeasures: true }));
+      const rawTimemap = tk!.renderToTimemap({ includeMeasures: true });
+      const timemap = typeof rawTimemap === 'string' ? JSON.parse(rawTimemap) : rawTimemap;
       postMessage({ id: req.id, ok: true, mei, timemap });
     } else if (req.kind === 'page') {
       const symbols = /[\uE000-\uF8FF]/.test(req.mei.replace(/<tempo\b[\s\S]*?<\/tempo>/g, ''));
