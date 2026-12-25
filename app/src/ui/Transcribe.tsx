@@ -49,7 +49,12 @@ export function TranscribePicker() {
   const canSuggestOctave = !!range && !!target.range && range.suggestedOctave !== cfg.octave && (outCount > 0 || range.extreme > 0);
 
   const pillLabel = active ? tt(target.shortLabel) : tt('Transcrire');
-  const octBadge = cfg.octave !== 0 ? `${cfg.octave > 0 ? '+' : ''}${cfg.octave} oct` : '';
+  const octBadge = cfg.octave !== 0 ? `${cfg.octave > 0 ? '+' : ''}${cfg.octave}` : '';
+  const focusSelectedTarget = () => {
+    window.requestAnimationFrame(() => {
+      popRef.current?.querySelector<HTMLElement>('.tr-choice[aria-checked="true"]')?.focus();
+    });
+  };
   const ariaParts = [
     active ? tt('Transcription : {inst}', { inst: tt(target.label) }) : tt('Transcrire pour un instrument'),
     octBadge,
@@ -97,14 +102,35 @@ export function TranscribePicker() {
       </button>
 
       {open && (
-        <div class="tr-pop" ref={popRef} role="dialog" aria-label={tt('Transcription instrumentale')}>
+        <div
+          class="tr-pop"
+          ref={popRef}
+          role="dialog"
+          aria-labelledby="tr-title"
+          onFocusOut={(e) => {
+            const next = e.relatedTarget as Node | null;
+            if (next && !box.current?.contains(next)) setOpen(false);
+          }}
+        >
           <div class="tr-head">
-            <span class="tr-title">{tt('Transcription')}</span>
-            {active && (
-              <button type="button" class="tr-reset" onClick={resetTranscribe}>
-                {tt('Réinitialiser')}
+            <h2 id="tr-title" class="tr-title">{tt('Transcription')}</h2>
+            <div class="tr-head-acts">
+              {active && (
+                <button
+                  type="button"
+                  class="tr-reset"
+                  onClick={() => {
+                    resetTranscribe();
+                    focusSelectedTarget();
+                  }}
+                >
+                  {tt('Réinitialiser')}
+                </button>
+              )}
+              <button type="button" class="tr-close" aria-label={tt('Fermer')} onClick={() => setOpen(false)}>
+                <Icon name="close" size={16} />
               </button>
-            )}
+            </div>
           </div>
 
           <div class="tr-section">
@@ -154,7 +180,7 @@ export function TranscribePicker() {
                 >
                   −
                 </button>
-                <span class="tr-oct-val" aria-live="polite">
+                <span class="tr-oct-val">
                   {cfg.octave === 0 ? '0' : `${cfg.octave > 0 ? '+' : ''}${cfg.octave}`}
                 </span>
                 <button
@@ -192,7 +218,10 @@ export function TranscribePicker() {
                 <button
                   type="button"
                   class="tr-suggest"
-                  onClick={() => setTranscribe({ octave: range.suggestedOctave })}
+                  onClick={() => {
+                    setTranscribe({ octave: range.suggestedOctave });
+                    focusSelectedTarget();
+                  }}
                 >
                   {tt('Adapter l’octave ({oct})', {
                     oct: range.suggestedOctave === 0 ? '0' : `${range.suggestedOctave > 0 ? '+' : ''}${range.suggestedOctave} oct`,

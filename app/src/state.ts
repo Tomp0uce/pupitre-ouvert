@@ -209,7 +209,8 @@ export function setTrack(part: Part, patch: Partial<Track>) {
  *  a new device; the small one until 11/2026), the score's tempo. */
 export function resetSettings() {
   if (prefs.value.rate !== DEFAULTS.rate) stopRecording();
-  setPrefs({ tracks: {}, rate: DEFAULTS.rate, laneSize: DEFAULTS.laneSize, lyrics: DEFAULTS.lyrics, transcribe: undefined });
+  // Keep instrument transcription (player's instrument identity) intact when resetting mix/tempo.
+  setPrefs({ tracks: {}, rate: DEFAULTS.rate, laneSize: DEFAULTS.laneSize, lyrics: DEFAULTS.lyrics });
   const mv = movement.value;
   if (eng && mv) {
     for (const p of mv.parts) eng.setInstrument(p.id, defaultTrack(p).inst);
@@ -704,6 +705,13 @@ async function openStartWork() {
 
 export async function boot() {
   cacheEarlySamples(); // first visit: let the service worker cache the instruments loaded now
+  // Optional URL shortcut: ?instrument=clarinet-bb selects Bb clarinet on arrival
+  try {
+    const instParam = new URLSearchParams(window.location.search).get('instrument');
+    if (instParam && isInstrumentId(instParam)) setTranscribe({ target: instParam });
+  } catch {
+    /* ignore */
+  }
   try {
     library.value = await loadLibrary();
     await openStartWork();

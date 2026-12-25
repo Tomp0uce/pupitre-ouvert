@@ -8,7 +8,7 @@
   --ink: #17181b;
   --ink-soft: #5d6068;
   --mark: 255, 196, 61; /* highlighter */
-  --mark-ink: #b26b00;
+  --mark-ink: #8f5600;
   --font: "Atkinson Hyperlegible", system-ui, "Segoe UI", sans-serif;
   color-scheme: dark;
   /* The parts of the screen the system keeps (status bar or Dynamic Island, home indicator,
@@ -3620,56 +3620,70 @@ button.lane-voice > svg:last-child {
   padding: 0;
 }
 
+/* High-contrast focus ring on light paper surfaces (yellow --mark is only 1.54:1 on #fcfbf8) */
+.lane :focus-visible,
+.tr-pop :focus-visible,
+.voice-menu :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 /* ---------- instrument transcription (Transcribe.tsx) ---------- */
 .tr-pick {
   position: relative;
   flex: none;
   pointer-events: auto;
 }
+/* Unified header pill parity: exact same height, padding, weight and vertical rhythm as .lane-voice */
+.lane-voice,
 .lane-tr {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 9px 2px 8px;
-  border: 1px solid rgba(23, 24, 27, 0.18);
+  height: 28px;
+  padding: 0 10px 0 8px;
   border-radius: 999px;
-  background: rgba(252, 251, 248, 0.92);
-  color: var(--ink);
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
-  line-height: inherit;
+  line-height: 1;
+}
+.lane-tr {
+  border: 1px solid rgba(23, 24, 27, 0.22);
+  background: var(--paper);
+  color: var(--ink);
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
-.lane-tr:hover {
-  background: #f0ece2;
-  border-color: rgba(23, 24, 27, 0.34);
-}
 .lane-tr.on {
-  background: rgba(var(--mark), 0.24);
-  border-color: rgba(178, 107, 0, 0.55);
+  background: color-mix(in srgb, rgb(var(--mark)) 24%, var(--paper));
+  border-color: var(--mark-ink);
   color: var(--ink);
-  font-weight: 700;
 }
 .lane-tr.on.warn {
-  border-color: rgba(186, 46, 32, 0.65);
+  border-color: #ba2e20;
 }
 .lane-tr .tr-clef {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  height: 16px;
+  overflow: visible;
   line-height: 1;
   color: var(--mark-ink);
 }
 .lane-tr .tr-clef svg {
   display: block;
+  height: 18px;
+  width: auto;
 }
 .lane-tr .tr-oct-tag {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 0 5px;
+  padding: 1px 5px;
   border-radius: 999px;
-  background: rgba(23, 24, 27, 0.1);
+  background: rgba(23, 24, 27, 0.11);
   color: var(--ink);
 }
 .lane-tr .tr-warn-dot {
@@ -3685,58 +3699,28 @@ button.lane-voice > svg:last-child {
   line-height: 1;
 }
 .lane-tr > svg:last-child {
-  opacity: 0.7;
+  opacity: 0.72;
+}
+.lane-entry {
+  flex: none;
 }
 .tr-pop {
   position: absolute;
   left: 0;
   bottom: calc(100% + 6px);
   z-index: 45;
-  width: min(312px, calc(100vw - 16px));
-  max-height: min(72dvh, 460px);
+  width: min(328px, calc(100vw - 16px));
+  max-height: min(62dvh, 440px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 12px;
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid rgba(23, 24, 27, 0.14);
   border-radius: 12px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-/* Phone upright: align popover with the left edge of the lane so it never clips off the right */
-@media (max-width: 520px) {
-  .tr-pick {
-    position: static;
-  }
-  .tr-pop {
-    left: 0;
-    width: min(312px, calc(100vw - 16px));
-  }
-}
-/* Phone held sideways (short viewport): open downwards with internal scroll, like .voice-menu */
-@media (orientation: landscape) and (max-height: 500px), (orientation: landscape) and (max-height: 760px) and (hover: none) {
-  .tr-pop {
-    bottom: auto;
-    top: calc(100% + 4px);
-    max-height: calc(100dvh - 88px);
-  }
-}
-@media (hover: none) {
-  .lane-tr {
-    min-height: 36px;
-    padding: 4px 10px;
-  }
-  .tr-oct {
-    height: 38px;
-  }
-  .tr-oct button {
-    width: 38px;
-  }
-  .tr-choice {
-    min-height: 44px;
-  }
 }
 .tr-head {
   display: flex;
@@ -3745,21 +3729,34 @@ button.lane-voice > svg:last-child {
   gap: 8px;
 }
 .tr-title {
-  font-size: 14px;
+  margin: 0;
+  font-size: 15px;
   font-weight: 700;
   color: var(--ink);
+}
+.tr-head-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .tr-reset {
   border: 0;
   background: transparent;
   color: var(--mark-ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  padding: 3px 6px;
-  border-radius: 6px;
+  padding: 4px 8px;
+  border-radius: 7px;
 }
-.tr-reset:hover {
-  background: rgba(var(--mark), 0.18);
+.tr-close {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
 }
 .tr-section {
   display: flex;
@@ -3774,26 +3771,23 @@ button.lane-voice > svg:last-child {
 .tr-choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
 }
 .tr-choice {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 8px 9px;
-  border: 1px solid rgba(23, 24, 27, 0.15);
+  padding: 8px 10px;
+  border: 1px solid rgba(23, 24, 27, 0.22);
   border-radius: 9px;
   background: #f5f3ec;
   color: var(--ink);
   text-align: left;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
-.tr-choice:hover {
-  border-color: rgba(23, 24, 27, 0.32);
-}
 .tr-choice.on {
-  background: rgba(var(--mark), 0.25);
+  background: color-mix(in srgb, rgb(var(--mark)) 25%, var(--paper));
   border-color: var(--mark-ink);
 }
 .tr-choice b {
@@ -3801,7 +3795,7 @@ button.lane-voice > svg:last-child {
   line-height: 1.25;
 }
 .tr-choice span {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.25;
   color: var(--ink-soft);
 }
@@ -3818,9 +3812,9 @@ button.lane-voice > svg:last-child {
   min-width: 0;
 }
 .tr-select {
-  height: 34px;
+  height: 36px;
   padding: 0 8px;
-  border: 1px solid rgba(23, 24, 27, 0.2);
+  border: 1px solid rgba(23, 24, 27, 0.26);
   border-radius: 8px;
   background: #fff;
   color: var(--ink);
@@ -3829,26 +3823,23 @@ button.lane-voice > svg:last-child {
 .tr-oct {
   display: inline-flex;
   align-items: center;
-  height: 34px;
-  border: 1px solid rgba(23, 24, 27, 0.2);
+  height: 36px;
+  border: 1px solid rgba(23, 24, 27, 0.26);
   border-radius: 8px;
   background: #fff;
   overflow: hidden;
 }
 .tr-oct button {
-  width: 32px;
+  width: 34px;
   height: 100%;
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
 }
-.tr-oct button:hover:not(:disabled) {
-  background: #f0ece2;
-}
 .tr-oct-val {
-  min-width: 28px;
+  min-width: 30px;
   text-align: center;
   font-size: 13px;
   font-weight: 700;
@@ -3860,8 +3851,8 @@ button.lane-voice > svg:last-child {
   gap: 6px;
   padding: 8px 10px;
   border-radius: 9px;
-  font-size: 12px;
-  border: 1px solid rgba(23, 24, 27, 0.12);
+  font-size: 12.5px;
+  border: 1px solid rgba(23, 24, 27, 0.14);
   background: #f5f3ec;
 }
 .tr-range.has-warn {
@@ -3869,8 +3860,8 @@ button.lane-voice > svg:last-child {
   border-color: rgba(186, 46, 32, 0.35);
 }
 .tr-range.has-ext {
-  background: #fdf8eb;
-  border-color: rgba(178, 107, 0, 0.35);
+  background: #eef7f5;
+  border-color: rgba(24, 118, 92, 0.35);
 }
 .tr-range.is-ok {
   background: #eff7f4;
@@ -3888,9 +3879,9 @@ button.lane-voice > svg:last-child {
   color: var(--ink);
 }
 .tr-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 2px 7px;
   border-radius: 999px;
 }
 .tr-badge.warn {
@@ -3898,8 +3889,8 @@ button.lane-voice > svg:last-child {
   color: #fff;
 }
 .tr-badge.ext {
-  background: rgba(178, 107, 0, 0.18);
-  color: #7a4700;
+  background: rgba(24, 118, 92, 0.16);
+  color: #135d47;
 }
 .tr-badge.ok {
   background: rgba(24, 118, 92, 0.16);
@@ -3907,17 +3898,13 @@ button.lane-voice > svg:last-child {
 }
 .tr-suggest {
   align-self: flex-start;
-  border: 1px solid rgba(23, 24, 27, 0.24);
+  border: 1px solid rgba(23, 24, 27, 0.28);
   background: #fff;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 7px;
-}
-.tr-suggest:hover {
-  background: rgba(var(--mark), 0.22);
-  border-color: var(--mark-ink);
+  padding: 6px 10px;
+  border-radius: 8px;
 }
 .tr-audio {
   display: grid;
@@ -3930,10 +3917,10 @@ button.lane-voice > svg:last-child {
 .tr-audio button {
   border: 0;
   border-radius: 7px;
-  padding: 6px 8px;
+  padding: 7px 8px;
   background: transparent;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 .tr-audio button.on {
@@ -3943,17 +3930,115 @@ button.lane-voice > svg:last-child {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-/* Tessitura highlights directly on the Verovio SVG notes in the scrolling lane */
+/* Hover states scoped to pointer devices so touch screens never get sticky hover */
+@media (hover: hover) {
+  .lane-tr:hover {
+    background: #f0ece2;
+    border-color: rgba(23, 24, 27, 0.4);
+  }
+  .tr-reset:hover {
+    background: rgba(var(--mark), 0.2);
+  }
+  .tr-close:hover {
+    background: rgba(23, 24, 27, 0.08);
+    color: var(--ink);
+  }
+  .tr-choice:hover {
+    border-color: rgba(23, 24, 27, 0.42);
+  }
+  .tr-oct button:hover:not(:disabled) {
+    background: #f0ece2;
+  }
+  .tr-suggest:hover {
+    background: rgba(var(--mark), 0.22);
+    border-color: var(--mark-ink);
+  }
+}
+
+/* Narrow phone upright: full-width popover anchored to lane edges, compact header for entry text */
+@media (max-width: 520px) {
+  .tr-pick {
+    position: static;
+  }
+  .tr-pop {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-height: min(58dvh, 420px);
+  }
+  .lane-head:has(.lane-tr.on) .li-pitch {
+    display: none;
+  }
+}
+
+/* Phone held sideways (short viewport): open downwards, never clip bottom or right in Les deux */
+@media (orientation: landscape) and (max-height: 500px), (orientation: landscape) and (max-height: 760px) and (hover: none) {
+  .tr-pick {
+    position: static;
+  }
+  .tr-pop {
+    left: 0;
+    right: 0;
+    width: min(360px, 100%);
+    bottom: auto;
+    top: calc(100% + 4px);
+    max-height: calc(100dvh - 156px - var(--safe-top) - var(--safe-bottom));
+  }
+}
+
+/* Touch devices: placed AFTER base rules so cascade wins; 44px hit areas via ::after on pills */
+@media (hover: none) {
+  .lane-voice::after,
+  .lane-tr::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+  .tr-reset,
+  .tr-close {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  .tr-choice {
+    min-height: 44px;
+  }
+  .tr-select {
+    height: 42px;
+  }
+  .tr-oct {
+    height: 42px;
+  }
+  .tr-oct button {
+    width: 42px;
+  }
+  .tr-suggest {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+  .tr-audio button {
+    min-height: 40px;
+  }
+}
+
+/* Start the playhead line below the header pills so it never slices through .lane-tr */
+.playhead {
+  top: 38px;
+}
+
+/* Tessitura highlights directly on the Verovio SVG notes:
+   - Out-of-range: vermilion (#ba2e20, 5.8:1) on notehead, stem, and accidental
+   - Extreme register: patina-deep teal (#18765c, 5.4:1) — clearly distinct from playing amber */
 .lane-svg g.note.note-oor .notehead,
 .lane-svg g.note.note-oor .stem,
+.lane-svg g.note.note-oor .stem path,
 .lane-svg g.note.note-oor .accid {
   fill: #ba2e20;
   stroke: #ba2e20;
 }
 .lane-svg g.note.note-ext .notehead,
 .lane-svg g.note.note-ext .accid {
-  fill: #9c5b00;
-  stroke: #9c5b00;
+  fill: #18765c;
+  stroke: #18765c;
 }
 
 /* Engraved score pages (MusicXML / MEI imported without scanned paper images) */

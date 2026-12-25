@@ -387,7 +387,6 @@ export const en: Record<string, string> = {
   'Transcription : {inst}': 'Transcription: {inst}',
   'Transcrire pour un instrument': 'Transcribe for an instrument',
   '{n} note(s) hors tessiture': '{n} note(s) out of range',
-  'Transcription instrumentale': 'Instrument transcription',
   'Transcription': 'Transcription',
   'Réinitialiser': 'Reset',
   'Instrument cible': 'Target instrument',
