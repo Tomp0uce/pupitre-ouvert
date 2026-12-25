@@ -1,0 +1,110 @@
+page 5
+movement 1
+part S "Voix"
+lyrics en
+meta key=1 time=4/4 tempo=93
+
+system 1
+m 51
+S   | g4:8 d4:8 r:4 r:2   # g4:8 tied from m 50
+S.en| py,
+PR  | clef:F r:8 !p d3:8 g3:8 d3:8 g3:8 b3:4 d3:8~
+PL  | g1:2~ g1:4. g1:8
+
+m 52
+S   | r:4 r:8. d4:16 a4:16 a4:16 g4:4 f#4:8~
+S.en| what- e- ver you want.
+PR  | d3:8 d3:8 g3:8 d3:8 g3:8 b3:4 g3:8
+PL  | g1:1
+
+m 53
+S   | f#4:8 r:8 r:4 r:2
+PR  | r:8 f#3:8 b3:8 f#3:8 b3:8 d#4:4 b3:8~
+PL  | b1:2~ b1:4. b1:8
+
+m 54
+S   | r:4 r:8 d#4:8 a4:8 a4:8 g4:8 bb4:8~
+S.en| You're so fuck- ing spe-
+PR  | b3:8 b2:8 f#3:4 b3:8 d#4:4 b3:8
+PL  | b1:1
+
+system 2
+m 55
+S   | bb4:8 g4:4 r:8 r:2
+S.en| cial,
+PR  | r:8 g3:8 c4:8 g3:8 c4:8 e4:4 c4:8~
+PL  | c2:2~ c2:4. c2:8
+
+m 56
+S   | r:4 r:8 g4:8 g4:8 a4:8 g4:8 bb4:8~
+S.en| I wish I was spe-
+PR  | c4:8 g3:8 c4:8 g3:8 c4:8 e4:4 c4:8~
+PL  | c2:1
+
+m 57
+S   | bb4:8 g4:4 r:8 r:2
+S.en| cial.
+PR  | c4:8 g3:8 c4:8 g3:8 c4:8 eb4:4 c4:8~
+PL  | c2:2~ c2:4. c2:8
+
+m 58
+S   | r:4 r:8. g4:16 g4:8 a4:16 b4:16~ b4:8 b4:8
+S.en| But I'm a _ creep,
+PR  | c4:8 c3:8 g3:4 c4:8 g3:8 eb3:4
+PL  | c2:1
+
+system 3
+m 59
+S   | R
+PR  | !mp <d3 g3 a3 b3>:1
+PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 60
+S   | r:2 g4:8 a4:16 b4:16~ b4:8 b4:8~
+S.en| I'm a _ weir-
+PR  | <d3 g3 c4>:4. <d3 g3 b3>:8~ <d3 g3 b3>:8 <d3 g3 a3>:4.
+PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 61
+S   | b4:8 f#4:4 e4:16 d#4:16~ d#4:8 r:8 r:4
+S.en| do. _ _
+PR  | <b2 d#3 f#3 b3>:1
+PL  | b1:4~ b1:8. b1:16 b1:8 b1:4 b1:8
+
+m 62
+S   | r:4. b4:16 b4:16 c5:16 b4:16 b4:8 b4:16 a4:8 a4:16   # slur to b4 in m 63
+S.en| What the hell am I do- ing here?
+PR  | <b2 d#3 f#3 c4>:4. <d#3 f#3 b3>:8~ <d#3 f#3 b3>:8 a3:8 b2:8 <d#3 f#3>:8
+PL  | b1:4~ b1:8. b1:16 b1:8 b1:4 b1:8
+
+system 4
+m 63
+S   | b4:4 r:4 r:2
+S.en| _
+PR  | <c3 e3 g3>:2. <c3 e3 a3>:4
+PL  | c2:4~ c2:8. c2:16 c2:8 c2:4 c2:8
+
+m 64
+S   | r:2 g4:8 a4:8 g4:8 bb4:8~
+S.en| I don't be- long
+PR  | <c3 e3 g3 c4>:4. <e3 g3 b3>:8~ <e3 g3 b3>:4 <e3 g3 a3>:4
+PL  | c2:4~ c2:8. c2:16 c2:8 c2:4 c2:8
+
+m 65
+S   | bb4:8 g4:4. r:2
+S.en| here.
+PR  | <c3 eb3 g3>:2~ <c3 eb3 g3>:4. c3:8
+PL  | c2:1~
+
+m 66
+meta text="rit."
+S   | r:2 g4:8 a4:8 g4:8 b4:8~
+S.en| I don't be- long
+PR  | <eb3 c4>:4. <d3 b3>:8~ <d3 b3>:4 <c3 a3>:4
+PL  | c2:1
+
+m 67
+S   | b4:8 g4:4 r:8 r:2^
+S.en| here.
+PR  | <d3 g3>:1^
+PL  | g2:4 a2:4 b2:2^

@@ -1,0 +1,65 @@
+page 1
+movement 1
+part S "Voix"
+lyrics en
+meta key=1 time=4/4 tempo=93
+
+system 1
+m 1
+S   | R
+PR  | r:8 !p d3:8 g3:8 d3:8 g3:8 b3:4 g3:8
+PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 2
+S   | R
+PR  | d4:8 b3:8 g3:8 b3:8~ b3:8 g3:8 d4:8 g3:8
+PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 3
+S   | R
+PR  | r:8 f#3:8 d#4:8 f#3:8 b3:8 d#4:4 b3:8
+PL  | b1:4~ b1:8. f#1:16 b1:8 b1:4 f#1:8
+
+m 4
+S   | R
+PR  | e4:8 b3:8 f#3:8 <b3 d#4>:8~ <b3 d#4>:8 f#3:8 d#4:8 b3:8
+PL  | b1:4~ b1:8. f#1:16 b1:8 b1:4 b1:8
+
+system 2
+m 5
+S   | R
+PR  | r:8 g3:8 e4:8 g3:8 c4:8 e4:8 c4:8 g3:8
+PL  | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
+
+m 6
+S   | R
+PR  | f4:8 c4:8 g3:8 e4:8~ e4:8 g3:8 e4:8 c4:8
+PL  | c2:4~ c2:8. g1:16 c2:8 c2:4 b1:8
+
+m 7
+S   | R
+PR  | g3:8 eb4:8 c4:8 g3:8 eb4:8 c4:8 g3:8 c4:8
+PL  | c2:4~ c2:8. g1:16 c2:8 c2:4 b1:8
+
+m 8
+S   | r:2 a4:16 a4:16 g4:8 f#4:16 f#4:16 g4:8~
+S.en| When you were here be- fore,
+PR  | g3:8 eb4:8 c4:8 g3:8 eb4:8 c4:8 g3:8 c4:8
+PL  | c2:4 d2:4 eb2:4 f1:4
+
+system 3
+m 9
+S   | g4:4 r:4 r:2
+PR  | r:8 d3:8 g3:8 d3:8 g3:8 g3:4 d3:8
+PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 10
+S   | r:4 r:8 d4:16 d4:16 a4:8 g4:16 f#4:16 g4:16 f#4:8.~
+S.en| could- n't look you in the eye.
+PR  | b3:8 g3:8 d3:8 g3:8~ g3:8 d3:8 b3:8 g3:8
+PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 11
+S   | f#4:4 r:4 r:2
+PR  | d#4:8 f#3:8 b3:8 f#3:8 b3:8 b3:4 f#3:8
+PL  | b1:4~ b1:8. f#1:16 b1:8 b1:4 f#1:8

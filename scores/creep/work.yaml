@@ -1,0 +1,9 @@
+id: creep
+title: "Creep"
+composer: "Radiohead"
+staves: [S, PR, PL]
+defaultPart: S
+movements:
+  - {file: mvt1.musicxml, id: mvt1, title: "Creep"}
+lyrics:
+  1: {id: en, label: "English", lang: en}

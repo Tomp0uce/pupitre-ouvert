@@ -1,0 +1,92 @@
+page 3
+movement 1
+part S "Voix"
+lyrics en
+meta key=1 time=4/4 tempo=93
+
+system 1
+m 21
+S    | bb4:8 g4:4 r:8 r:2 # tied from m20
+S.en | cial,
+PR   | r:8 g3:8 e4:8 c4:8 e4:8 g3:8 c4:8 e4:8
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 b1:8
+
+m 22
+S    | r:4. c4:8 g4:8 a4:8 g4:8 bb4:8~
+S.en | you're so fuck- ing spe-
+PR   | c5:8 g4:8 e4:8 g4:8~ g4:8 e4:8 c5:8 g4:8
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 c2:8
+
+m 23
+S    | bb4:8 g4:4. r:2
+S.en | cial.
+PR   | !cresc g3:8 c4:8 eb4:8 g3:8 eb4:8 c4:8 g3:8 c4:8
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
+
+m 24
+S    | r:4 r:8. g4:16 g4:8 a4:16 b4:16~ b4:8 b4:8
+S.en | But I'm a _ creep,
+PR   | g3:8 c4:8 eb4:8 g3:8 eb4:8 c4:8 g3:8 c4:8
+PL   | c2:4 d2:4 eb2:4 f2:4
+
+system 2
+m 25
+S    | R
+PR   | !f <d3 g3 b3>:4 <d3 g3 b3>:4 <d3 g3 b3>:4 <d3 g3 b3>:4
+PL   | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 26
+S    | r:2 g4:8 a4:16 b4:16~ b4:8 b4:8~
+S.en | I'm a _ weir-
+PR   | <d3 g3 b3>:4 <d3 g3 b3>:4 <d3 g3 b3>:4 <d3 g3 b3>:4
+PL   | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
+
+m 27
+S    | b4:8 f#4:4 e4:16 d#4:16~ d#4:4 r:4
+S.en | do. _ _
+PR   | <d#3 f#3 b3>:4 <d#3 f#3 b3>:4 <d#3 f#3 b3>:4 <d#3 f#3 b3>:4
+PL   | b1:4~ b1:8. f#1:16 b1:8 b1:4 f#1:8
+
+system 3
+m 28
+S    | r:4 b4:8 b4:16 c5:16~ c5:16 b4:16 b4:8 b4:16 a4:8 a4:16
+S.en | What the hell am I do- ing here?
+PR   | <d#3 f#3 b3>:4 <d#3 f#3 b3>:4 <d#3 f#3 b3>:4 <d#3 f#3 b3>:4
+PL   | b1:4~ b1:8. f#1:16 b1:8 b1:4 f#1:8
+
+m 29
+S    | b4:2 r:2
+S.en | _
+PR   | <c3 e3 g3 c4>:4 <c3 e3 g3 c4>:4 <c3 e3 g3 c4>:4 <c3 e3 g3 c4>:4
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
+
+m 30
+S    | r:2 g4:8 a4:8 g4:8 bb4:8~
+S.en | I don't be- long
+PR   | <d3 g3 d4>:4 <d3 g3 d4>:4 <d3 g3 d4>:4 <d3 g3 d4>:4
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
+
+system 4
+m 31
+S    | bb4:8 g4:4. r:2
+S.en | here.
+PR   | <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
+
+m 32
+S    | r:4 r:8. c4:16 a4:8 g4:8 f#4:16 f#4:16 g4:8
+S.en | I don't care if it hurts,
+PR   | !mp <f3 f4>:1
+PL   | c2:1
+
+m 33
+S    | bb4:8 g4:4. r:4 r:8 d5:8~ # 2nd ending, tied from m30
+S.en | _ here, oh,
+PR   | !cresc <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4
+PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
+
+m 34
+S    | d5:8 c5:8 r:8 c5:16 d5:16~ d5:8 c5:8 r:4
+S.en | _ oh. _ _
+PR   | <f3 f4>:4 <f3 f4>:4 <f3 f4>:4 <f3 f4>:4
+PL   | c2:4 d2:4 eb2:4 f2:4

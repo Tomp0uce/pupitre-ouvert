@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { EXAMPLE_ZIP, FIXTURES } from './setup';
 
 const EXAMPLE = 'Anton Bruckner — Locus iste'; // the work the app opens on
-const EXAMPLES = [EXAMPLE, 'Franz Schubert — Messe en sol — Kyrie']; // the works that come with the app
+const EXAMPLES = ['Radiohead — Creep', EXAMPLE, 'Franz Schubert — Messe en sol — Kyrie']; // the works that come with the app
 const IMPORT = '__import__';
 const MANAGE = '__manage__';
 const ACTIONS = ['Ajouter une partition (.zip, MusicXML, MEI)…', 'Gérer mes partitions…']; // what the list of works ends with
@@ -140,22 +140,23 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await page.keyboard.press('r');
   await expect(panel).toBeVisible();
   await expect(page.locator('.play')).toHaveAttribute('aria-label', 'Lecture');
-  // the example on the screen is hidden: the other one takes its place, nothing is erased
+  // the example on the screen is hidden: the first remaining one (Creep) takes its place, nothing is erased
   await panel.getByRole('button', { name: 'Masquer « Locus iste »' }).click();
-  await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Messe en sol — Kyrie']);
+  await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Creep', 'Messe en sol — Kyrie']);
   await expect(panel.locator('.lib-hidden .lib-work b')).toHaveText(['Locus iste']);
   await panel.getByRole('button', { name: 'Fermer' }).click();
-  await expect.poll(() => current(page)).toBe(EXAMPLES[1]);
+  await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
   await lane(page);
-  expect(await works(page)).toEqual([EXAMPLES[1], ...ACTIONS]);
+  expect(await works(page)).toEqual([EXAMPLES[0], EXAMPLES[2], ...ACTIONS]);
   // kept by the browser: still hidden at the next visit
   await page.reload();
   await lane(page);
-  await expect.poll(() => current(page)).toBe(EXAMPLES[1]);
-  expect(await works(page)).toEqual([EXAMPLES[1], ...ACTIONS]);
+  await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
+  expect(await works(page)).toEqual([EXAMPLES[0], EXAMPLES[2], ...ACTIONS]);
 
-  // the last one hidden too: the empty screen offers to add a score or to put the examples back
+  // the remaining examples hidden too: the empty screen offers to add a score or to put the examples back
   panel = await manage(page);
+  await panel.getByRole('button', { name: 'Masquer « Creep »' }).click();
   await panel.getByRole('button', { name: 'Masquer « Messe en sol — Kyrie »' }).click();
   await expect(panel.locator('.lib-none')).toBeVisible();
   await page.mouse.click(1200, 700); // a press beside the panel closes it
@@ -180,7 +181,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Messe en sol — Kyrie', 'Deux chorals (solo)']);
   await panel.locator('button.lib-work', { hasText: 'Messe en sol — Kyrie' }).click();
   await expect(panel).toHaveCount(0);
-  await expect.poll(() => current(page)).toBe(EXAMPLES[1]);
+  await expect.poll(() => current(page)).toBe(EXAMPLES[2]);
   await lane(page);
   // (its pages show, although the screen came back with a work that has none)
   await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
