@@ -18,9 +18,10 @@ PR2 | s:2. db4:8 bb3:8 f3:8~ f3:4.
 PL  | f2:2. bb2:4.~ bb2:4 bb2:8
 
 system 2
-m 3
+m 3 repeat=start
 S   | r:4. r:8 bb3:8 f4:8 eb4:16 f4:16 eb4:4~ eb4:4.
 S.en| Just a per- fect day
+S.en@2| Just a per- fect day
 PR  | r:4. r:8 bb3:8 f4:8 eb4:16 f4:16 eb4:4 r:4.
 PR2 | <f3 bb3 db4>:2. <g3 bb3>:4. bb3:8 g4:8 eb4:8
 PL  | bb2:2. eb3:4.~ eb3:8 db3:8 bb2:8
@@ -28,6 +29,7 @@ PL  | bb2:2. eb3:4.~ eb3:8 db3:8 bb2:8
 m 4
 S   | r:4 ab3:8 ab3:8 c4:8 eb4:8 eb4:16 ebb4:16 db4:4~ db4:4.
 S.en| drink san- gri- a in the park,
+S.en@2| Prob- lems all _ left a- lone
 PR  | r:4 ab3:8 ab3:8 c4:8 eb4:8 eb4:16 ebb4:16 db4:4~ db4:4.
 PR2 | <c4 eb4 ab4>:2. g3:4. <f3 ab3>:4.
 PL  | ab2:4.~ ab2:4 eb3:8 db3:4.~ db3:4 f2:8
@@ -36,6 +38,7 @@ system 3
 m 5
 S   | r:8. db4:16 db4:8 db4:8 db4:4 r:16 bb3:16 db4:8 eb4:8 db4:8 db4:8 eb4:8
 S.en| and then la- ter when it gets dark, we go
+S.en@2| Week- end- ers _ on our own, _ it's such
 PR  | r:8. db4:16 db4:8 db4:8 db4:4 r:16 bb3:16 db4:8 eb4:8 db4:8 db4:8 eb4:8
 PR2 | <gb4 bb4>:2. <gb4 bb4>:2.
 PL  | gb2:2. gb2:4.~ gb2:4 gb2:8
@@ -43,6 +46,7 @@ PL  | gb2:2. gb2:4.~ gb2:4 gb2:8
 m 6
 S   | c4:2. r:2.
 S.en| home.
+S.en@2| fun.
 PR  | <a3 c4>:4. c4:4. <c5 f5 a5>:4. a4:16 f5:16 c5:4
 PL  | f2:4. g2:4. a2:4. c3:4.
 
@@ -50,6 +54,7 @@ system 4
 m 7
 S   | r:4. r:8 bb3:8 f4:8 eb4:16 f4:16 eb4:4~ eb4:4.
 S.en| Just a per- fect day,
+S.en@2| Just a per- fect day,
 PR  | r:4. r:8 bb3:8 f4:8 eb4:16 f4:16 eb4:4 r:4.
 PR2 | <f3 bb3 db4>:2. <g3 bb3>:4. bb4:8 c5:8 db5:8
 PL  | bb2:2. eb3:4.~ eb3:8 db3:8 bb2:8
@@ -57,6 +62,7 @@ PL  | bb2:2. eb3:4.~ eb3:8 db3:8 bb2:8
 m 8
 S   | r:4 ab3:8 ab3:8 c4:8 eb4:8 eb4:16 ebb4:16 db4:4~ db4:4.
 S.en| feed a- ni- mals in the zoo,
+S.en@2| You made me for- get my- self
 PR  | r:4 ab3:8 ab3:8 c4:8 eb4:8 eb4:16 ebb4:16 db4:4~ db4:4.
 PR2 | <eb4 ab4 c5>:2. g3:4. <f3 ab3>:4.
 PL  | ab2:4.~ ab2:4 eb3:8 db3:4.~ db3:4 f2:8

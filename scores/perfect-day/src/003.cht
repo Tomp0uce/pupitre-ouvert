@@ -24,27 +24,27 @@ PR2  | g4:4. f4:4. <eb4 g4>:2.
 PL   | g3:4 g3:8 f3:4. eb3:2.
 
 system 2
-m 21
+m 21 repeat=start
 S    | r:4. f4:8 f4:8 f4:8 f4:8 eb4:8 r:8 eb4:8 g4:8 eb4:8
 S.en | You're going to reap _ just what you
 PR   | f4:4. f4:8 f4:8 f4:8 f4:8 eb4:4 eb4:8 g4:8 eb4:8
 PR2  | <a3 d4>:2. <ab3 c4>:2.
 PL   | a2:2. ab2:2.
 
-m 22
+m 22 repeat=end:4
 S    | bb3:4. r:4. r:2.
 S.en | sow.
 PR   | <g3 bb3>:4. <eb4 g4>:8 <d4 f4>:8 <c4 eb4>:8 <f3 bb3 d4>:4 f3:8 d4:8 c4:8 bb3:8
 PL   | eb3:4. eb3:8 d3:8 c3:8 bb2:2.
 
 system 3
-m 23
+m 23 repeat=start
 S    | R
 PR   | f5:8 f5:16 d5:16 f5:16 d5:16 f5:8 f5:16 d5:16 f5:16 d5:16 f5:8 f5:16 d5:16 f5:16 d5:16 g5:8 f5:8. d5:16
 PR2  | <a4 d5>:4. <a4 d5>:4. <ab4 c5>:4. <ab4 c5>:4.
 PL   | a2:2. ab2:2.
 
-m 24
+m 24 repeat=end
 S    | R
 PR   | bb4:8 bb4:16 g4:16 bb4:16 g4:16 <eb4 g4 bb4>:8 <d4 f4 bb4>:8 <c4 eb4 c5>:8 <f4 bb4 d5>:2.^
 PR2  | <eb4 g4>:4. s:4. d4:4^ bb3:8 d4:8 c4:8 bb3:8

@@ -8,6 +8,7 @@ system 1
 m 9
 S   | r:4 db4:8 db4:8 db4:4 r:16 db4:16 eb4:8 f4:8 db4:8 db4:8 eb4:8
 S.en| then la- ter a mo- vie too and then
+S.en@2| I thought I was some- one else, some- one
 PR  | r:4 db4:8 db4:8 db4:4 r:16 db4:16 eb4:8 f4:8 db4:8 db4:8 eb4:8
 PR2 | <gb4 bb4>:2. <gb4 bb4>:2.
 PL  | gb2:2. gb2:4.~ gb2:4 gb2:8
@@ -15,6 +16,7 @@ PL  | gb2:2. gb2:4.~ gb2:4 gb2:8
 m 10
 S   | c4:2. r:4. r:4 f4:8
 S.en| home. Oh
+S.en@2| good. Oh
 PR  | <a3 c4>:4. c5:4. <c5 f5 a5>:4. <f5 a5 c6>:4 f4:8
 PL  | f2:4. g2:4. a2:4. c3:4.
 
@@ -50,7 +52,7 @@ PL  | g3:4. f3:4. eb3:4.~ eb3:4 f3:8
 
 system 4
 meta time=6/8
-m 15
+m 15 ending=1
 S   | bb4:4 bb4:8 c5:8 bb4:8 a4:8
 S.en| keep me hang- _ ing
 PR  | bb4:4 bb4:8 c5:8 bb4:8 a4:8
@@ -58,13 +60,13 @@ PR2 | <d4 g4>:4. <c4 f4>:4.
 PL  | g3:4. f3:4.
 
 meta time=12/8
-m 16
+m 16 ending=1 repeat=end
 S   | g4:2. r:2.
 S.en| on.
 PR  | <bb3 eb4 g4>:1.
 PL  | eb3:2.~ eb3:4.~ eb3:8 d3:8 c3:8
 
-m 17
+m 17 ending=2
 S   | bb4:4 bb4:8 c5:8 bb4:8 a4:8 g4:2.
 S.en| keep me hang- _ ing on.
 PR  | bb4:4 bb4:8 c5:8 bb4:8 a4:8 g4:2.
