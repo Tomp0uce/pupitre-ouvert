@@ -3,7 +3,9 @@ import { computed, effect, signal, untracked } from '@preact/signals';
 import { Engine, type ChannelState } from './audio/engine';
 import type { InstId } from './audio/instruments';
 import { clicksFor, type MetroSub } from './audio/metronome';
-import { exportWorkZip, hiddenWorks, importWorkZip, loadLibrary, loadWork, removeWork, shownWorks, withWork, type LibraryWork } from './pack/library';
+import { exportWorkZip, hiddenWorks, importWorkScore, importWorkZip, loadLibrary, loadWork, removeWork, shownWorks, withWork, type LibraryWork } from './pack/library';
+import { isScoreFile } from './pack/importScore';
+import { audioMidiShift, clampOctave, DEFAULT_TRANSCRIBE, isInstrumentId, type AudioPitchMode, type TranscribeConfig } from './score/transcribe';
 import type { LoadedPack, Movement, Part } from './pack/types';
 import { measureIndexAt } from './ui/timing';
 import { canHover, lowScreen, onHoverChange, onLayoutChange, onLowScreenChange, phoneLayout } from './ui/media';
@@ -46,6 +48,7 @@ interface Prefs {
   firstShown?: string; // the work shown at the arrival that this device has already been shown (FIRST_WORK)
   hidden?: string[]; // the examples hidden on this device (« Mes partitions »): ids of built-in works
   lang?: Lang; // the language of the app (unset: French)
+  transcribe?: TranscribeConfig; // instrument transcription for the followed line
 }
 export type EndMode = 'stop' | 'loop' | 'next';
 export type SideView = 'line' | 'page' | 'both';
@@ -88,6 +91,16 @@ export function migratePrefs(raw: unknown): Prefs {
   if (p.tracksPanel !== undefined && typeof p.tracksPanel !== 'boolean') delete p.tracksPanel;
   if (p.volume !== undefined) p.volume = Number.isFinite(Number(p.volume)) ? Math.max(0, Math.min(1, Number(p.volume))) : 1;
   if (p.sideView !== undefined && !SIDE_VIEWS.includes(p.sideView)) delete p.sideView;
+  if (p.transcribe !== undefined) {
+    const t = p.transcribe && typeof p.transcribe === 'object' ? (p.transcribe as Partial<TranscribeConfig>) : {};
+    const audio: AudioPitchMode = t.audio === 'written' ? 'written' : 'concert';
+    p.transcribe = {
+      source: isInstrumentId(t.source) ? t.source : DEFAULT_TRANSCRIBE.source,
+      target: isInstrumentId(t.target) ? t.target : DEFAULT_TRANSCRIBE.target,
+      octave: clampOctave(t.octave ?? DEFAULT_TRANSCRIBE.octave),
+      audio,
+    };
+  }
   if (p.lang !== undefined && !isLang(p.lang)) delete p.lang;
   if (p.hidden !== undefined) {
     p.hidden = Array.isArray(p.hidden) ? [...new Set(p.hidden.filter((id) => typeof id === 'string'))] : [];
@@ -196,13 +209,44 @@ export function setTrack(part: Part, patch: Partial<Track>) {
  *  a new device; the small one until 11/2026), the score's tempo. */
 export function resetSettings() {
   if (prefs.value.rate !== DEFAULTS.rate) stopRecording();
-  setPrefs({ tracks: {}, rate: DEFAULTS.rate, laneSize: DEFAULTS.laneSize, lyrics: DEFAULTS.lyrics });
+  setPrefs({ tracks: {}, rate: DEFAULTS.rate, laneSize: DEFAULTS.laneSize, lyrics: DEFAULTS.lyrics, transcribe: undefined });
   const mv = movement.value;
   if (eng && mv) {
     for (const p of mv.parts) eng.setInstrument(p.id, defaultTrack(p).inst);
     eng.setRate(DEFAULTS.rate);
+    configure();
   }
   applyMix();
+}
+
+/** Active instrument transcription settings (defaults to concert pitch / no transposition). */
+export const transcribe = computed<TranscribeConfig>(() => prefs.value.transcribe ?? DEFAULT_TRANSCRIBE);
+
+export function setTranscribe(patch: Partial<TranscribeConfig>) {
+  const cur = transcribe.value;
+  const next: TranscribeConfig = {
+    source: patch.source && isInstrumentId(patch.source) ? patch.source : cur.source,
+    target: patch.target && isInstrumentId(patch.target) ? patch.target : cur.target,
+    octave: patch.octave !== undefined ? clampOctave(patch.octave) : cur.octave,
+    audio: patch.audio === 'written' || patch.audio === 'concert' ? patch.audio : cur.audio,
+  };
+  const isDefault =
+    next.source === DEFAULT_TRANSCRIBE.source &&
+    next.target === DEFAULT_TRANSCRIBE.target &&
+    next.octave === DEFAULT_TRANSCRIBE.octave &&
+    next.audio === DEFAULT_TRANSCRIBE.audio;
+  setPrefs({ transcribe: isDefault ? undefined : next });
+  if (eng && movement.value) {
+    const wasPlaying = playing.value;
+    const at = position();
+    if (wasPlaying) pause();
+    configure();
+    if (wasPlaying) void play(at);
+  }
+}
+
+export function resetTranscribe() {
+  setTranscribe(DEFAULT_TRANSCRIBE);
 }
 
 /** Follow another part: a voice moves to the clarinet, the other voices to the choir "ah"
@@ -237,6 +281,14 @@ export function followPart(id: string) {
   }
   setPrefs({ tracks });
   applyMix();
+  // When listening at written pitch, changing the followed part changes which part is shifted.
+  if (eng && transcribe.value.audio === 'written') {
+    const wasPlaying = playing.value;
+    const at = position();
+    if (wasPlaying) pause();
+    configure();
+    if (wasPlaying) void play(at);
+  }
 }
 
 /** How my voice is heard: normally, alone (solo), only the second half of each note, or not. */
@@ -263,6 +315,14 @@ export function unmuteAll() {
   for (const p of mv.parts) tracks[p.id] = { ...trackOf(p), mute: false, solo: false, support: false };
   setPrefs({ tracks });
   applyMix();
+  // When listening at written pitch, changing the followed part changes which part is shifted.
+  if (eng && transcribe.value.audio === 'written') {
+    const wasPlaying = playing.value;
+    const at = position();
+    if (wasPlaying) pause();
+    configure();
+    if (wasPlaying) void play(at);
+  }
 }
 
 /** The track list is open. Phones: it takes the line's place while open, and is closed at each
@@ -411,11 +471,17 @@ function configure() {
   const mv = movement.value;
   if (!eng || !mv) return;
   configured = mv;
+  const cfg = transcribe.value;
+  const me = myPart.value;
   eng.setScore(
-    mv.notes.map((n) => ({ t: n.t, d: n.d, midi: n.midi, part: n.part, sp: n.sp })),
+    mv.notes.map((n) => {
+      const shift = audioMidiShift(cfg, n.part === me);
+      const midi = Math.max(12, Math.min(120, n.midi + shift));
+      return { t: n.t, d: n.d, midi, part: n.part, sp: shift === 0 ? n.sp : undefined };
+    }),
     mv.parts.map((p) => ({ id: p.id, inst: trackOf(p).inst, pan: PAN[p.id[0]] ?? 0 })),
     mv.durationMs,
-    myPart.value,
+    me,
   );
   eng.rate = prefs.value.rate;
   applyMetro();
@@ -596,12 +662,15 @@ export async function holdNote(id: string, midi: number, sp?: string) {
   const resume = prev ? prev.resume : playing.value;
   if (!prev && resume) pause();
   const h: Held = { release: null, resume, at: prev ? prev.at : parked.value };
+  const cfg = transcribe.value;
+  const shift = audioMidiShift(cfg, true);
+  const playMidi = Math.max(12, Math.min(120, midi + shift));
   held = h;
-  heldNote.value = { id, midi };
+  heldNote.value = { id, midi: playMidi };
   await woke;
   if (held !== h) return; // released (or another note pressed) while the audio was waking
   const part = movement.value?.parts.find((p) => p.id === myPart.value);
-  h.release = e.holdNote(midi, part ? trackOf(part).inst : 'aahs', sp, part?.id);
+  h.release = e.holdNote(playMidi, part ? trackOf(part).inst : 'aahs', shift === 0 ? sp : undefined, part?.id);
 }
 
 export function releaseNote() {
@@ -649,12 +718,11 @@ export async function boot() {
   booted.value = true;
 }
 
-/** Add a work from its .zip archive (docs/ARCHIVE.md); it stays in this browser. Says whether
- *  it was added (and opened); when not, `error` says why. */
+/** Add a work from its .zip archive or a MusicXML/MEI score; it stays in this browser. */
 export async function importZip(file: File): Promise<boolean> {
   try {
     error.value = null;
-    const w = await importWorkZip(file);
+    const w = isScoreFile(file.name) ? await importWorkScore(file) : await importWorkZip(file);
     library.value = withWork(library.value, { ...w, source: 'imported' });
     await openWork(w.id);
     engine();

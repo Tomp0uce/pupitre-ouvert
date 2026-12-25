@@ -1,0 +1,195 @@
+// Instrument transcription popover integrated into the followed voice's header (Lane.tsx).
+// Quiet when inactive (concert pitch); shows active target, octave shift, tessitura alert, and
+// concert vs written audio playback toggle when transcribing (e.g. Bb clarinet).
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { movement, myPart, resetTranscribe, setTranscribe, transcribe } from '../state';
+import {
+  analyzeRange,
+  INSTRUMENT_PROFILES,
+  instrumentProfile,
+  isTranscribeActive,
+  type AudioPitchMode,
+  type InstrumentId,
+} from '../score/transcribe';
+import { noteName } from '../audio/notes';
+import { Icon } from './Icon';
+import { useDismiss } from './popover';
+import { tt } from '../i18n';
+
+export function TranscribePicker() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useDismiss(open, box, () => setOpen(false));
+
+  const cfg = transcribe.value;
+  const mv = movement.value;
+  const me = myPart.value;
+  const active = isTranscribeActive(cfg);
+  const target = instrumentProfile(cfg.target);
+
+  const range = useMemo(() => (mv ? analyzeRange(mv.notes, me, cfg) : null), [mv, me, cfg.source, cfg.target, cfg.octave]);
+  const outCount = range ? range.outLow + range.outHigh : 0;
+  const canSuggestOctave = !!range && !!target.range && range.suggestedOctave !== cfg.octave && (outCount > 0 || range.extreme > 0);
+
+  const pillLabel = active ? tt(target.shortLabel) : tt('Transcrire');
+  const octBadge = cfg.octave !== 0 ? `${cfg.octave > 0 ? '+' : ''}${cfg.octave} oct` : '';
+  const ariaState = active
+    ? tt('Transcription : {inst}', { inst: tt(target.label) })
+    : tt('Transcrire pour un instrument');
+
+  return (
+    <div class="tr-pick" ref={box}>
+      <button
+        type="button"
+        class={`lane-tr ${active ? 'on' : ''} ${outCount > 0 ? 'warn' : ''}`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={ariaState}
+        title={ariaState}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span class="tr-clef" aria-hidden="true">𝄞</span>
+        <span class="tr-lbl">{pillLabel}</span>
+        {octBadge && <span class="tr-oct-tag">{octBadge}</span>}
+        {outCount > 0 && (
+          <span class="tr-warn-dot" title={tt('{n} note(s) hors tessiture', { n: outCount })} aria-hidden="true">
+            !
+          </span>
+        )}
+        <Icon name="chevron" size={13} />
+      </button>
+
+      {open && (
+        <div class="tr-pop" role="dialog" aria-label={tt('Transcription instrumentale')}>
+          <div class="tr-head">
+            <span class="tr-title">{tt('Transcription')}</span>
+            {active && (
+              <button type="button" class="tr-reset" onClick={resetTranscribe}>
+                {tt('Réinitialiser')}
+              </button>
+            )}
+          </div>
+
+          <div class="tr-section">
+            <div class="tr-label">{tt('Instrument cible')}</div>
+            <div class="tr-choices" role="radiogroup" aria-label={tt('Instrument cible')}>
+              {INSTRUMENT_PROFILES.map((inst) => (
+                <button
+                  type="button"
+                  key={inst.id}
+                  role="radio"
+                  aria-checked={cfg.target === inst.id}
+                  class={`tr-choice ${cfg.target === inst.id ? 'on' : ''}`}
+                  onClick={() => setTranscribe({ target: inst.id })}
+                >
+                  <b>{tt(inst.label)}</b>
+                  <span>{tt(inst.hint)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="tr-row">
+            <label class="tr-field" for="tr-source-select">
+              <span class="tr-label">{tt('Partition d’origine')}</span>
+              <select
+                id="tr-source-select"
+                class="tr-select"
+                value={cfg.source}
+                onChange={(e) => setTranscribe({ source: (e.target as HTMLSelectElement).value as InstrumentId })}
+              >
+                {INSTRUMENT_PROFILES.map((inst) => (
+                  <option key={inst.id} value={inst.id}>
+                    {tt(inst.label)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <div class="tr-field">
+              <span class="tr-label">{tt('Octave')}</span>
+              <div class="tr-oct" role="group" aria-label={tt('Décalage d’octave')}>
+                <button
+                  type="button"
+                  disabled={cfg.octave <= -2}
+                  aria-label={tt('Baisser d’une octave')}
+                  onClick={() => setTranscribe({ octave: cfg.octave - 1 })}
+                >
+                  −
+                </button>
+                <span class="tr-oct-val" aria-live="polite">
+                  {cfg.octave === 0 ? '0' : `${cfg.octave > 0 ? '+' : ''}${cfg.octave}`}
+                </span>
+                <button
+                  type="button"
+                  disabled={cfg.octave >= 2}
+                  aria-label={tt('Monter d’une octave')}
+                  onClick={() => setTranscribe({ octave: cfg.octave + 1 })}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {target.range && range && range.total > 0 && (
+            <div class={`tr-range ${outCount > 0 ? 'has-warn' : range.extreme > 0 ? 'has-ext' : 'is-ok'}`} role="status" aria-live="polite">
+              <div class="tr-range-top">
+                <span class="tr-range-span">
+                  {range.minWritten !== null && range.maxWritten !== null
+                    ? tt('Tessiture écrite : {lo} – {hi}', {
+                        lo: noteName(range.minWritten),
+                        hi: noteName(range.maxWritten),
+                      })
+                    : ''}
+                </span>
+                {outCount > 0 ? (
+                  <span class="tr-badge warn">{tt('{n} hors tessiture', { n: outCount })}</span>
+                ) : range.extreme > 0 ? (
+                  <span class="tr-badge ext">{tt('{n} registre extrême', { n: range.extreme })}</span>
+                ) : (
+                  <span class="tr-badge ok">{tt('Tessiture adaptée')}</span>
+                )}
+              </div>
+              {canSuggestOctave && (
+                <button
+                  type="button"
+                  class="tr-suggest"
+                  onClick={() => setTranscribe({ octave: range.suggestedOctave })}
+                >
+                  {tt('Adapter l’octave ({oct})', {
+                    oct: range.suggestedOctave === 0 ? '0' : `${range.suggestedOctave > 0 ? '+' : ''}${range.suggestedOctave} oct`,
+                  })}
+                </button>
+              )}
+            </div>
+          )}
+
+          <div class="tr-section">
+            <div class="tr-label">{tt('Écoute audio')}</div>
+            <div class="tr-audio" role="radiogroup" aria-label={tt('Écoute audio')}>
+              {(
+                [
+                  ['concert', tt('Hauteur réelle'), tt('Jouer avec les autres voix en Ut')],
+                  ['written', tt('Hauteur écrite'), tt('Entendre la hauteur transposée sur la portée')],
+                ] as [AudioPitchMode, string, string][]
+              ).map(([mode, label, title]) => (
+                <button
+                  type="button"
+                  key={mode}
+                  role="radio"
+                  aria-checked={cfg.audio === mode}
+                  class={cfg.audio === mode ? 'on' : ''}
+                  title={title}
+                  onClick={() => setTranscribe({ audio: mode })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

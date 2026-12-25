@@ -82,7 +82,7 @@ function App() {
             <>
               <p>{tt('Aucune partition dans cette app pour l’instant.')}</p>
               <button class="ctl wide" onClick={() => pickZip()}>
-                {tt('Ajouter une partition (.zip)')}
+                {tt('Ajouter une partition (.zip, MusicXML, MEI)')}
               </button>
               {hiddenExamples.value.length > 0 && (
                 <button class="ctl wide" onClick={() => void restoreExamples()}>

@@ -7,6 +7,9 @@ declare module 'verovio/esm' {
     constructor(module: unknown);
     setOptions(o: Record<string, unknown>): void;
     loadData(data: string): boolean;
+    getMEI(options?: Record<string, unknown>): string;
+    getPageCount(): number;
+    renderToTimemap(options?: Record<string, unknown>): string;
     renderToSVG(page?: number, xmlDeclaration?: boolean): string;
   }
 }

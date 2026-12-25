@@ -7,7 +7,7 @@ const EXAMPLE = 'Anton Bruckner — Locus iste'; // the work the app opens on
 const EXAMPLES = [EXAMPLE, 'Franz Schubert — Messe en sol — Kyrie']; // the works that come with the app
 const IMPORT = '__import__';
 const MANAGE = '__manage__';
-const ACTIONS = ['Ajouter une partition (.zip)…', 'Gérer mes partitions…']; // what the list of works ends with
+const ACTIONS = ['Ajouter une partition (.zip, MusicXML, MEI)…', 'Gérer mes partitions…']; // what the list of works ends with
 
 const works = (page: Page) => page.locator('.work-select option').allTextContents();
 const current = (page: Page) => page.locator('.work-select').evaluate((s: HTMLSelectElement) => s.selectedOptions[0]?.textContent ?? '');
@@ -168,7 +168,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   // a work is added from the panel: it opens, the panel closes
   panel = await manage(page);
   const chooser = page.waitForEvent('filechooser');
-  await panel.getByRole('button', { name: 'Ajouter une partition (.zip)…' }).click();
+  await panel.getByRole('button', { name: 'Ajouter une partition (.zip, MusicXML, MEI)…' }).click();
   await (await chooser).setFiles(`${FIXTURES}/solo.zip`);
   await expect(panel).toHaveCount(0);
   await expect.poll(() => current(page)).toBe('J. S. Bach — Deux chorals (solo)');
@@ -188,7 +188,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   // an archive that is refused says why in the panel itself
   panel = await manage(page);
   const again = page.waitForEvent('filechooser');
-  await panel.getByRole('button', { name: 'Ajouter une partition (.zip)…' }).click();
+  await panel.getByRole('button', { name: 'Ajouter une partition (.zip, MusicXML, MEI)…' }).click();
   await (await again).setFiles({ name: 'photo.zip', mimeType: 'application/zip', buffer: Buffer.from('not a zip') });
   await expect(panel.getByRole('alert')).toContainText('Ce fichier n’est pas une archive .zip lisible.');
 
@@ -283,13 +283,13 @@ for (const [name, voice] of [
     await expect(page.locator('.error')).toHaveCount(0);
     // the voice followed: the singer's own (the tenor) where the work has it, else its first
     await expect(page.locator('.lane-voice')).toHaveText(voice);
-    await expect(page.getByText('Pas d’images de pages pour cette œuvre.')).toBeVisible();
+    await expect(page.locator('.engraved-sheet svg')).toBeVisible({ timeout: 15_000 });
     await plays(page);
     if (name === 'solo') {
       // the app started on a work without pages: the pages of the next work opened are shown
       await page.reload();
       await lane(page);
-      await expect(page.getByText('Pas d’images de pages pour cette œuvre.')).toBeVisible();
+      await expect(page.locator('.engraved-sheet svg')).toBeVisible({ timeout: 15_000 });
       await page.locator('.work-select').selectOption({ label: EXAMPLE });
       await expect(page.locator('img[alt="Page 8"]')).toBeVisible();
     }
@@ -356,7 +356,7 @@ test('English: chosen in the settings, kept, asked by ?lang=en, and the pages of
   await expect(page.locator('.lane-voice')).toHaveText('Tenor');
   await expect(page.locator('.play')).toHaveAttribute('aria-label', 'Play');
   await expect(page.locator('.tracks-help')).toHaveAttribute('href', 'help.html');
-  expect(await works(page)).toEqual([...EXAMPLES, 'Add a score (.zip)…', 'Manage my scores…']);
+  expect(await works(page)).toEqual([...EXAMPLES, 'Add a score (.zip, MusicXML, MEI)…', 'Manage my scores…']);
   // an archive that is refused says why in the same language (the check runs in a worker)
   await add(page, { name: 'photo.zip', mimeType: 'application/zip', buffer: Buffer.from('not a zip') });
   await expect(page.locator('.error')).toContainText('This file is not a readable .zip archive.');
@@ -394,4 +394,54 @@ test('English: chosen in the settings, kept, asked by ?lang=en, and the pages of
   await page.locator('.masthead .open-app').click();
   await lane(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('transcribing a voice to Bb clarinet updates the lane, tessitura and audio mode', async ({ page }) => {
+  const errors = await ready(page);
+  await lane(page);
+  const trBtn = page.locator('.lane-tr');
+  await expect(trBtn).toBeVisible();
+  await trBtn.click();
+  const pop = page.locator('.tr-pop');
+  await expect(pop).toBeVisible();
+  await pop.getByRole('radio', { name: /Clarinette Si♭/ }).click();
+  await expect(trBtn).toHaveClass(/\bon\b/);
+  await expect(trBtn).toContainText('Clar. Si♭');
+  await expect(pop.locator('.tr-range')).toBeVisible();
+  await pop.getByRole('radio', { name: 'Hauteur écrite' }).click();
+  await expect(pop.getByRole('radio', { name: 'Hauteur écrite' })).toHaveAttribute('aria-checked', 'true');
+  // Re-rendered Verovio SVG stays healthy and playable
+  await expect(page.locator('.lane-svg svg g.note').first()).toBeVisible({ timeout: 15_000 });
+  await pop.getByRole('button', { name: 'Réinitialiser' }).click();
+  await expect(trBtn).not.toHaveClass(/\bon\b/);
+  expect(errors).toEqual([]);
+});
+
+test('importing a MusicXML score directly renders the engraved score and lane', async ({ page }) => {
+  const errors = await ready(page);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <work><work-title>Mélodie Test</work-title></work>
+  <part-list><score-part id="P1"><part-name>Flûte</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>1</divisions>
+        <key><fifths>0</fifths></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef><sign>G</sign><line>2</line></clef>
+      </attributes>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+    </measure>
+  </part>
+</score-partwise>`;
+  await add(page, { name: 'melodie.musicxml', mimeType: 'application/xml', buffer: Buffer.from(xml) });
+  await expect.poll(() => current(page)).toBe('Mélodie Test');
+  await lane(page);
+  await expect(page.locator('.lane-voice')).toHaveText('Flûte');
+  await expect(page.locator('.engraved-sheet svg')).toBeVisible({ timeout: 15_000 });
+  expect(errors).toEqual([]);
 });

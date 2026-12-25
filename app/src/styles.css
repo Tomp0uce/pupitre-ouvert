@@ -3157,8 +3157,8 @@ button.lane-voice > svg:last-child {
     display: none;
   }
 }
-/* the voice menu opens over the pages: above the page navigator while it is open */
-.lane-head:has(.voice-menu) {
+/* the voice menu and transcription popover open over the pages: above the page navigator while open */
+.lane-head:has(.voice-menu, .tr-pop) {
   z-index: 60;
 }
 
@@ -3618,4 +3618,354 @@ button.lane-voice > svg:last-child {
   place-items: center;
   width: 40px;
   padding: 0;
+}
+
+/* ---------- instrument transcription (Transcribe.tsx) ---------- */
+.tr-pick {
+  position: relative;
+  flex: none;
+  pointer-events: auto;
+}
+.lane-tr {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 8px;
+  border: 1px solid rgba(23, 24, 27, 0.18);
+  border-radius: 999px;
+  background: rgba(252, 251, 248, 0.92);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.lane-tr:hover {
+  background: #f0ece2;
+  border-color: rgba(23, 24, 27, 0.34);
+}
+.lane-tr.on {
+  background: rgba(var(--mark), 0.24);
+  border-color: rgba(178, 107, 0, 0.55);
+  color: var(--ink);
+  font-weight: 700;
+}
+.lane-tr.on.warn {
+  border-color: rgba(186, 46, 32, 0.65);
+}
+.lane-tr .tr-clef {
+  font-size: 14px;
+  line-height: 1;
+  color: var(--mark-ink);
+}
+.lane-tr .tr-oct-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(23, 24, 27, 0.1);
+  color: var(--ink);
+}
+.lane-tr .tr-warn-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ba2e20;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.lane-tr > svg:last-child {
+  opacity: 0.7;
+}
+.tr-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 45;
+  width: min(312px, calc(100vw - 24px));
+  padding: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(23, 24, 27, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tr-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tr-reset {
+  border: 0;
+  background: transparent;
+  color: var(--mark-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.tr-reset:hover {
+  background: rgba(var(--mark), 0.18);
+}
+.tr-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tr-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.tr-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tr-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 9px;
+  border: 1px solid rgba(23, 24, 27, 0.15);
+  border-radius: 9px;
+  background: #f5f3ec;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.tr-choice:hover {
+  border-color: rgba(23, 24, 27, 0.32);
+}
+.tr-choice.on {
+  background: rgba(var(--mark), 0.25);
+  border-color: var(--mark-ink);
+}
+.tr-choice b {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.tr-choice span {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+.tr-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+.tr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.tr-select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid rgba(23, 24, 27, 0.2);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+.tr-oct {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border: 1px solid rgba(23, 24, 27, 0.2);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.tr-oct button {
+  width: 32px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.tr-oct button:hover:not(:disabled) {
+  background: #f0ece2;
+}
+.tr-oct-val {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tr-range {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  border: 1px solid rgba(23, 24, 27, 0.12);
+  background: #f5f3ec;
+}
+.tr-range.has-warn {
+  background: #fdf2f0;
+  border-color: rgba(186, 46, 32, 0.35);
+}
+.tr-range.has-ext {
+  background: #fdf8eb;
+  border-color: rgba(178, 107, 0, 0.35);
+}
+.tr-range.is-ok {
+  background: #eff7f4;
+  border-color: rgba(24, 118, 92, 0.32);
+}
+.tr-range-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tr-range-span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.tr-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.tr-badge.warn {
+  background: #ba2e20;
+  color: #fff;
+}
+.tr-badge.ext {
+  background: rgba(178, 107, 0, 0.18);
+  color: #7a4700;
+}
+.tr-badge.ok {
+  background: rgba(24, 118, 92, 0.16);
+  color: #135d47;
+}
+.tr-suggest {
+  align-self: flex-start;
+  border: 1px solid rgba(23, 24, 27, 0.24);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 7px;
+}
+.tr-suggest:hover {
+  background: rgba(var(--mark), 0.22);
+  border-color: var(--mark-ink);
+}
+.tr-audio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #ece9e0;
+}
+.tr-audio button {
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tr-audio button.on {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Tessitura highlights directly on the Verovio SVG notes in the scrolling lane */
+.lane-svg g.note.note-oor .notehead,
+.lane-svg g.note.note-oor .stem,
+.lane-svg g.note.note-oor .accid {
+  fill: #ba2e20;
+  stroke: #ba2e20;
+}
+.lane-svg g.note.note-ext .notehead,
+.lane-svg g.note.note-ext .accid {
+  fill: #9c5b00;
+  stroke: #9c5b00;
+}
+
+/* Engraved score pages (MusicXML / MEI imported without scanned paper images) */
+.engraved-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+}
+.engraved-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12px 16px 64px;
+}
+.engraved-sheet {
+  width: min(820px, 100%);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.engraved-sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.engraved-sheet g.measure {
+  cursor: pointer;
+}
+.engraved-sheet g.measure:hover {
+  opacity: 0.82;
+}
+.engraved-pg {
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chrome-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane-tr,
+  .tr-choice {
+    transition: none;
+  }
 }

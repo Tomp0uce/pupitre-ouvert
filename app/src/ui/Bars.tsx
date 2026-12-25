@@ -44,7 +44,7 @@ export function TopBar() {
             <option value={x.id}>{x.composer ? `${x.composer} — ${x.title}` : x.title}</option>
           ))}
           <hr />
-          <option value={IMPORT}>{tt('Ajouter une partition (.zip)…')}</option>
+          <option value={IMPORT}>{tt('Ajouter une partition (.zip, MusicXML, MEI)…')}</option>
           <option value={MANAGE}>{tt('Gérer mes partitions…')}</option>
         </select>
       </div>
@@ -204,12 +204,12 @@ function EndModeControl() {
   );
 }
 
-/** Opens the file picker for a work's .zip. `added`: called once the work chosen is added and
- *  on the screen. */
+/** Opens the file picker for a work's .zip or a MusicXML/MEI score. `added`: called once the work
+ *  chosen is added and on the screen. */
 export function pickZip(added?: () => void) {
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = '.zip,application/zip';
+  input.accept = '.zip,application/zip,.musicxml,.xml,.mxl,.mei,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml';
   input.onchange = () => input.files?.[0] && void importZip(input.files[0]).then((ok) => ok && added?.());
   input.click();
 }

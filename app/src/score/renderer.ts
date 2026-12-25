@@ -76,6 +76,25 @@ class Renderer {
   async line(mei: string, options: Record<string, unknown>): Promise<string> {
     return (await this.call<{ svg: string }>({ kind: 'line', mei, options })).svg;
   }
+
+  /** Convert MusicXML or MEI into canonical MEI + Verovio timemap. */
+  async importScore(data: string): Promise<{ mei: string; timemap: TimemapEntry[] }> {
+    return await this.call<{ mei: string; timemap: TimemapEntry[] }>({ kind: 'import', data });
+  }
+
+  /** Render one engraved page of an MEI document (used when a score has no scanned page photos). */
+  async page(mei: string, page: number, options: Record<string, unknown>): Promise<{ count: number; page: number; svg: string }> {
+    return await this.call<{ count: number; page: number; svg: string }>({ kind: 'page', mei, page, options });
+  }
+}
+
+export interface TimemapEntry {
+  tstamp: number;
+  qstamp?: number;
+  tempo?: number;
+  measureOn?: string;
+  on?: string[];
+  off?: string[];
 }
 
 let instance: Renderer | null = null;

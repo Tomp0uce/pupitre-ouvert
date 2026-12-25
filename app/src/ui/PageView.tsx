@@ -2,7 +2,10 @@
 // Click a measure to play from there. Pages turn by themselves while playing.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Movement, Page, PageMeasure } from '../pack/types';
-import { movement, myPart, nextMovement, openMovement, playing, position, prefs, previousMovement, seekParked, startFrom, tracksOpen, tracksRoom, work } from '../state';
+import { movement, myPart, nextMovement, openMovement, playing, position, prefs, previousMovement, seekParked, startFrom, tracksOpen, tracksRoom, transcribe, work } from '../state';
+import { renderer } from '../score/renderer';
+import { filterMei } from '../score/meiFilter';
+import { applyTargetClef, isTranscribeActive, targetClefOf, verovioTransposeInterval } from '../score/transcribe';
 import { measureIndexAt, ticker } from './timing';
 import { canHover, phoneLayout, reducedMotion } from './media';
 import { Icon } from './Icon';
@@ -654,7 +657,7 @@ export function PageView() {
     }
   };
 
-  if (!pages.length) return <div class="pages-wrap empty-pages">{tt('Pas d’images de pages pour cette œuvre.')}</div>;
+  if (!pages.length) return <EngravedPages />;
 
   const pageLabel = [...new Set(visible.map((v) => v.p.page))].join('–');
   const atStart = start === 0;
@@ -873,6 +876,96 @@ function GoTo({ pages, mv, onPage, onMeasure, onClose }: { pages: Page[]; mv: Mo
           {movementNumber(mv.title) !== mv.title ? tt('Mouvement {mv}, mesures {first} à {last}', { mv: movementNumber(mv.title), first, last }) : tt('Mesures {first} à {last}', { first, last })}
         </small>
       </form>
+    </div>
+  );
+}
+
+/** Engraved sheet music view (via Verovio) for imported MusicXML/MEI scores that have no scanned
+ *  page images. Shows the full score by default, or the transposed part when transcription is active. */
+function EngravedPages() {
+  const w = work.value;
+  const mv = movement.value;
+  const me = myPart.value;
+  const tr = transcribe.value;
+  const [page, setPage] = useState(1);
+  const [count, setCount] = useState(1);
+  const [svg, setSvg] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setPage(1);
+  }, [w?.pack.id, mv?.id, me, tr.source, tr.target, tr.octave]);
+
+  useEffect(() => {
+    if (!w || !mv) return;
+    let ok = true;
+    setLoading(true);
+    const run = async () => {
+      let mei = await w.getFile(mv.mei);
+      const active = isTranscribeActive(tr);
+      const trInterval = verovioTransposeInterval(tr);
+      const trClef = targetClefOf(tr);
+      if (active) {
+        const staves = mv.parts.find((p) => p.id === me)?.staves ?? [];
+        if (staves.length) mei = filterMei(mei, staves, null);
+        if (trClef) mei = applyTargetClef(mei, trClef);
+      }
+      const res = await renderer().page(mei, page, {
+        scale: 38,
+        pageWidth: 2100,
+        pageHeight: 2970,
+        adjustPageHeight: true,
+        breaks: 'auto',
+        header: 'auto',
+        footer: 'none',
+        svgViewBox: true,
+        svgFormatRaw: true,
+        ...(trInterval ? { transpose: trInterval } : {}),
+      });
+      if (!ok) return;
+      setCount(res.count);
+      setSvg(res.svg);
+      setLoading(false);
+    };
+    void run().catch((e) => {
+      console.warn('engraved', e);
+      if (ok) setLoading(false);
+    });
+    return () => {
+      ok = false;
+    };
+  }, [w, mv?.id, me, page, tr.source, tr.target, tr.octave]);
+
+  const onScoreClick = (e: MouseEvent) => {
+    if (!mv) return;
+    const mEl = (e.target as Element | null)?.closest('g.measure');
+    if (!mEl) return;
+    const idx = mv.measures.findIndex((m) => m.id === mEl.id);
+    if (idx >= 0) startFrom(mv.measures[idx].t);
+  };
+
+  if (!mv) return <div class="pages-wrap empty-pages">{tt('Pas d’images de pages pour cette œuvre.')}</div>;
+  return (
+    <div class="pages-wrap engraved-wrap">
+      <div class="engraved-scroll">
+        <div class="engraved-sheet" onClick={onScoreClick} dangerouslySetInnerHTML={{ __html: svg }} />
+        {loading && !svg && <div class="empty-pages">{tt('Préparation de la partition…')}</div>}
+      </div>
+      {count > 1 && (
+        <div class="page-nav-box">
+          <nav class="page-nav" aria-label={tt('Pages et mesures')}>
+            <button class="pn-turn" aria-label={tt('Page précédente')} disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
+              <Icon name="chevron-left" size={20} />
+            </button>
+            <span class="engraved-pg">
+              {tt('Page {n}', { n: page })} / {count}
+            </span>
+            <button class="pn-turn" aria-label={tt('Page suivante')} disabled={page >= count} onClick={() => setPage((p) => Math.min(count, p + 1))}>
+              <Icon name="chevron-right" size={20} />
+            </button>
+          </nav>
+        </div>
+      )}
     </div>
   );
 }

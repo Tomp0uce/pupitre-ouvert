@@ -4,7 +4,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { airySyllables, filterMei } from '../score/meiFilter';
 import { lineOptions, renderer } from '../score/renderer';
-import { between, followPart, holdNote, heldNote, lyricVerses, movement, myPart, playing, position, prefs, releaseNote, startFrom, work } from '../state';
+import { analyzeRange, applyTargetClef, isTranscribeActive, netSemitones, targetClefOf, transposedFifths, verovioTransposeInterval } from '../score/transcribe';
+import { between, followPart, holdNote, heldNote, lyricVerses, movement, myPart, playing, position, prefs, releaseNote, startFrom, transcribe, work } from '../state';
+import { TranscribePicker } from './Transcribe';
 import { useDismiss } from './popover';
 import { LA_HZ, noteName } from '../audio/notes';
 import type { LoadedPack, Movement, PackNote } from '../pack/types';
@@ -66,6 +68,7 @@ export function Lane() {
   const me = myPart.value;
   const size = Math.max(0, Math.min(2, prefs.value.laneSize));
   const verses = lyricVerses.value;
+  const tr = transcribe.value;
   const scroller = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<'loading' | 'ready'>('loading');
@@ -108,15 +111,29 @@ export function Lane() {
     pendingBuild.current = false;
     const render = async () => {
       const staves = mv.parts.find((p) => p.id === me)?.staves ?? [];
+      const trInterval = verovioTransposeInterval(tr);
+      const trClef = targetClefOf(tr);
       // the filtered MEI (DOMParser + serialisation of a 2 MB document, on the main thread) is
       // kept: changing only the size of the line renders it again without filtering again
-      const key = `${w.pack.id}|${mv.id}|${staves.join('.')}|${verses?.join(',') ?? ''}`;
+      const key = `${w.pack.id}|${mv.id}|${staves.join('.')}|${verses?.join(',') ?? ''}|${trClef ? `${trClef.sign}${trClef.line}` : ''}`;
       const wide = !phoneLayout();
       if (wide && host.current && !host.current.firstElementChild) host.current.style.minHeight = `${lastHeight(`${key}|${size}`)}px`;
-      if (filtered?.w !== w || filtered.key !== key) filtered = { w, key, mei: airySyllables(filterMei(await w.getFile(mv.mei), staves, verses)) };
-      const svg = await renderer().line(filtered.mei, lineOptions(LANE_SCALES[size], staves.length, phoneLayout()));
+      if (filtered?.w !== w || filtered.key !== key) {
+        const base = airySyllables(filterMei(await w.getFile(mv.mei), staves, verses));
+        filtered = { w, key, mei: trClef ? applyTargetClef(base, trClef) : base };
+      }
+      const opts = { ...lineOptions(LANE_SCALES[size], staves.length, phoneLayout()), ...(trInterval ? { transpose: trInterval } : {}) };
+      const svg = await renderer().line(filtered.mei, opts);
       if (!ok || !host.current) return;
       host.current.innerHTML = svg;
+      // Highlight out-of-range and extreme-register notes directly on the transposed SVG
+      const range = analyzeRange(mv.notes, me, tr);
+      if (range.outIds.size || range.extremeIds.size) {
+        host.current.querySelectorAll('g.note').forEach((g) => {
+          if (range.outIds.has(g.id)) g.classList.add('note-oor');
+          else if (range.extremeIds.has(g.id)) g.classList.add('note-ext');
+        });
+      }
       host.current.style.minHeight = '';
       if (wide) keepHeight(`${key}|${size}`, host.current.offsetHeight);
       if (scroller.current && scroller.current.clientWidth > 0) build();
@@ -135,7 +152,7 @@ export function Lane() {
       ok = false;
       window.clearTimeout(timer);
     };
-  }, [w, mv?.id, me, size, verses?.join(',')]);
+  }, [w, mv?.id, me, size, verses?.join(','), tr.source, tr.target, tr.octave]);
 
   function build() {
     const h = host.current!;
@@ -536,13 +553,19 @@ export function Lane() {
       <div class="playhead" style={{ left: `${PLAYHEAD * 100}%` }} />
       <div class="lane-head">
         <VoicePicker name={partName} />
+        <TranscribePicker />
         {myP && <LaneInfo staves={myP.staves} />}
         {/* when I come in (or that my part is over): at the right end of the header row */}
         <button class="lane-entry" ref={entryRef} aria-live="polite" disabled onClick={() => entryAt.current >= 0 && startFrom(entryAt.current)} />
       </div>
       {bubble && held && (
         <div class="bubble" style={{ left: `${bubble.x}px`, top: `${bubble.y}px` }}>
-          {noteName(held.midi)}
+          {(() => {
+            const orig = index.current?.byEl.get(held.id);
+            if (!orig || !isTranscribeActive(tr)) return noteName(held.midi);
+            const written = Math.max(12, Math.min(120, orig.midi + netSemitones(tr)));
+            return written === held.midi ? noteName(written) : `${noteName(written)} (${noteName(held.midi)})`;
+          })()}
         </div>
       )}
       {status === 'loading' && <div class="lane-status" role="status">{tt('Préparation de la ligne…')}</div>}
@@ -694,12 +717,14 @@ function entryText(el: HTMLElement, nn: number | string, k: number): string {
 function LaneInfo({ staves }: { staves: number[] }) {
   const mv = movement.value;
   const n = now.value;
+  const tr = transcribe.value;
   const i = n.mv === mv ? n.i : 0;
   const m = mv?.measures[i];
   if (!mv || !m) return null;
-  const clefs = staves.map((st) => clefAt(mv, st, i)).filter((c) => c !== null);
-  const fifths = fifthsOf(m);
-  const key = keyNameAt(mv, i);
+  const trClef = targetClefOf(tr);
+  const clefs = trClef ? [trClef] : staves.map((st) => clefAt(mv, st, i)).filter((c) => c !== null);
+  const fifths = transposedFifths(fifthsOf(m), tr);
+  const key = isTranscribeActive(tr) ? null : keyNameAt(mv, i);
   const name = key && keyLabel(key); // in the language shown
   const [num, den] = m.ts;
   const said = [...clefs.map(clefWords), tt('armure : {sig}', { sig: signatureWords(fifths) }), tt('mesure à {num}/{den}', { num, den }), name ? tt('ton : {name}', { name }) : '', tt('diapason : la {hz} Hz', { hz: LA_HZ })]

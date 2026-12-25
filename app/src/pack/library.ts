@@ -2,6 +2,7 @@
 import { strToU8, zipSync, type Zippable } from 'fflate';
 import { del, get, set, keys } from './db';
 import { check, summary, unpackAndStore, type StoredPack, type WorkSummary } from './unpack';
+import { importScoreFile } from './importScore';
 import type { LoadedPack, Pack } from './types';
 import { takeKey } from '../audio/take';
 import { forgetProgress } from '../memo/store';
@@ -125,6 +126,13 @@ export async function importWorkZip(file: Blob | ArrayBuffer): Promise<WorkSumma
     const r = await inWorker(zip);
     s = r === 'no-worker' ? await unpackAndStore(new Uint8Array(zip)) : r;
   }
+  cache.delete(s.id);
+  return s;
+}
+
+/** Import a .musicxml, .xml, .mxl, or .mei score directly into IndexedDB. */
+export async function importWorkScore(file: File): Promise<WorkSummary> {
+  const s = await importScoreFile(file);
   cache.delete(s.id);
   return s;
 }

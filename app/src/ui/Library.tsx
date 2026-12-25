@@ -133,7 +133,7 @@ export function Library() {
         <footer class="lib-foot">
           {/* the work added is on the screen: the panel has done its job */}
           <button class="pop-action" onClick={() => pickZip(close)}>
-            {tt('Ajouter une partition (.zip)…')}
+            {tt('Ajouter une partition (.zip, MusicXML, MEI)…')}
           </button>
           <p>{tt('Les partitions ajoutées restent sur cet appareil, dans ce navigateur.')}</p>
         </footer>
