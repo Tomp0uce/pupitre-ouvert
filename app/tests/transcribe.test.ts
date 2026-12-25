@@ -26,6 +26,9 @@ describe('verovioTransposeInterval', () => {
     expect(verovioTransposeInterval(cfg({ target: 'clarinet-bb', octave: -1 }))).toBe('-m7');
     expect(verovioTransposeInterval(cfg({ source: 'clarinet-bb', target: 'concert', octave: 1 }))).toBe('+m7');
     expect(verovioTransposeInterval(cfg({ source: 'clarinet-bb', target: 'concert', octave: -1 }))).toBe('-M9');
+    // Enharmonic wrap: B major (5#) -> Bb clarinet uses +d3 (Db major, 5b) matching transposedFifths
+    expect(verovioTransposeInterval(cfg({ target: 'clarinet-bb' }), 5)).toBe('+d3');
+    expect(verovioTransposeInterval(cfg({ source: 'clarinet-bb', target: 'concert' }), -5)).toBe('-d3');
   });
 });
 
@@ -55,6 +58,8 @@ describe('applyTargetClef', () => {
     expect(out).not.toContain('dis="8"');
     expect(out).not.toContain('shape="F"');
     expect(out).not.toContain('shape="C"');
+    // Mid-score clef was removed rather than redrawn as a redundant treble clef
+    expect(out.match(/<clef\b/g)?.length).toBe(1);
   });
 });
 

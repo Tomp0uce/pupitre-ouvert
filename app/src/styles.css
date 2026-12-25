@@ -3656,9 +3656,13 @@ button.lane-voice > svg:last-child {
   border-color: rgba(186, 46, 32, 0.65);
 }
 .lane-tr .tr-clef {
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
   line-height: 1;
   color: var(--mark-ink);
+}
+.lane-tr .tr-clef svg {
+  display: block;
 }
 .lane-tr .tr-oct-tag {
   font-size: 11px;
@@ -3688,7 +3692,9 @@ button.lane-voice > svg:last-child {
   left: 0;
   bottom: calc(100% + 6px);
   z-index: 45;
-  width: min(312px, calc(100vw - 24px));
+  width: min(312px, calc(100vw - 16px));
+  max-height: min(72dvh, 460px);
+  overflow-y: auto;
   padding: 12px;
   background: var(--paper);
   color: var(--ink);
@@ -3698,6 +3704,39 @@ button.lane-voice > svg:last-child {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+/* Phone upright: align popover with the left edge of the lane so it never clips off the right */
+@media (max-width: 520px) {
+  .tr-pick {
+    position: static;
+  }
+  .tr-pop {
+    left: 0;
+    width: min(312px, calc(100vw - 16px));
+  }
+}
+/* Phone held sideways (short viewport): open downwards with internal scroll, like .voice-menu */
+@media (orientation: landscape) and (max-height: 500px), (orientation: landscape) and (max-height: 760px) and (hover: none) {
+  .tr-pop {
+    bottom: auto;
+    top: calc(100% + 4px);
+    max-height: calc(100dvh - 88px);
+  }
+}
+@media (hover: none) {
+  .lane-tr {
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+  .tr-oct {
+    height: 38px;
+  }
+  .tr-oct button {
+    width: 38px;
+  }
+  .tr-choice {
+    min-height: 44px;
+  }
 }
 .tr-head {
   display: flex;

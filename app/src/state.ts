@@ -236,7 +236,11 @@ export function setTranscribe(patch: Partial<TranscribeConfig>) {
     next.octave === DEFAULT_TRANSCRIBE.octave &&
     next.audio === DEFAULT_TRANSCRIBE.audio;
   setPrefs({ transcribe: isDefault ? undefined : next });
-  if (eng && movement.value) {
+  // Only interrupt/reconfigure audio when the resulting playback MIDI shifts actually changed.
+  const audioChanged =
+    audioMidiShift(cur, true) !== audioMidiShift(next, true) ||
+    audioMidiShift(cur, false) !== audioMidiShift(next, false);
+  if (audioChanged && eng && movement.value) {
     const wasPlaying = playing.value;
     const at = position();
     if (wasPlaying) pause();
@@ -315,14 +319,6 @@ export function unmuteAll() {
   for (const p of mv.parts) tracks[p.id] = { ...trackOf(p), mute: false, solo: false, support: false };
   setPrefs({ tracks });
   applyMix();
-  // When listening at written pitch, changing the followed part changes which part is shifted.
-  if (eng && transcribe.value.audio === 'written') {
-    const wasPlaying = playing.value;
-    const at = position();
-    if (wasPlaying) pause();
-    configure();
-    if (wasPlaying) void play(at);
-  }
 }
 
 /** The track list is open. Phones: it takes the line's place while open, and is closed at each

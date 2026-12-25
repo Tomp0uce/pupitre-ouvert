@@ -1,9 +1,11 @@
 // Direct browser import of MusicXML (.musicxml, .xml, .mxl) and MEI (.mei) scores.
-// Uses Verovio (WASM worker) to convert MusicXML -> MEI and generate the timemap, then builds
-// a standard Pupitre Pack stored in IndexedDB alongside .zip archives.
+// Uses Verovio (WASM worker) to convert MusicXML -> MEI, generate the timemap, and resolve
+// exact MIDI pitches (per-staff key signatures & time-ordered accidentals), then builds a
+// standard Pupitre Pack stored in IndexedDB alongside .zip archives.
 import { strFromU8, unzipSync } from 'fflate';
 import { set } from './db';
 import { check, summary, type StoredPack, type WorkSummary } from './unpack';
+import { problems } from './validate';
 import { PACK_MAJOR, type Clef, type Measure, type Movement, type Pack, type PackNote, type Part } from './types';
 import { renderer, type TimemapEntry } from '../score/renderer';
 import { tt } from '../i18n';
@@ -17,8 +19,13 @@ export function isScoreFile(name: string): boolean {
 export async function readScoreText(file: File | Blob, filename: string): Promise<string> {
   const lower = filename.toLowerCase();
   if (lower.endsWith('.mxl')) {
-    const buf = new Uint8Array(await file.arrayBuffer());
-    const entries = unzipSync(buf);
+    let entries: Record<string, Uint8Array>;
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      entries = unzipSync(buf);
+    } catch {
+      throw new Error(tt('Archive .mxl invalide : aucun fichier MusicXML trouvé.'));
+    }
     let rootPath: string | null = null;
     const containerBytes = entries['META-INF/container.xml'];
     if (containerBytes) {
@@ -42,7 +49,6 @@ const PNAME_FR: Record<string, string> = { c: 'do', d: 're', e: 'mi', f: 'fa', g
 const ACCID_SEMI: Record<string, number> = { s: 1, f: -1, n: 0, ss: 2, x: 2, ff: -2 };
 const SHARP_ORDER = ['f', 'c', 'g', 'd', 'a', 'e', 'b'];
 const FLAT_ORDER = ['b', 'e', 'a', 'd', 'g', 'c', 'f'];
-// Major tonic pitch class (0..11) for fifths -7..+7
 const FIFTHS_TONIC = (f: number) => (((f * 7) % 12) + 12) % 12;
 
 function parseKeySig(sig: string | null | undefined): number | null {
@@ -77,33 +83,50 @@ function slugify(s: string): string {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 48) || 'partition'
+      .slice(0, 36) || 'partition'
   );
+}
+
+/** Deterministic 8-char hex FNV-1a hash so non-Latin or duplicate titles never overwrite each other. */
+function shortHash(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
 }
 
 function isAccompName(name: string): boolean {
   return /\b(piano|klavier|orgue|organ|clavecin|harpsichord|harpe|harp|accomp)/i.test(name);
 }
 
-function attrOf(el: Element, name: string): string | null {
-  return el.getAttribute(name);
-}
-
 function clefFromAttrs(el: Element, m: number, prefix: string): Clef | null {
-  const shape = attrOf(el, `${prefix}shape`);
-  const line = Number(attrOf(el, `${prefix}line`));
+  const shape = el.getAttribute(`${prefix}shape`);
+  const line = Number(el.getAttribute(`${prefix}line`));
   if (!shape || !Number.isFinite(line)) return null;
   const sign = shape === 'G' || shape === 'F' || shape === 'C' || shape === 'percussion' ? shape : 'G';
-  const dis = attrOf(el, `${prefix}dis`);
-  const disPlace = attrOf(el, `${prefix}dis.place`);
+  const dis = el.getAttribute(`${prefix}dis`);
+  const disPlace = el.getAttribute(`${prefix}dis.place`);
   let octave: number | undefined;
   if (dis === '8') octave = disPlace === 'above' ? 1 : -1;
   else if (dis === '15') octave = disPlace === 'above' ? 2 : -2;
   return octave ? { m, sign, line, octave } : { m, sign, line };
 }
 
-/** Build a Pupitre Pack from canonical MEI + Verovio timemap (pure, testable without IndexedDB). */
-export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], filename: string): Pack {
+/** Strip Verovio repeat-pass suffix (`-rend2`, `-rend3`...) back to the base MEI xml:id. */
+function baseXmlId(rawId: string): string {
+  return rawId.replace(/-rend\d+$/, '');
+}
+
+/** Build a Pupitre Pack from canonical MEI + Verovio timemap + optional Verovio MIDI pitch map
+ *  (pure, testable without IndexedDB). Always stores concert pitch (applying `trans.semi`). */
+export function buildPackFromMei(
+  mei: string,
+  timemap: readonly TimemapEntry[],
+  filename: string,
+  verovioPitches?: Readonly<Record<string, number>>,
+): Pack {
   const doc = new DOMParser().parseFromString(mei, 'application/xml');
   if (!doc.documentElement || doc.documentElement.localName === 'parsererror') {
     throw new Error(tt('Le fichier musical n’a pas pu être lu.'));
@@ -115,15 +138,21 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
   const compEl = doc.querySelector('persName[role="composer"], composer, respStmt persName');
   const composer = compEl?.textContent?.trim() || '';
 
-  // 1. Parts and initial clefs from scoreDef / staffDef
+  // 1. Parts, initial clefs, per-staff key signatures, and per-staff transpositions (`trans.semi`)
   const scoreDef = doc.querySelector('scoreDef');
   const staffDefs = Array.from(doc.querySelectorAll('scoreDef staffDef'));
   const staffToPart = new Map<string, string>();
+  const staffTransSemi = new Map<string, number>();
+  const staffFifths = new Map<string, number>();
   const parts: Part[] = [];
   const clefs: Record<string, Clef[]> = {};
   const seenStaves = new Set<string>();
 
-  // Group braced grand staves (e.g. Piano) into one Part
+  const defaultScoreFifths =
+    parseKeySig(scoreDef?.getAttribute('keysig')) ??
+    parseKeySig(scoreDef?.querySelector(':scope > keySig')?.getAttribute('sig')) ??
+    0;
+
   const staffGrps = Array.from(doc.querySelectorAll('scoreDef staffGrp'));
   const bracedStaves = new Set<Element>();
   for (const grp of staffGrps) {
@@ -152,6 +181,14 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
     const n = Number(nStr) || 1;
     const c = clefFromAttrs(sd, 0, 'clef.') ?? (sd.querySelector('clef') ? clefFromAttrs(sd.querySelector('clef')!, 0, '') : null);
     if (c) clefs[nStr] = [c];
+    const tsVal = Number(sd.getAttribute('trans.semi'));
+    if (Number.isFinite(tsVal) && tsVal !== 0) staffTransSemi.set(nStr, tsVal);
+    const sf =
+      parseKeySig(sd.getAttribute('keysig')) ??
+      parseKeySig(sd.querySelector(':scope > keySig')?.getAttribute('sig')) ??
+      defaultScoreFifths;
+    staffFifths.set(nStr, sf);
+
     if (bracedStaves.has(sd) || seenStaves.has(nStr)) continue;
     seenStaves.add(nStr);
     const rawName =
@@ -173,34 +210,43 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
   if (!parts.length) {
     parts.push({ id: 'P1', name: tt('Partie 1'), sourceName: 'Part 1', kind: 'voice', staves: [1] });
     staffToPart.set('1', 'P1');
+    staffFifths.set('1', defaultScoreFifths);
   }
 
-  // 2. Index timemap by measure id and note id
+  // 2. Index timemap: support repeated passes (`-rend2`...) so repeats play instead of silence
   const measureTime = new Map<string, { t: number; q: number }>();
-  const noteOn = new Map<string, number>();
-  const noteOff = new Map<string, number>();
+  const rawOn = new Map<string, number>();
+  const rawOff = new Map<string, number>();
+  const baseToRawIds = new Map<string, string[]>();
   let maxT = 0;
 
   for (const ev of timemap) {
     if (ev.tstamp > maxT) maxT = ev.tstamp;
-    if (ev.measureOn && !measureTime.has(ev.measureOn)) {
-      measureTime.set(ev.measureOn, { t: Math.round(ev.tstamp), q: ev.qstamp ?? 0 });
+    if (ev.measureOn) {
+      const bm = baseXmlId(ev.measureOn);
+      if (!measureTime.has(bm)) {
+        measureTime.set(bm, { t: Math.round(ev.tstamp), q: ev.qstamp ?? 0 });
+      }
     }
     if (ev.on) {
-      for (const id of ev.on) if (!noteOn.has(id)) noteOn.set(id, Math.round(ev.tstamp));
+      for (const rawId of ev.on) {
+        if (!rawOn.has(rawId)) {
+          rawOn.set(rawId, Math.round(ev.tstamp));
+          const base = baseXmlId(rawId);
+          let list = baseToRawIds.get(base);
+          if (!list) baseToRawIds.set(base, (list = []));
+          list.push(rawId);
+        }
+      }
     }
     if (ev.off) {
-      for (const id of ev.off) noteOff.set(id, Math.round(ev.tstamp));
+      for (const rawId of ev.off) rawOff.set(rawId, Math.round(ev.tstamp));
     }
   }
 
-  // 3. Initial key signature & meter from scoreDef
-  let curFifths =
-    parseKeySig(scoreDef?.getAttribute('keysig')) ??
-    parseKeySig(scoreDef?.querySelector('keySig')?.getAttribute('sig')) ??
-    parseKeySig(staffDefs[0]?.getAttribute('keysig')) ??
-    parseKeySig(staffDefs[0]?.querySelector('keySig')?.getAttribute('sig')) ??
-    0;
+  // 3. Initial score-level meter and concert key signature
+  const firstStaffN = String(parts[0].staves[0] ?? 1);
+  let curFifths = staffFifths.get(firstStaffN) ?? defaultScoreFifths;
   let curTs: [number, number] = [
     Number(scoreDef?.getAttribute('meter.count') ?? scoreDef?.querySelector('meterSig')?.getAttribute('count') ?? 4) || 4,
     Number(scoreDef?.getAttribute('meter.unit') ?? scoreDef?.querySelector('meterSig')?.getAttribute('unit') ?? 4) || 4,
@@ -228,11 +274,20 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
     const nLabel = mEl.getAttribute('n') ?? String(mIdx + 1);
     const mt = measureTime.get(mid) ?? { t: measures.length ? measures[measures.length - 1].t : 0, q: 0 };
 
-    // Check for preceding scoreDef changes inside section
+    // Update key signatures & meter from any preceding <scoreDef>
     const prevEl = mEl.previousElementSibling;
     if (prevEl?.localName === 'scoreDef') {
-      const f = parseKeySig(prevEl.getAttribute('keysig')) ?? parseKeySig(prevEl.querySelector('keySig')?.getAttribute('sig'));
-      if (f !== null) curFifths = f;
+      const f = parseKeySig(prevEl.getAttribute('keysig')) ?? parseKeySig(prevEl.querySelector(':scope > keySig')?.getAttribute('sig'));
+      if (f !== null) {
+        curFifths = f;
+        for (const k of staffFifths.keys()) staffFifths.set(k, f);
+      }
+      for (const sd of Array.from(prevEl.querySelectorAll('staffDef'))) {
+        const sn = sd.getAttribute('n');
+        const sf = parseKeySig(sd.getAttribute('keysig')) ?? parseKeySig(sd.querySelector(':scope > keySig')?.getAttribute('sig'));
+        if (sn && sf !== null) staffFifths.set(sn, sf);
+      }
+      if (staffFifths.has(firstStaffN)) curFifths = staffFifths.get(firstStaffN)!;
       const mc = Number(prevEl.getAttribute('meter.count') ?? prevEl.querySelector('meterSig')?.getAttribute('count'));
       const mu = Number(prevEl.getAttribute('meter.unit') ?? prevEl.querySelector('meterSig')?.getAttribute('unit'));
       if (mc > 0 && mu > 0) curTs = [mc, mu];
@@ -250,23 +305,29 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
       ts: [curTs[0], curTs[1]],
     });
 
-    const ksMap = keySigAccids(curFifths);
     for (const stEl of Array.from(mEl.getElementsByTagName('staff'))) {
       const stN = stEl.getAttribute('n') ?? '1';
       const partId = staffToPart.get(stN) ?? parts[0].id;
+      const transSemi = staffTransSemi.get(stN) ?? 0;
+      const ksMap = keySigAccids(staffFifths.get(stN) ?? curFifths);
       const barAcc = new Map<string, number>();
 
-      // Mid-measure clef changes
-      for (const cEl of Array.from(stEl.getElementsByTagName('clef'))) {
-        const c = clefFromAttrs(cEl, mIdx, '');
-        if (c) (clefs[stN] ??= []).push(c);
+      // Mid-measure clef changes: a clef appearing AFTER notes in the bar is cautionary for mIdx + 1
+      let seenNoteInStaff = false;
+      for (const el of Array.from(stEl.getElementsByTagName('*'))) {
+        if (el.localName === 'note') seenNoteInStaff = true;
+        else if (el.localName === 'clef') {
+          const targetM = seenNoteInStaff ? mIdx + 1 : mIdx;
+          const c = clefFromAttrs(el, targetM, '');
+          if (c) (clefs[stN] ??= []).push(c);
+        }
       }
 
       for (const nEl of Array.from(stEl.getElementsByTagName('note'))) {
         const id = nEl.getAttribute('xml:id');
         if (!id || tiePrev.has(id)) continue;
-        const tStart = noteOn.get(id);
-        if (tStart === undefined) continue;
+        const occurrences = baseToRawIds.get(id);
+        if (!occurrences?.length) continue;
 
         const pname = (nEl.getAttribute('pname') ?? '').toLowerCase();
         const oct = Number(nEl.getAttribute('oct'));
@@ -281,43 +342,60 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
           chain.push(nxt);
           curId = nxt;
         }
-        const tEnd = noteOff.get(curId) ?? noteOff.get(id) ?? tStart + 250;
-        const d = Math.max(40, tEnd - tStart);
 
-        // Determine accidental: explicit accid.ges -> child <accid accid.ges/accid> -> bar accidental -> key signature
-        const accEl = nEl.querySelector('accid');
-        const rawAcc =
-          nEl.getAttribute('accid.ges') ??
-          accEl?.getAttribute('accid.ges') ??
-          nEl.getAttribute('accid') ??
-          accEl?.getAttribute('accid');
-        let acc: number;
-        const pitchKey = `${pname}${oct}`;
-        if (rawAcc && rawAcc in ACCID_SEMI) {
-          acc = ACCID_SEMI[rawAcc];
-          barAcc.set(pitchKey, acc);
-        } else if (barAcc.has(pitchKey)) {
-          acc = barAcc.get(pitchKey)!;
+        // Prefer Verovio's exact resolved MIDI pitch (per-staff key sig + time-ordered accidentals);
+        // fall back to local MEI calculation if unavailable (e.g. unit tests without Verovio map).
+        let writtenMidi: number;
+        let sp: string | undefined;
+        if (verovioPitches && typeof verovioPitches[id] === 'number') {
+          writtenMidi = verovioPitches[id];
+          const expectedNat = (oct + 1) * 12 + PNAME_SEMI[pname];
+          sp = transSemi === 0 ? spelledName(pname, writtenMidi - expectedNat) : undefined;
         } else {
-          acc = ksMap[pname] ?? 0;
+          const accEl = nEl.querySelector('accid');
+          const rawAcc =
+            nEl.getAttribute('accid.ges') ??
+            accEl?.getAttribute('accid.ges') ??
+            nEl.getAttribute('accid') ??
+            accEl?.getAttribute('accid');
+          let acc: number;
+          const pitchKey = `${pname}${oct}`;
+          if (rawAcc && rawAcc in ACCID_SEMI) {
+            acc = ACCID_SEMI[rawAcc];
+            barAcc.set(pitchKey, acc);
+          } else if (barAcc.has(pitchKey)) {
+            acc = barAcc.get(pitchKey)!;
+          } else {
+            acc = ksMap[pname] ?? 0;
+          }
+          writtenMidi = (oct + 1) * 12 + PNAME_SEMI[pname] + acc;
+          sp = transSemi === 0 ? spelledName(pname, acc) : undefined;
         }
 
-        const midi = (oct + 1) * 12 + PNAME_SEMI[pname] + acc;
+        // Store concert pitch so transposing instruments sound in tune with the ensemble
+        const midi = writtenMidi + transSemi;
         if (midi < 12 || midi > 120) continue;
 
-        const sp = spelledName(pname, acc);
-        const note: PackNote = {
-          id,
-          ...(chain.length > 1 ? { ids: chain } : {}),
-          part: partId,
-          m: mIdx,
-          t: tStart,
-          d,
-          midi,
-          ...(sp ? { sp } : {}),
-        };
-        rawNotes.push(note);
-        if (tStart + d > maxT) maxT = tStart + d;
+        // Emit one PackNote per repeat pass (all sharing the base MEI xml:id)
+        for (const rawStartId of occurrences) {
+          const suffix = rawStartId.slice(id.length); // '' or '-rend2'...
+          const tStart = rawOn.get(rawStartId)!;
+          const rawEndId = `${curId}${suffix}`;
+          const tEnd = rawOff.get(rawEndId) ?? rawOff.get(rawStartId) ?? tStart + 250;
+          const d = Math.max(40, tEnd - tStart);
+          const note: PackNote = {
+            id,
+            ...(chain.length > 1 ? { ids: chain } : {}),
+            part: partId,
+            m: mIdx,
+            t: tStart,
+            d,
+            midi,
+            ...(sp ? { sp } : {}),
+          };
+          rawNotes.push(note);
+          if (tStart + d > maxT) maxT = tStart + d;
+        }
       }
     }
   });
@@ -343,7 +421,7 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
 
   const pack: Pack = {
     version: PACK_MAJOR,
-    id: `score-${slugify(title)}`,
+    id: `score-${slugify(title)}-${shortHash(mei)}`,
     title,
     composer,
     defaultPart: parts[0].id,
@@ -351,17 +429,24 @@ export function buildPackFromMei(mei: string, timemap: readonly TimemapEntry[], 
     pages: [],
   };
   check(pack);
+  const errs = problems(pack, { [mv.mei]: mei }, []);
+  if (errs.length) throw new Error(errs.join('\n'));
   return pack;
 }
 
 /** Import a .musicxml, .xml, .mxl, or .mei file directly in the browser and store in IndexedDB. */
 export async function importScoreFile(file: File): Promise<WorkSummary> {
   const raw = await readScoreText(file, file.name);
-  const { mei, timemap } = await renderer().importScore(raw);
-  const pack = buildPackFromMei(mei, timemap, file.name);
+  let converted: { mei: string; timemap: TimemapEntry[]; pitches: Record<string, number> };
+  try {
+    converted = await renderer().importScore(raw);
+  } catch {
+    throw new Error(tt('Le fichier musical n’a pas pu être lu.'));
+  }
+  const pack = buildPackFromMei(converted.mei, converted.timemap, file.name, converted.pitches);
   const stored: StoredPack = {
     pack,
-    texts: { [pack.movements[0].mei]: mei },
+    texts: { [pack.movements[0].mei]: converted.mei },
     blobs: {},
   };
   const s = summary(pack);

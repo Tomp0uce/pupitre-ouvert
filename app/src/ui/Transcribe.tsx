@@ -1,7 +1,7 @@
 // Instrument transcription popover integrated into the followed voice's header (Lane.tsx).
 // Quiet when inactive (concert pitch); shows active target, octave shift, tessitura alert, and
 // concert vs written audio playback toggle when transcribing (e.g. Bb clarinet).
-import { useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { movement, myPart, resetTranscribe, setTranscribe, transcribe } from '../state';
 import {
   analyzeRange,
@@ -12,14 +12,31 @@ import {
   type InstrumentId,
 } from '../score/transcribe';
 import { noteName } from '../audio/notes';
+import { ClefGlyph } from './Glyph';
 import { Icon } from './Icon';
 import { useDismiss } from './popover';
 import { tt } from '../i18n';
 
+const TREBLE_CLEF = { m: 0, sign: 'G' as const, line: 2 };
+
 export function TranscribePicker() {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   useDismiss(open, box, () => setOpen(false));
+
+  // Move focus into the dialog on open and restore it to the trigger button on close.
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      popRef.current?.querySelector<HTMLElement>('button[aria-checked="true"], button, select')?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      trigger.current?.focus();
+    }
+  }, [open]);
 
   const cfg = transcribe.value;
   const mv = movement.value;
@@ -33,13 +50,17 @@ export function TranscribePicker() {
 
   const pillLabel = active ? tt(target.shortLabel) : tt('Transcrire');
   const octBadge = cfg.octave !== 0 ? `${cfg.octave > 0 ? '+' : ''}${cfg.octave} oct` : '';
-  const ariaState = active
-    ? tt('Transcription : {inst}', { inst: tt(target.label) })
-    : tt('Transcrire pour un instrument');
+  const ariaParts = [
+    active ? tt('Transcription : {inst}', { inst: tt(target.label) }) : tt('Transcrire pour un instrument'),
+    octBadge,
+    outCount > 0 ? tt('{n} note(s) hors tessiture', { n: outCount }) : '',
+  ].filter(Boolean);
+  const ariaState = ariaParts.join(', ');
 
   return (
     <div class="tr-pick" ref={box}>
       <button
+        ref={trigger}
         type="button"
         class={`lane-tr ${active ? 'on' : ''} ${outCount > 0 ? 'warn' : ''}`}
         aria-haspopup="dialog"
@@ -48,7 +69,9 @@ export function TranscribePicker() {
         title={ariaState}
         onClick={() => setOpen((o) => !o)}
       >
-        <span class="tr-clef" aria-hidden="true">𝄞</span>
+        <span class="tr-clef" aria-hidden="true">
+          <ClefGlyph clef={TREBLE_CLEF} px={13} />
+        </span>
         <span class="tr-lbl">{pillLabel}</span>
         {octBadge && <span class="tr-oct-tag">{octBadge}</span>}
         {outCount > 0 && (
@@ -60,7 +83,7 @@ export function TranscribePicker() {
       </button>
 
       {open && (
-        <div class="tr-pop" role="dialog" aria-label={tt('Transcription instrumentale')}>
+        <div class="tr-pop" ref={popRef} role="dialog" aria-label={tt('Transcription instrumentale')}>
           <div class="tr-head">
             <span class="tr-title">{tt('Transcription')}</span>
             {active && (

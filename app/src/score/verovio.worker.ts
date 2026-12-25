@@ -24,21 +24,35 @@ self.onmessage = async (e: MessageEvent<Req>) => {
       // inside words: here only the note of the tempo mark, which the line does not show. Kept only
       // if such a symbol (SMuFL's private-use characters) appears elsewhere.
       const symbols = /[\uE000-\uF8FF]/.test(req.mei.replace(/<tempo\b[\s\S]*?<\/tempo>/g, ''));
-      // Always reset `transpose` so a previous transposed render never leaks into a subsequent one.
-      tk!.setOptions({ transpose: '', ...req.options, smuflTextFont: symbols ? 'embedded' : 'none' });
+      tk!.resetOptions();
+      tk!.setOptions({ ...req.options, smuflTextFont: symbols ? 'embedded' : 'none' });
       tk!.loadData(req.mei);
       postMessage({ id: req.id, ok: true, svg: flattenGlyphs(tk!.renderToSVG(1)) });
     } else if (req.kind === 'import') {
-      tk!.setOptions({ transpose: '', breaks: 'auto' });
+      tk!.resetOptions();
+      tk!.setOptions({ breaks: 'auto' });
       const loaded = tk!.loadData(req.data);
-      if (!loaded) throw new Error('Verovio could not parse the score');
+      if (!loaded) throw new Error('PARSE_FAILED');
       const mei = tk!.getMEI();
       const rawTimemap = tk!.renderToTimemap({ includeMeasures: true });
-      const timemap = typeof rawTimemap === 'string' ? JSON.parse(rawTimemap) : rawTimemap;
-      postMessage({ id: req.id, ok: true, mei, timemap });
+      const timemap = (typeof rawTimemap === 'string' ? JSON.parse(rawTimemap) : rawTimemap) as { on?: string[] }[];
+      // Collect Verovio's exact resolved written MIDI pitch for every note (respects per-staff
+      // key signatures and time-ordered accidentals across voices).
+      const pitches: Record<string, number> = {};
+      for (const ev of timemap) {
+        if (!ev.on) continue;
+        for (const rawId of ev.on) {
+          const baseId = rawId.replace(/-rend\d+$/, '');
+          if (baseId in pitches) continue;
+          const v = tk!.getMIDIValuesForElement(rawId);
+          if (typeof v?.pitch === 'number' && Number.isFinite(v.pitch)) pitches[baseId] = v.pitch;
+        }
+      }
+      postMessage({ id: req.id, ok: true, mei, timemap, pitches });
     } else if (req.kind === 'page') {
       const symbols = /[\uE000-\uF8FF]/.test(req.mei.replace(/<tempo\b[\s\S]*?<\/tempo>/g, ''));
-      tk!.setOptions({ transpose: '', ...req.options, smuflTextFont: symbols ? 'embedded' : 'none' });
+      tk!.resetOptions();
+      tk!.setOptions({ ...req.options, smuflTextFont: symbols ? 'embedded' : 'none' });
       tk!.loadData(req.mei);
       const count = tk!.getPageCount();
       const page = Math.max(1, Math.min(count, req.page));

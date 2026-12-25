@@ -70,4 +70,58 @@ describe('importScore', () => {
     expect(mv.notes[1].sp).toBe('fas');
     expect(mv.durationMs).toBe(2000);
   });
+
+  it('handles multi-staff keys, transposing instruments, repeats (-rend2), ties, cautionary clefs, and non-Latin titles', () => {
+    const multiMei = `<?xml version="1.0" encoding="UTF-8"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei">
+  <meiHead><fileDesc><titleStmt><title>Вокализ</title></titleStmt></fileDesc></meiHead>
+  <music><body><mdiv><score>
+    <scoreDef>
+      <meterSig count="4" unit="4"/>
+      <staffGrp>
+        <staffDef n="1" lines="5"><label>Clarinette Si♭</label><clef shape="G" line="2"/><keySig sig="2s"/></staffDef>
+        <staffDef n="2" lines="5"><label>Violon</label><clef shape="G" line="2"/><keySig sig="0"/></staffDef>
+      </staffGrp>
+    </scoreDef>
+    <section>
+      <measure xml:id="m1" n="1">
+        <staff n="1"><layer n="1">
+          <note xml:id="c1" pname="d" oct="4" dur="2"/>
+          <note xml:id="c2" pname="d" oct="4" dur="2"/>
+          <clef shape="F" line="4"/>
+        </layer></staff>
+        <staff n="2"><layer n="1">
+          <note xml:id="v1" pname="f" oct="4" dur="1"/>
+        </layer></staff>
+        <tie startid="#c1" endid="#c2"/>
+      </measure>
+    </section>
+  </score></mdiv></body></music>
+</mei>`;
+    const tm: TimemapEntry[] = [
+      { tstamp: 0, qstamp: 0, measureOn: 'm1', on: ['c1', 'v1'] },
+      { tstamp: 1000, qstamp: 2, off: ['c1'], on: ['c2'] },
+      { tstamp: 2000, qstamp: 4, off: ['c2', 'v1'], measureOn: 'm1-rend2', on: ['c1-rend2', 'v1-rend2'] },
+      { tstamp: 3000, qstamp: 6, off: ['c1-rend2'], on: ['c2-rend2'] },
+      { tstamp: 4000, qstamp: 8, off: ['c2-rend2', 'v1-rend2'] },
+    ];
+    const pack1 = buildPackFromMei(multiMei, tm, 'vokaliz.musicxml', { c1: 62, c2: 62, v1: 65 });
+    const pack2 = buildPackFromMei(multiMei.replace('Вокализ', 'Калинка'), tm, 'kalinka.musicxml', { c1: 62, c2: 62, v1: 65 });
+
+    // Non-Latin titles get distinct hashed IDs
+    expect(pack1.id).not.toBe(pack2.id);
+    // Violin keeps F4 natural (65), not Clarinet's F# (66)
+    const vNotes = pack1.movements[0].notes.filter((n) => n.part === 'P2');
+    expect(vNotes.map((n) => n.midi)).toEqual([65, 65]);
+    // Repeats emit both passes (t=0 and t=2000) with tied duration 2000 ms
+    const cNotes = pack1.movements[0].notes.filter((n) => n.part === 'P1');
+    expect(cNotes).toHaveLength(2);
+    expect(cNotes[0]).toMatchObject({ id: 'c1', ids: ['c1', 'c2'], t: 0, d: 2000 });
+    expect(cNotes[1]).toMatchObject({ id: 'c1', ids: ['c1', 'c2'], t: 2000, d: 2000 });
+    // Cautionary clef after notes in bar 0 is recorded for bar 1
+    expect(pack1.movements[0].clefs?.['1']).toEqual([
+      { m: 0, sign: 'G', line: 2 },
+      { m: 1, sign: 'F', line: 4 },
+    ]);
+  });
 });

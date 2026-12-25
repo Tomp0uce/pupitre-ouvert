@@ -13,7 +13,7 @@ import { useDismiss } from './popover';
 import { releaseFocus } from './Volume';
 import { now } from './now';
 import { markAt } from './timing';
-import { pageRanges } from '../score/info';
+import { fifthsOf, pageRanges } from '../score/info';
 import { movementNumber } from './Bars';
 import { tt } from '../i18n';
 
@@ -891,19 +891,24 @@ function EngravedPages() {
   const [count, setCount] = useState(1);
   const [svg, setSvg] = useState('');
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setPage(1);
+    setSvg('');
+    setFailed(false);
   }, [w?.pack.id, mv?.id, me, tr.source, tr.target, tr.octave]);
 
   useEffect(() => {
     if (!w || !mv) return;
     let ok = true;
     setLoading(true);
+    setFailed(false);
     const run = async () => {
       let mei = await w.getFile(mv.mei);
       const active = isTranscribeActive(tr);
-      const trInterval = verovioTransposeInterval(tr);
+      const origFifths = mv.measures[0] ? fifthsOf(mv.measures[0]) : 0;
+      const trInterval = verovioTransposeInterval(tr, origFifths);
       const trClef = targetClefOf(tr);
       if (active) {
         const staves = mv.parts.find((p) => p.id === me)?.staves ?? [];
@@ -929,7 +934,11 @@ function EngravedPages() {
     };
     void run().catch((e) => {
       console.warn('engraved', e);
-      if (ok) setLoading(false);
+      if (ok) {
+        setSvg('');
+        setFailed(true);
+        setLoading(false);
+      }
     });
     return () => {
       ok = false;
@@ -948,8 +957,9 @@ function EngravedPages() {
   return (
     <div class="pages-wrap engraved-wrap">
       <div class="engraved-scroll">
-        <div class="engraved-sheet" onClick={onScoreClick} dangerouslySetInnerHTML={{ __html: svg }} />
+        {svg && <div class="engraved-sheet" onClick={onScoreClick} dangerouslySetInnerHTML={{ __html: svg }} />}
         {loading && !svg && <div class="empty-pages">{tt('Préparation de la partition…')}</div>}
+        {failed && <div class="empty-pages" role="alert">{tt('Le fichier musical n’a pas pu être lu.')}</div>}
       </div>
       {count > 1 && (
         <div class="page-nav-box">

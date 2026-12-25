@@ -111,7 +111,8 @@ export function Lane() {
     pendingBuild.current = false;
     const render = async () => {
       const staves = mv.parts.find((p) => p.id === me)?.staves ?? [];
-      const trInterval = verovioTransposeInterval(tr);
+      const origFifths = mv.measures[0] ? fifthsOf(mv.measures[0]) : 0;
+      const trInterval = verovioTransposeInterval(tr, origFifths);
       const trClef = targetClefOf(tr);
       // the filtered MEI (DOMParser + serialisation of a 2 MB document, on the main thread) is
       // kept: changing only the size of the line renders it again without filtering again

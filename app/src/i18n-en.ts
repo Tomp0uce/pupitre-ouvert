@@ -382,7 +382,7 @@ export const en: Record<string, string> = {
   'Hauteur réelle, clé d’origine': 'Concert pitch, original clef',
   'Clarinette Si♭': 'B♭ Clarinet',
   'Clar. Si♭': 'B♭ Clar.',
-  '+1 ton · clé de Sol · Mi3–Do7': '+1 tone · Treble clef · E3–C7',
+  '+1 ton · clé de Sol · Mi2–Do6': '+1 tone · Treble clef · E3–C7',
   'Transcrire': 'Transcribe',
   'Transcription : {inst}': 'Transcription: {inst}',
   'Transcrire pour un instrument': 'Transcribe for an instrument',

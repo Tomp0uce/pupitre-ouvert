@@ -55,13 +55,13 @@ export const INSTRUMENT_PROFILES: readonly InstrumentProfile[] = [
     id: 'clarinet-bb',
     label: ttKey('Clarinette Si♭'),
     shortLabel: ttKey('Clar. Si♭'),
-    hint: ttKey('+1 ton · clé de Sol · Mi3–Do7'),
+    hint: ttKey('+1 ton · clé de Sol · Mi2–Do6'),
     semitones: 2,
     diatonicSteps: 1,
     fifthsDelta: 2,
     clef: { sign: 'G', line: 2 },
-    // Standard Boehm Bb clarinet written range: E3 (52) to C7 (96); comfortable G3 (55) to G6 (91)
-    range: { min: 52, max: 96, comfortMin: 55, comfortMax: 91 },
+    // Standard Boehm Bb clarinet written range: E3 (52) to C7 (96); comfortable G3 (55) to C6 (84, altissimo starts at C#6 = 85)
+    range: { min: 52, max: 96, comfortMin: 55, comfortMax: 84 },
   },
 ];
 
@@ -124,14 +124,20 @@ export function transposedFifths(origFifths: number, cfg: TranscribeConfig): num
 const BASE_SEMI = [0, 2, 4, 5, 7, 9, 11];
 const IS_PERFECT = [true, false, false, true, true, false, false];
 
-/** Exact Verovio `transpose` interval string (e.g. "+M2", "-M2", "+M9", "-m7", "+P8"),
- *  or "" when no pitch transposition is needed. */
-export function verovioTransposeInterval(cfg: TranscribeConfig): string {
+/** Exact Verovio `transpose` interval string (e.g. "+M2", "-M2", "+d3", "+M9", "-m7", "+P8"),
+ *  or "" when no pitch transposition is needed. When `origFifths` is provided and the resulting
+ *  key signature would exceed ±6 fifths (e.g. B major -> C# major), uses the enharmonic spelling
+ *  (e.g. "+d3" -> Db major) so Verovio's staff and the header key signature always agree. */
+export function verovioTransposeInterval(cfg: TranscribeConfig, origFifths = 0): string {
   const src = instrumentProfile(cfg.source);
   const dst = instrumentProfile(cfg.target);
   const deltaSemi = dst.semitones - src.semitones + cfg.octave * 12;
-  const deltaDiatonic = dst.diatonicSteps - src.diatonicSteps + cfg.octave * 7;
+  let deltaDiatonic = dst.diatonicSteps - src.diatonicSteps + cfg.octave * 7;
   if (deltaSemi === 0 && deltaDiatonic === 0) return '';
+
+  const rawFifths = origFifths + (dst.fifthsDelta - src.fifthsDelta);
+  if (rawFifths > 6) deltaDiatonic += 1;
+  else if (rawFifths < -6) deltaDiatonic -= 1;
 
   const sign = deltaSemi >= 0 ? '+' : '-';
   const s = Math.abs(deltaSemi);
@@ -187,11 +193,17 @@ export function applyTargetClef(mei: string, clef: Pick<Clef, 'sign' | 'line'> |
     el.removeAttribute('clef.dis');
     el.removeAttribute('clef.dis.place');
   }
+  // Update clefs inside <staffDef>; remove mid-score <clef> changes so Verovio doesn't redraw
+  // redundant treble clefs wherever the original part switched clefs.
   for (const el of Array.from(doc.getElementsByTagName('clef'))) {
-    el.setAttribute('shape', clef.sign);
-    el.setAttribute('line', String(clef.line));
-    el.removeAttribute('dis');
-    el.removeAttribute('dis.place');
+    if (el.parentElement?.localName === 'staffDef') {
+      el.setAttribute('shape', clef.sign);
+      el.setAttribute('line', String(clef.line));
+      el.removeAttribute('dis');
+      el.removeAttribute('dis.place');
+    } else {
+      el.remove();
+    }
   }
   return new XMLSerializer().serializeToString(doc);
 }

@@ -404,14 +404,27 @@ test('transcribing a voice to Bb clarinet updates the lane, tessitura and audio 
   await trBtn.click();
   const pop = page.locator('.tr-pop');
   await expect(pop).toBeVisible();
+  const beforeInfo = await page.locator('.lane-info').getAttribute('aria-label');
   await pop.getByRole('radio', { name: /Clarinette Si♭/ }).click();
   await expect(trBtn).toHaveClass(/\bon\b/);
   await expect(trBtn).toContainText('Clar. Si♭');
   await expect(pop.locator('.tr-range')).toBeVisible();
+  // Header key signature and clef update to reflect Bb clarinet transposition
+  await expect(page.locator('.lane-info')).not.toHaveAttribute('aria-label', beforeInfo ?? '');
   await pop.getByRole('radio', { name: 'Hauteur écrite' }).click();
   await expect(pop.getByRole('radio', { name: 'Hauteur écrite' })).toHaveAttribute('aria-checked', 'true');
   // Re-rendered Verovio SVG stays healthy and playable
   await expect(page.locator('.lane-svg svg g.note').first()).toBeVisible({ timeout: 15_000 });
+  // Popover stays inside the viewport on upright and sideways phones
+  await page.setViewportSize({ width: 375, height: 667 });
+  const uprightBox = await pop.boundingBox();
+  expect(uprightBox).not.toBeNull();
+  expect(uprightBox!.x).toBeGreaterThanOrEqual(0);
+  expect(uprightBox!.x + uprightBox!.width).toBeLessThanOrEqual(375);
+  await page.setViewportSize({ width: 740, height: 360 });
+  const sideBox = await pop.boundingBox();
+  expect(sideBox).not.toBeNull();
+  expect(sideBox!.y).toBeGreaterThanOrEqual(0);
   await pop.getByRole('button', { name: 'Réinitialiser' }).click();
   await expect(trBtn).not.toHaveClass(/\bon\b/);
   expect(errors).toEqual([]);
