@@ -972,13 +972,15 @@ function EngravedPages() {
     });
   }, [svg, mv?.id]);
 
-  // Auto-turn page during playback when the active measure moves onto another page
+  // Auto-turn page during playback when the active measure changes (keeps manual page turns intact)
   const curMeasure = mv && curNow.mv === mv ? mv.measures[curNow.i] : mv?.measures[0];
+  const lastAutoMeasure = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!isPlaying || !curMeasure) return;
+    if (!isPlaying || !curMeasure || curMeasure.id === lastAutoMeasure.current) return;
+    lastAutoMeasure.current = curMeasure.id;
     const targetPage = measurePages[curMeasure.id];
-    if (targetPage && targetPage !== page) setPage(targetPage);
-  }, [isPlaying, curMeasure?.id, measurePages, page]);
+    if (targetPage) setPage((p) => (p === targetPage ? p : targetPage));
+  }, [isPlaying, curMeasure?.id, measurePages]);
 
   // Position the warm gold measure highlighter over the active measure in the rendered SVG
   useLayoutEffect(() => {

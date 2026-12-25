@@ -112,9 +112,11 @@ export function netFifthsDelta(cfg: TranscribeConfig): number {
   return dst.fifthsDelta - src.fifthsDelta;
 }
 
-/** Transposed key signature fifths, wrapped to [-6..+6] for enharmonic readability. */
+/** Transposed key signature fifths, wrapped to [-6..+6] when transposing (unchanged if shift = 0). */
 export function transposedFifths(origFifths: number, cfg: TranscribeConfig): number {
-  let f = origFifths + netFifthsDelta(cfg);
+  const delta = netFifthsDelta(cfg);
+  if (delta === 0) return origFifths;
+  let f = origFifths + delta;
   while (f > 6) f -= 12;
   while (f < -6) f += 12;
   return f;

@@ -126,6 +126,7 @@ export function buildPackFromMei(
   timemap: readonly TimemapEntry[],
   filename: string,
   verovioPitches?: Readonly<Record<string, number>>,
+  sourceHashText?: string,
 ): Pack {
   const doc = new DOMParser().parseFromString(mei, 'application/xml');
   if (!doc.documentElement || doc.documentElement.localName === 'parsererror') {
@@ -140,7 +141,7 @@ export function buildPackFromMei(
 
   // 1. Parts, initial clefs, per-staff key signatures, and per-staff transpositions (`trans.semi`)
   const scoreDef = doc.querySelector('scoreDef');
-  const staffDefs = Array.from(doc.querySelectorAll('scoreDef staffDef'));
+  const staffDefs = scoreDef ? Array.from(scoreDef.querySelectorAll('staffDef')) : [];
   const staffToPart = new Map<string, string>();
   const staffTransSemi = new Map<string, number>();
   const staffFifths = new Map<string, number>();
@@ -153,10 +154,10 @@ export function buildPackFromMei(
     parseKeySig(scoreDef?.querySelector(':scope > keySig')?.getAttribute('sig')) ??
     0;
 
-  const staffGrps = Array.from(doc.querySelectorAll('scoreDef staffGrp'));
+  const staffGrps = scoreDef ? Array.from(scoreDef.querySelectorAll('staffGrp')) : [];
   const bracedStaves = new Set<Element>();
   for (const grp of staffGrps) {
-    const sym = grp.getAttribute('symbol');
+    const sym = grp.getAttribute('symbol') ?? grp.querySelector(':scope > grpSym')?.getAttribute('symbol');
     const directDefs = Array.from(grp.children).filter((c) => c.localName === 'staffDef');
     if (sym === 'brace' && directDefs.length >= 2) {
       const nums = directDefs.map((d) => Number(d.getAttribute('n'))).filter((n) => Number.isFinite(n));
@@ -424,7 +425,7 @@ export function buildPackFromMei(
 
   const pack: Pack = {
     version: PACK_MAJOR,
-    id: `score-${slugify(title)}-${shortHash(mei)}`,
+    id: `score-${slugify(title)}-${shortHash(sourceHashText ?? mei)}`,
     title,
     composer,
     defaultPart: parts[0].id,
@@ -446,7 +447,7 @@ export async function importScoreFile(file: File): Promise<WorkSummary> {
   } catch {
     throw new Error(tt('Le fichier musical n’a pas pu être lu.'));
   }
-  const pack = buildPackFromMei(converted.mei, converted.timemap, file.name, converted.pitches);
+  const pack = buildPackFromMei(converted.mei, converted.timemap, file.name, converted.pitches, raw);
   const stored: StoredPack = {
     pack,
     texts: { [pack.movements[0].mei]: converted.mei },

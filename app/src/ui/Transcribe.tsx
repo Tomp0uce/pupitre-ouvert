@@ -64,6 +64,7 @@ export function TranscribePicker() {
     const idx = radios.indexOf(document.activeElement as HTMLButtonElement);
     if (idx < 0 || radios.length < 2) return;
     e.preventDefault();
+    e.stopPropagation();
     const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
     const next = radios[(idx + dir + radios.length) % radios.length];
     next.focus();
