@@ -8,7 +8,7 @@ import { flattenGlyphs } from './flatten';
 type Req =
   | { id: number; kind: 'line'; mei: string; options: Record<string, unknown> }
   | { id: number; kind: 'import'; data: string }
-  | { id: number; kind: 'page'; mei: string; page: number; options: Record<string, unknown> };
+  | { id: number; kind: 'page'; mei: string; page: number; options: Record<string, unknown>; measureIds?: string[] };
 
 let tk: VerovioToolkit | null = null;
 const ready = createVerovioModule().then((mod: unknown) => {
@@ -56,7 +56,14 @@ self.onmessage = async (e: MessageEvent<Req>) => {
       tk!.loadData(req.mei);
       const count = tk!.getPageCount();
       const page = Math.max(1, Math.min(count, req.page));
-      postMessage({ id: req.id, ok: true, count, page, svg: flattenGlyphs(tk!.renderToSVG(page)) });
+      const measurePages: Record<string, number> = {};
+      if (req.measureIds) {
+        for (const mid of req.measureIds) {
+          const p = tk!.getPageWithElement(mid);
+          if (p > 0) measurePages[mid] = p;
+        }
+      }
+      postMessage({ id: req.id, ok: true, count, page, svg: flattenGlyphs(tk!.renderToSVG(page)), measurePages });
     } else postMessage({ id: (req as { id: number }).id, ok: false, error: `unknown request ${(req as { kind: string }).kind}` });
   } catch (err) {
     postMessage({ id: req.id, ok: false, error: String(err) });

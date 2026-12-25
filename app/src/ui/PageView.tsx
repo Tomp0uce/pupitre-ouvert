@@ -881,21 +881,28 @@ function GoTo({ pages, mv, onPage, onMeasure, onClose }: { pages: Page[]; mv: Mo
 }
 
 /** Engraved sheet music view (via Verovio) for imported MusicXML/MEI scores that have no scanned
- *  page images. Shows the full score by default, or the transposed part when transcription is active. */
+ *  page images. Shows the full score by default, or the transposed part when transcription is active,
+ *  with live measure highlighting, automatic page turns, and click/keyboard measure selection. */
 function EngravedPages() {
   const w = work.value;
   const mv = movement.value;
   const me = myPart.value;
   const tr = transcribe.value;
+  const curNow = now.value;
+  const isPlaying = playing.value;
   const [page, setPage] = useState(1);
   const [count, setCount] = useState(1);
   const [svg, setSvg] = useState('');
+  const [measurePages, setMeasurePages] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const litRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setPage(1);
     setSvg('');
+    setMeasurePages({});
     setFailed(false);
   }, [w?.pack.id, mv?.id, me, tr.source, tr.target, tr.octave]);
 
@@ -915,21 +922,27 @@ function EngravedPages() {
         if (staves.length) mei = filterMei(mei, staves, null);
         if (trClef) mei = applyTargetClef(mei, trClef);
       }
-      const res = await renderer().page(mei, page, {
-        scale: 38,
-        pageWidth: 2100,
-        pageHeight: 2970,
-        adjustPageHeight: true,
-        breaks: 'auto',
-        header: 'auto',
-        footer: 'none',
-        svgViewBox: true,
-        svgFormatRaw: true,
-        ...(trInterval ? { transpose: trInterval } : {}),
-      });
+      const res = await renderer().page(
+        mei,
+        page,
+        {
+          scale: 38,
+          pageWidth: 2100,
+          pageHeight: 2970,
+          adjustPageHeight: true,
+          breaks: 'auto',
+          header: 'auto',
+          footer: 'none',
+          svgViewBox: true,
+          svgFormatRaw: true,
+          ...(trInterval ? { transpose: trInterval } : {}),
+        },
+        mv.measures.map((m) => m.id),
+      );
       if (!ok) return;
       setCount(res.count);
       setSvg(res.svg);
+      setMeasurePages(res.measurePages);
       setLoading(false);
     };
     void run().catch((e) => {
@@ -945,9 +958,55 @@ function EngravedPages() {
     };
   }, [w, mv?.id, me, page, tr.source, tr.target, tr.octave]);
 
-  const onScoreClick = (e: MouseEvent) => {
+  // Make measures keyboard-activatable after each SVG render
+  useLayoutEffect(() => {
+    const sheet = sheetRef.current;
+    if (!sheet || !mv || !svg) return;
+    const byId = new Map(mv.measures.map((m) => [m.id, m]));
+    sheet.querySelectorAll<SVGGElement>('g.measure').forEach((g) => {
+      const m = byId.get(g.id);
+      if (!m) return;
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', `${tt('Mesure')} ${m.n}`);
+    });
+  }, [svg, mv?.id]);
+
+  // Auto-turn page during playback when the active measure moves onto another page
+  const curMeasure = mv && curNow.mv === mv ? mv.measures[curNow.i] : mv?.measures[0];
+  useEffect(() => {
+    if (!isPlaying || !curMeasure) return;
+    const targetPage = measurePages[curMeasure.id];
+    if (targetPage && targetPage !== page) setPage(targetPage);
+  }, [isPlaying, curMeasure?.id, measurePages, page]);
+
+  // Position the warm gold measure highlighter over the active measure in the rendered SVG
+  useLayoutEffect(() => {
+    const sheet = sheetRef.current;
+    const lit = litRef.current;
+    if (!sheet || !lit) return;
+    const mEl = curMeasure ? sheet.querySelector<SVGGElement>(`g.measure[id="${CSS.escape(curMeasure.id)}"]`) : null;
+    if (!mEl) {
+      lit.style.opacity = '0';
+      return;
+    }
+    const sr = sheet.getBoundingClientRect();
+    const mr = mEl.getBoundingClientRect();
+    if (!mr.width || !mr.height) {
+      lit.style.opacity = '0';
+      return;
+    }
+    Object.assign(lit.style, {
+      opacity: '1',
+      transform: `translate(${mr.left - sr.left}px, ${mr.top - sr.top}px)`,
+      width: `${mr.width}px`,
+      height: `${mr.height}px`,
+    });
+  }, [svg, curMeasure?.id, page]);
+
+  const activateMeasure = (target: EventTarget | null) => {
     if (!mv) return;
-    const mEl = (e.target as Element | null)?.closest('g.measure');
+    const mEl = (target as Element | null)?.closest('g.measure');
     if (!mEl) return;
     const idx = mv.measures.findIndex((m) => m.id === mEl.id);
     if (idx >= 0) startFrom(mv.measures[idx].t);
@@ -957,7 +1016,24 @@ function EngravedPages() {
   return (
     <div class="pages-wrap engraved-wrap">
       <div class="engraved-scroll">
-        {svg && <div class="engraved-sheet" onClick={onScoreClick} dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && (
+          <div class="engraved-sheet-box">
+            <div
+              class="engraved-sheet"
+              ref={sheetRef}
+              onClick={(e) => activateMeasure(e.target)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  activateMeasure(e.target);
+                }
+              }}
+              dangerouslySetInnerHTML={{ __html: svg }}
+            />
+            <div class="engraved-lit" ref={litRef} aria-hidden="true" />
+          </div>
+        )}
         {loading && !svg && <div class="empty-pages">{tt('Préparation de la partition…')}</div>}
         {failed && <div class="empty-pages" role="alert">{tt('Le fichier musical n’a pas pu être lu.')}</div>}
       </div>

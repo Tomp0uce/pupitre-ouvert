@@ -190,7 +190,7 @@ et ses identifiants viennent de Verovio 6.3.0, la version que l'app embarque).
 
 ## 3. Dans l'app
 
-- Import : liste des œuvres (en haut à gauche) → « Ajouter une partition (.zip)… ». L'œuvre est
+- Import : liste des œuvres (en haut à gauche) → « Ajouter une partition (.zip, MusicXML, MEI)… ». L'œuvre est
   gardée dans le navigateur (IndexedDB) : elle reste là aux visites suivantes, hors connexion
   aussi. Elle ne quitte pas l'appareil.
 - Retrait : même liste → « Gérer mes partitions… » → « Retirer » (efface aussi les

@@ -83,8 +83,19 @@ class Renderer {
   }
 
   /** Render one engraved page of an MEI document (used when a score has no scanned page photos). */
-  async page(mei: string, page: number, options: Record<string, unknown>): Promise<{ count: number; page: number; svg: string }> {
-    return await this.call<{ count: number; page: number; svg: string }>({ kind: 'page', mei, page, options });
+  async page(
+    mei: string,
+    page: number,
+    options: Record<string, unknown>,
+    measureIds?: string[],
+  ): Promise<{ count: number; page: number; svg: string; measurePages: Record<string, number> }> {
+    return await this.call<{ count: number; page: number; svg: string; measurePages: Record<string, number> }>({
+      kind: 'page',
+      mei,
+      page,
+      options,
+      measureIds,
+    });
   }
 }
 

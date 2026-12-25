@@ -57,6 +57,19 @@ export function TranscribePicker() {
   ].filter(Boolean);
   const ariaState = ariaParts.join(', ');
 
+  const onRadioKey = (e: KeyboardEvent) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    const group = e.currentTarget as HTMLElement;
+    const radios = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)'));
+    const idx = radios.indexOf(document.activeElement as HTMLButtonElement);
+    if (idx < 0 || radios.length < 2) return;
+    e.preventDefault();
+    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+    const next = radios[(idx + dir + radios.length) % radios.length];
+    next.focus();
+    next.click();
+  };
+
   return (
     <div class="tr-pick" ref={box}>
       <button
@@ -95,7 +108,7 @@ export function TranscribePicker() {
 
           <div class="tr-section">
             <div class="tr-label">{tt('Instrument cible')}</div>
-            <div class="tr-choices" role="radiogroup" aria-label={tt('Instrument cible')}>
+            <div class="tr-choices" role="radiogroup" aria-label={tt('Instrument cible')} onKeyDown={onRadioKey}>
               {INSTRUMENT_PROFILES.map((inst) => (
                 <button
                   type="button"
@@ -190,10 +203,16 @@ export function TranscribePicker() {
 
           <div class="tr-section">
             <div class="tr-label">{tt('Écoute audio')}</div>
-            <div class="tr-audio" role="radiogroup" aria-label={tt('Écoute audio')}>
+            <div class="tr-audio" role="radiogroup" aria-label={tt('Écoute audio')} onKeyDown={onRadioKey}>
               {(
                 [
-                  ['concert', tt('Hauteur réelle'), tt('Jouer avec les autres voix en Ut')],
+                  [
+                    'concert',
+                    tt('Hauteur réelle'),
+                    cfg.octave !== 0
+                      ? tt('Jouer à la hauteur d’origine avec les autres voix (sans décalage d’octave)')
+                      : tt('Jouer avec les autres voix en Ut'),
+                  ],
                   ['written', tt('Hauteur écrite'), tt('Entendre la hauteur transposée sur la portée')],
                 ] as [AudioPitchMode, string, string][]
               ).map(([mode, label, title]) => (

@@ -23,7 +23,7 @@ existante : `python pipeline/reopen.py <archive>.zip`, puis « Corriger une arch
 
 - **Un seul écran, sans menu.** Pas de micro hors « Enregistrer ma voix », pas de ludification.
   Avant d'ajouter une fonction ou un réglage, demandez-vous si l'app reste aussi simple.
-- L'archive est la seule source de vérité de l'app ; elle ne lit jamais de MusicXML.
+- L'archive `.zip` reste le format complet (pages numérisées + `pack.json` + MEI) ; l'app peut aussi importer directement un fichier MusicXML (`.musicxml`, `.xml`, `.mxl`) ou MEI (`.mei`) dans le navigateur via Verovio (WASM) et transcrire la portée suivie pour un instrument transpositeur (Clarinette Si♭).
   Changer le contrat (`app/src/pack/types.ts`) se fait de façon compatible (version 1.x) et dans
   les trois lieux : `pipeline/build_pack.py`, `pipeline/check_pack.py` + `app/src/pack/validate.ts`,
   `docs/ARCHIVE.md`.

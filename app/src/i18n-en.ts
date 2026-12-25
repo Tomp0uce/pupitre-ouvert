@@ -404,6 +404,7 @@ export const en: Record<string, string> = {
   'Écoute audio': 'Audio playback',
   'Hauteur réelle': 'Concert pitch',
   'Jouer avec les autres voix en Ut': 'Play at concert pitch with other parts',
+  'Jouer à la hauteur d’origine avec les autres voix (sans décalage d’octave)': 'Play at original concert pitch with other parts (without octave shift)',
   'Hauteur écrite': 'Written pitch',
   'Entendre la hauteur transposée sur la portée': 'Hear the transposed pitch shown on the staff',
   'Archive .mxl invalide : aucun fichier MusicXML trouvé.': 'Invalid .mxl archive: no MusicXML file found.',

@@ -264,34 +264,37 @@ export function buildPackFromMei(
     }
   }
 
-  // 5. Walk measures and notes
-  const measureEls = Array.from(doc.getElementsByTagName('measure'));
+  // 5. Walk scoreDef changes and measures in document order (handles key/meter changes even
+  // when separated from the next measure by <sb/>, <pb/>, <ending>, etc.)
   const measures: Measure[] = [];
   const rawNotes: PackNote[] = [];
+  let mIdx = 0;
 
-  measureEls.forEach((mEl, mIdx) => {
-    const mid = mEl.getAttribute('xml:id') ?? `m-${mIdx + 1}`;
-    const nLabel = mEl.getAttribute('n') ?? String(mIdx + 1);
-    const mt = measureTime.get(mid) ?? { t: measures.length ? measures[measures.length - 1].t : 0, q: 0 };
-
-    // Update key signatures & meter from any preceding <scoreDef>
-    const prevEl = mEl.previousElementSibling;
-    if (prevEl?.localName === 'scoreDef') {
-      const f = parseKeySig(prevEl.getAttribute('keysig')) ?? parseKeySig(prevEl.querySelector(':scope > keySig')?.getAttribute('sig'));
+  for (const node of Array.from(doc.querySelectorAll('scoreDef, measure'))) {
+    if (node.localName === 'scoreDef') {
+      if (node === scoreDef) continue;
+      const f = parseKeySig(node.getAttribute('keysig')) ?? parseKeySig(node.querySelector(':scope > keySig')?.getAttribute('sig'));
       if (f !== null) {
         curFifths = f;
         for (const k of staffFifths.keys()) staffFifths.set(k, f);
       }
-      for (const sd of Array.from(prevEl.querySelectorAll('staffDef'))) {
+      for (const sd of Array.from(node.querySelectorAll('staffDef'))) {
         const sn = sd.getAttribute('n');
         const sf = parseKeySig(sd.getAttribute('keysig')) ?? parseKeySig(sd.querySelector(':scope > keySig')?.getAttribute('sig'));
         if (sn && sf !== null) staffFifths.set(sn, sf);
       }
       if (staffFifths.has(firstStaffN)) curFifths = staffFifths.get(firstStaffN)!;
-      const mc = Number(prevEl.getAttribute('meter.count') ?? prevEl.querySelector('meterSig')?.getAttribute('count'));
-      const mu = Number(prevEl.getAttribute('meter.unit') ?? prevEl.querySelector('meterSig')?.getAttribute('unit'));
+      const mc = Number(node.getAttribute('meter.count') ?? node.querySelector('meterSig')?.getAttribute('count'));
+      const mu = Number(node.getAttribute('meter.unit') ?? node.querySelector('meterSig')?.getAttribute('unit'));
       if (mc > 0 && mu > 0) curTs = [mc, mu];
+      continue;
     }
+
+    const mEl = node;
+    const curMIdx = mIdx++;
+    const mid = mEl.getAttribute('xml:id') ?? `m-${curMIdx + 1}`;
+    const nLabel = mEl.getAttribute('n') ?? String(curMIdx + 1);
+    const mt = measureTime.get(mid) ?? { t: measures.length ? measures[measures.length - 1].t : 0, q: 0 };
 
     measures.push({
       id: mid,
@@ -312,12 +315,12 @@ export function buildPackFromMei(
       const ksMap = keySigAccids(staffFifths.get(stN) ?? curFifths);
       const barAcc = new Map<string, number>();
 
-      // Mid-measure clef changes: a clef appearing AFTER notes in the bar is cautionary for mIdx + 1
+      // Mid-measure clef changes: a clef appearing AFTER notes in the bar is cautionary for curMIdx + 1
       let seenNoteInStaff = false;
       for (const el of Array.from(stEl.getElementsByTagName('*'))) {
         if (el.localName === 'note') seenNoteInStaff = true;
         else if (el.localName === 'clef') {
-          const targetM = seenNoteInStaff ? mIdx + 1 : mIdx;
+          const targetM = seenNoteInStaff ? curMIdx + 1 : curMIdx;
           const c = clefFromAttrs(el, targetM, '');
           if (c) (clefs[stN] ??= []).push(c);
         }
@@ -387,7 +390,7 @@ export function buildPackFromMei(
             id,
             ...(chain.length > 1 ? { ids: chain } : {}),
             part: partId,
-            m: mIdx,
+            m: curMIdx,
             t: tStart,
             d,
             midi,
@@ -398,7 +401,7 @@ export function buildPackFromMei(
         }
       }
     }
-  });
+  }
 
   if (!measures.length) {
     throw new Error(tt('Aucune mesure trouvée dans ce fichier.'));

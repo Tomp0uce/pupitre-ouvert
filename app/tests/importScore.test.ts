@@ -124,4 +124,29 @@ describe('importScore', () => {
       { m: 1, sign: 'F', line: 4 },
     ]);
   });
+
+  it('tracks mid-score key changes even when separated from the next measure by a system break', () => {
+    const mei = `<?xml version="1.0" encoding="UTF-8"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei">
+  <music><body><mdiv><score>
+    <scoreDef><keySig sig="0"/><meterSig count="4" unit="4"/><staffGrp><staffDef n="1" lines="5"><clef shape="G" line="2"/></staffDef></staffGrp></scoreDef>
+    <section>
+      <measure xml:id="m1" n="1"><staff n="1"><layer n="1"><note xml:id="n1" pname="c" oct="4" dur="1"/></layer></staff></measure>
+      <scoreDef><keySig sig="3f"/></scoreDef>
+      <sb/>
+      <measure xml:id="m2" n="2"><staff n="1"><layer n="1"><note xml:id="n2" pname="e" oct="4" dur="1"/></layer></staff></measure>
+    </section>
+  </score></mdiv></body></music>
+</mei>`;
+    const tm: TimemapEntry[] = [
+      { tstamp: 0, qstamp: 0, measureOn: 'm1', on: ['n1'] },
+      { tstamp: 2000, qstamp: 4, off: ['n1'], measureOn: 'm2', on: ['n2'] },
+      { tstamp: 4000, qstamp: 8, off: ['n2'] },
+    ];
+    const pack = buildPackFromMei(mei, tm, 'mod.mei');
+    expect(pack.movements[0].measures[0].fifths).toBe(0);
+    expect(pack.movements[0].measures[1].fifths).toBe(-3);
+    // Eb4 = 63 (from 3 flats key change across <sb/>)
+    expect(pack.movements[0].notes.map((n) => n.midi)).toEqual([60, 63]);
+  });
 });

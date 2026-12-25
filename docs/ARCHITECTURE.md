@@ -15,8 +15,7 @@ partition numérisée ──► scores/<oeuvre>/ ──► packs/<oeuvre>.zip �
 
 - **Un seul écran, sans menu** : les pages de la partition en haut, la ligne de la voix suivie en
   bas, la barre d'écoute. Tout nouveau réglage se paie en simplicité : en ajouter le moins possible.
-- **L'archive est la seule source de vérité.** L'app ne lit jamais de MusicXML : le pipeline
-  prépare tout (`pack.json` + MEI), l'app affiche et joue.
+- **Archives `.zip` et import direct MusicXML / MEI.** Le pipeline prépare les archives complètes (`pack.json` + MEI + pages numérisées). L'app peut aussi importer directement un fichier MusicXML (`.musicxml`, `.xml`, `.mxl`) ou MEI (`.mei`) dans le navigateur via Verovio (WASM, `src/pack/importScore.ts`), avec gravure des pages à la volée (`EngravedPages`) et transcription instrumentale (`src/score/transcribe.ts`, `src/ui/Transcribe.tsx`).
 - **Identifiants stables** : chaque note de `pack.json` porte l'`xml:id` d'une note du MEI ; c'est
   ce lien qui relie le son, la ligne et la page.
 - **Rien ne quitte l'appareil** : œuvres importées, réglages, enregistrements et progression sont
