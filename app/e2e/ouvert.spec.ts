@@ -68,8 +68,8 @@ test('the app opens on the example: its pages, the line of a voice, and it plays
 
 test('the second example opens too: a soloist, the choir and the piano', async ({ page }) => {
   const errors = await ready(page);
-  await page.locator('.work-select').selectOption({ label: EXAMPLES[1] });
-  await expect.poll(() => current(page)).toBe(EXAMPLES[1]);
+  await page.locator('.work-select').selectOption({ label: EXAMPLES[2] });
+  await expect.poll(() => current(page)).toBe(EXAMPLES[2]);
   await lane(page);
   await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
   // four voices and the accompaniment, each with its track
@@ -78,7 +78,7 @@ test('the second example opens too: a soloist, the choir and the piano', async (
   // the work left open is the one found at the next visit
   await page.reload();
   await lane(page);
-  await expect.poll(() => current(page)).toBe(EXAMPLES[1]);
+  await expect.poll(() => current(page)).toBe(EXAMPLES[2]);
   expect(errors).toEqual([]);
 });
 
@@ -108,23 +108,23 @@ test('a work added stays: there after a reload, replaced by a new version, remov
   // « Mes partitions »: the work on the screen is marked; a work added can be removed, an example hidden
   const panel = await manage(page);
   const rows = panel.locator('.lib-list > li');
-  await expect(rows.locator('.lib-work b')).toHaveText(['Locus iste', 'Messe en sol — Kyrie', 'Deux chorals, corrigés']);
-  await expect(rows.nth(2).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
-  await expect(rows.locator('.lib-act')).toHaveText(['Masquer', 'Masquer', '', 'Retirer']); // (the third: save its archive)
-  // declined: nothing happens; accepted: the work goes, the example is on the screen, also after a reload
+  await expect(rows.locator('.lib-work b')).toHaveText(['Creep', 'Locus iste', 'Messe en sol — Kyrie', 'Deux chorals, corrigés']);
+  await expect(rows.nth(3).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
+  await expect(rows.locator('.lib-act')).toHaveText(['Masquer', 'Masquer', 'Masquer', '', 'Retirer']); // (the fourth: save its archive)
+  // declined: nothing happens; accepted: the work goes, the first example is on the screen, also after a reload
   await panel.getByRole('button', { name: 'Retirer « Deux chorals, corrigés »' }).click();
   await expect(panel.locator('.lib-ask')).toContainText('Retirer « Deux chorals, corrigés » de cet appareil ?');
   await expect(panel.getByRole('button', { name: 'Annuler' })).toBeFocused();
   await panel.getByRole('button', { name: 'Annuler' }).click();
   await expect(panel.locator('.lib-ask')).toHaveCount(0);
-  await expect(rows).toHaveCount(3);
+  await expect(rows).toHaveCount(4);
   await panel.getByRole('button', { name: 'Retirer « Deux chorals, corrigés »' }).click();
   await panel.locator('.lib-ask').getByRole('button', { name: 'Retirer' }).click();
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveCount(3);
   await expect(rows.nth(0).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
-  await expect.poll(() => current(page)).toBe(EXAMPLE);
+  await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
   await lane(page);
   expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
   await page.reload();
@@ -200,7 +200,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Remettre les exemples' }).click();
   await lane(page);
-  await expect.poll(() => current(page)).toBe(EXAMPLE);
+  await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
   expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
   // (the key that did nothing behind the panel does start the music here)
   await page.keyboard.press('r');
