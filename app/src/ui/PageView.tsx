@@ -659,7 +659,9 @@ export function PageView() {
 
   if (!pages.length) return <EngravedPages />;
 
-  const pageLabel = [...new Set(visible.map((v) => v.p.page))].join('–');
+  const formatPageNum = (p: Page) =>
+    !p.pass ? String(p.page) : p.pass === 1 ? tt('{n} (1re)', { n: p.page }) : tt('{n} ({k}e)', { n: p.page, k: p.pass });
+  const pageLabel = [...new Set(visible.map((v) => formatPageNum(v.p)))].join('–');
   const atStart = start === 0;
   const atEnd = start + count >= pages.length;
   return (

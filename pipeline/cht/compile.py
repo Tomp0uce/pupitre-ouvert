@@ -60,6 +60,7 @@ class Options:
     measures: tuple[int, int] | None = None                    # inclusive range filter
     title: str | None = None
     part_names: dict[str, str] | None = None                   # 'part' headers: S -> "Soprano I"
+    unroll: bool = True                                        # expand repeats & voltas into playback order
 
 
 def _pitch(p) -> str:
@@ -106,10 +107,16 @@ class TieTracker:
 VERSE_NAMES = {"tr": "translit"}
 
 
-def _lyric_queues(m: Measure, voice: str, langs) -> list[tuple[int, str, list]]:
-    """[(verse number, verse name, syllables)] in the order of the 'lyrics' header."""
-    return [(i + 1, VERSE_NAMES.get(lang, lang), list(m.lyrics.get((voice, lang), [])))
-            for i, lang in enumerate(langs)]
+def _lyric_queues(m: Measure, voice: str, langs, pass_num: int = 1) -> list[tuple[int, str, list]]:
+    """[(verse number, verse name, syllables)] in the order of the 'lyrics' header.
+    Uses pass-specific lyrics (`S.en@2`) when present for `pass_num`, else falls back to `S.en`."""
+    out = []
+    for i, lang in enumerate(langs):
+        syls = m.lyrics_pass.get((voice, lang, pass_num)) if pass_num > 1 else None
+        if syls is None:
+            syls = m.lyrics.get((voice, lang), [])
+        out.append((i + 1, VERSE_NAMES.get(lang, lang), list(syls)))
+    return out
 
 
 class LyricState:
@@ -187,10 +194,10 @@ class Builder:
 
     # -- one measure of one staff
     def _voice_into(self, container, voice: str, evs: list[Event], mdur: Fraction, m: Measure,
-                    vocal: bool, meas=None) -> None:
+                    vocal: bool, meas=None, pass_num: int = 1) -> None:
         """`meas`: the measure, when `container` is one of its voices: a change of clef belongs
         to the staff, not to a voice (written inside a voice it is lost at the start of a measure)."""
-        queues = _lyric_queues(m, voice, self.langs)
+        queues = _lyric_queues(m, voice, self.langs, pass_num)
         prev_tied = self.ties.open.get(voice, set())
         for ev in evs:
             if ev.kind == "clef":
@@ -221,7 +228,8 @@ class Builder:
             container.append(n)
         # melisma syllables after the last attack would be extra: ignored (check.py reports)
 
-    def add_measure(self, page: Page, m: Measure, new_page: bool) -> None:
+    def add_measure(self, page: Page, m: Measure, new_page: bool, out_num: int | None = None,
+                    pass_num: int = 1) -> None:
         before = (self.ctx.key, self.ctx.time)
         self.langs = page.lyric_langs
         if new_page:
@@ -243,7 +251,7 @@ class Builder:
             elif shown.tempo is None and page.meta.tempo is not None:
                 shown = dataclasses.replace(shown, tempo=page.meta.tempo, beat=shown.beat or page.meta.beat)
         for v, part in self.staves.items():
-            meas = stream.Measure(number=m.number)
+            meas = stream.Measure(number=out_num if out_num is not None else m.number)
             if self.first:
                 meas.append(clef_of(v, self.o.part_names)())
             if key_changed:
@@ -256,11 +264,11 @@ class Builder:
                 self._tempo(meas, shown)
             if v == self.top and m.mark:
                 meas.insert(0, expressions.RehearsalMark(m.mark))
-            self._fill(meas, v, m, mdur)
+            self._fill(meas, v, m, mdur, pass_num)
             part.append(meas)
         self.first = False
 
-    def _fill(self, meas, v: str, m: Measure, mdur: Fraction) -> None:
+    def _fill(self, meas, v: str, m: Measure, mdur: Fraction, pass_num: int = 1) -> None:
         vocal = v in CHOIR
         v1 = m.voices.get(v) or [Event("mrest")]
         v2 = m.voices.get(v + "2")
@@ -272,10 +280,10 @@ class Builder:
                 if evs is None:
                     continue
                 vo = stream.Voice(id=str(vid))
-                self._voice_into(vo, name, evs, mdur, m, vocal, meas)
+                self._voice_into(vo, name, evs, mdur, m, vocal, meas, pass_num)
                 meas.insert(0, vo)
         else:
-            self._voice_into(meas, v, v1, mdur, m, vocal)
+            self._voice_into(meas, v, v1, mdur, m, vocal, pass_num=pass_num)
         if piano:
             try:
                 meas.makeBeams(inPlace=True)
@@ -348,20 +356,81 @@ def sung_voices(pages: list[Page]) -> tuple[str, ...]:
     return tuple(v for v in CHOIR if v in used) + piano
 
 
+def has_repeats(pages: list[Page]) -> bool:
+    return any(m.repeat_start or m.repeat_end or m.endings for pg in pages for m in pg.measures)
+
+
+def unroll_measures(pages: list[Page]) -> list[tuple[Page, Measure, bool, int, int]]:
+    """Expand repeats and 1st/2nd endings into playback order:
+    [(page, measure, new_page, unfolded_number, pass_num)].
+    """
+    items: list[tuple[Page, Measure, bool]] = [(pg, m, i == 0) for pg in pages for i, m in enumerate(pg.measures)]
+    if not items or not has_repeats(pages):
+        return [(pg, m, np, m.number, 1) for pg, m, np in items]
+    out: list[tuple[Page, Measure, bool, int, int]] = []
+    i = 0
+    repeat_start = 0
+    pass_num = 1
+    in_post_repeat_ending = False
+    played_repeats: dict[int, int] = {}
+    out_num = 1
+    max_steps = max(len(items) * 20, 200)
+    steps = 0
+    while i < len(items):
+        steps += 1
+        if steps > max_steps:
+            raise ValueError("repeat expansion exceeded safety limit (infinite repeat loop?)")
+        pg, m, np = items[i]
+        if in_post_repeat_ending and not m.endings:
+            pass_num = 1
+            in_post_repeat_ending = False
+            repeat_start = i
+        if m.repeat_start and pass_num == 1:
+            repeat_start = i
+        if m.endings and pass_num not in m.endings:
+            i += 1
+            continue
+        if m.endings and pass_num > 1:
+            in_post_repeat_ending = True
+        out.append((pg, m, np or (out and out[-1][0] is not pg), out_num, pass_num))
+        out_num += 1
+        if m.repeat_end > 0:
+            c = played_repeats.get(i, 0) + 1
+            played_repeats[i] = c
+            if c < m.repeat_end:
+                i = repeat_start
+                pass_num = c + 1
+                in_post_repeat_ending = False
+                continue
+            pass_num = 1
+            in_post_repeat_ending = False
+            repeat_start = i + 1
+        i += 1
+    return out
+
+
 def build(pages: list[Page], opts: Options | None = None) -> stream.Score:
     opts = opts or Options()
     if opts.part_names is None:
         opts.part_names = part_names(pages)
     b = Builder(opts)
+    expand = opts.unroll and opts.measures is None and has_repeats(pages)
+    if expand:
+        seq = unroll_measures(pages)
+        for pg, m, new_page, out_num, pass_num in seq:
+            b.add_measure(pg, m, new_page=new_page, out_num=out_num, pass_num=pass_num)
+        sc = b.score()
+        sc._pupitre_measure_map = ",".join(f"{out_num}:{m.number}:{pass_num}" for _, m, _, out_num, pass_num in seq)  # type: ignore[attr-defined]
+        return sc
     for pg in pages:
         for i, m in enumerate(pg.measures):
             b.add_measure(pg, m, new_page=(i == 0))
     return b.score()
 
 
-def postprocess(xml: str) -> str:
+def postprocess(xml: str, measure_map: str | None = None) -> str:
     """music21 export fix-ups: lyric extend markers -> <extend/>; tempo words,
-    metronome and rehearsal marks placed above the staff."""
+    metronome and rehearsal marks placed above the staff; optional repeat measure map."""
     xml = re.sub(r"<text>([^<]*?)" + EXTEND + r"</text>", r"<text>\1</text>\n          <extend />", xml)
     xml = xml.replace(EXTEND, "")
 
@@ -370,13 +439,20 @@ def postprocess(xml: str) -> str:
         if re.search(r"<(words|metronome|rehearsal)\b", block) and "<dynamics" not in block:
             return block.replace("<direction>", '<direction placement="above">', 1)
         return block
-    return re.sub(r"<direction>.*?</direction>", place, xml, flags=re.S)
+    xml = re.sub(r"<direction>.*?</direction>", place, xml, flags=re.S)
+    if measure_map:
+        field = f'    <miscellaneous>\n      <miscellaneous-field name="pupitre-measure-map">{measure_map}</miscellaneous-field>\n    </miscellaneous>\n  </identification>'
+        if "</identification>" in xml:
+            xml = xml.replace("</identification>", field, 1)
+        elif "<part-list>" in xml:
+            xml = xml.replace("<part-list>", f"  <identification>\n{field}\n  <part-list>", 1)
+    return xml
 
 
 def to_musicxml(sc: stream.Score) -> str:
     from music21.musicxml.m21ToXml import GeneralObjectExporter
     data = GeneralObjectExporter(sc).parse()
-    return postprocess(data.decode("utf-8"))
+    return postprocess(data.decode("utf-8"), getattr(sc, "_pupitre_measure_map", None))
 
 
 def xml_is_source(work: Path, movement: int) -> bool:

@@ -8,18 +8,21 @@ system 1
 m 21
 S    | bb4:8 g4:4 r:8 r:2 # tied from m20
 S.en | cial,
+S.en@2| cial,
 PR   | r:8 g3:8 e4:8 c4:8 e4:8 g3:8 c4:8 e4:8
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 b1:8
 
 m 22
 S    | r:4. c4:8 g4:8 a4:8 g4:8 bb4:8~
 S.en | you're so fuck- ing spe-
+S.en@2| I wish I was spe-
 PR   | c5:8 g4:8 e4:8 g4:8~ g4:8 e4:8 c5:8 g4:8
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 c2:8
 
 m 23
 S    | bb4:8 g4:4. r:2
 S.en | cial.
+S.en@2| cial.
 PR   | !cresc g3:8 c4:8 eb4:8 g3:8 eb4:8 c4:8 g3:8 c4:8
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
@@ -67,25 +70,25 @@ PR   | <d3 g3 d4>:4 <d3 g3 d4>:4 <d3 g3 d4>:4 <d3 g3 d4>:4
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
 system 4
-m 31
+m 31 ending=1
 S    | bb4:8 g4:4. r:2
 S.en | here.
 PR   | <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
-m 32
-S    | r:4 r:8. c4:16 a4:8 g4:8 f#4:16 f#4:16 g4:8
+m 32 ending=1 repeat=end
+S    | r:4 r:8. c4:16 a4:8 g4:8 f#4:16 f#4:16 g4:8~
 S.en | I don't care if it hurts,
 PR   | !mp <f3 f4>:1
 PL   | c2:1
 
-m 33
+m 33 ending=2
 S    | bb4:8 g4:4. r:4 r:8 d5:8~ # 2nd ending, tied from m30
-S.en | _ here, oh,
+S.en | here, oh,
 PR   | !cresc <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
-m 34
+m 34 ending=2
 S    | d5:8 c5:8 r:8 c5:16 d5:16~ d5:8 c5:8 r:4
 S.en | _ oh. _ _
 PR   | <f3 f4>:4 <f3 f4>:4 <f3 f4>:4 <f3 f4>:4

@@ -95,6 +95,7 @@ export interface PageMeasure {
 
 export interface Page {
   page: number; // printed page number
+  pass?: number; // repeat pass (1, 2, …) when a printed page is virtually duplicated for a repeat
   img: string; // path inside the pack
   w: number;
   h: number;

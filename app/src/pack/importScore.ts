@@ -438,12 +438,136 @@ export function buildPackFromMei(
   return pack;
 }
 
+/** Unroll MusicXML `<repeat>` and `<ending>` (1st/2nd endings) into linear playback order
+ *  before Verovio converts to MEI, so both the scrolling voice lane and audio execute repeats
+ *  faithfully. Non-MusicXML (MEI) or repeat-free scores are returned unchanged. */
+export function unrollMusicXmlRepeats(xml: string): string {
+  if (!/<score-partwise\b/i.test(xml) || !/<repeat\b/i.test(xml)) return xml;
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.querySelector('parsererror')) return xml;
+  const parts = Array.from(doc.querySelectorAll('score-partwise > part'));
+  if (!parts.length) return xml;
+  const refMeasures = Array.from(parts[0].querySelectorAll(':scope > measure'));
+  if (!refMeasures.length) return xml;
+
+  // Analyze repeat & volta markers on the reference part
+  const meta = refMeasures.map((m) => {
+    let repeatStart = false;
+    let repeatEnd = 0;
+    const endings: number[] = [];
+    for (const r of Array.from(m.querySelectorAll('barline > repeat'))) {
+      const dir = (r.getAttribute('direction') ?? '').toLowerCase();
+      if (dir === 'forward') repeatStart = true;
+      else if (dir === 'backward') {
+        const times = parseInt(r.getAttribute('times') ?? '2', 10);
+        repeatEnd = Math.max(repeatEnd, Number.isFinite(times) && times >= 2 ? times : 2);
+      }
+    }
+    for (const e of Array.from(m.querySelectorAll('barline > ending'))) {
+      const type = (e.getAttribute('type') ?? '').toLowerCase();
+      if (type === 'start' || type === 'stop' || type === 'discontinue') {
+        for (const tok of (e.getAttribute('number') ?? '').split(/[,\s]+/)) {
+          const n = parseInt(tok, 10);
+          if (Number.isFinite(n) && n >= 1 && !endings.includes(n)) endings.push(n);
+        }
+      }
+    }
+    return { repeatStart, repeatEnd, endings };
+  });
+
+  // Propagate multi-measure ending spans from type="start" until type="stop"|"discontinue"
+  let activeEnding: number[] | null = null;
+  for (let i = 0; i < refMeasures.length; i++) {
+    const m = refMeasures[i];
+    const starts = Array.from(m.querySelectorAll('barline > ending[type="start"]'));
+    const stops = Array.from(m.querySelectorAll('barline > ending[type="stop"], barline > ending[type="discontinue"]'));
+    if (starts.length) {
+      const nums: number[] = [];
+      for (const e of starts) {
+        for (const tok of (e.getAttribute('number') ?? '').split(/[,\s]+/)) {
+          const n = parseInt(tok, 10);
+          if (Number.isFinite(n) && n >= 1 && !nums.includes(n)) nums.push(n);
+        }
+      }
+      activeEnding = nums.length ? nums : null;
+    }
+    if (activeEnding && !meta[i].endings.length) meta[i].endings = [...activeEnding];
+    if (stops.length) activeEnding = null;
+  }
+
+  // Compute unfolded measure index sequence
+  const seq: number[] = [];
+  let i = 0;
+  let repeatStart = 0;
+  let passNum = 1;
+  let inPostRepeatEnding = false;
+  const playedRepeats = new Map<number, number>();
+  const maxSteps = Math.max(refMeasures.length * 20, 200);
+  let steps = 0;
+  while (i < refMeasures.length) {
+    if (++steps > maxSteps) return xml;
+    const info = meta[i];
+    if (inPostRepeatEnding && !info.endings.length) {
+      passNum = 1;
+      inPostRepeatEnding = false;
+      repeatStart = i;
+    }
+    if (info.repeatStart && passNum === 1) repeatStart = i;
+    if (info.endings.length && !info.endings.includes(passNum)) {
+      i++;
+      continue;
+    }
+    if (info.endings.length && passNum > 1) inPostRepeatEnding = true;
+    seq.push(i);
+    if (info.repeatEnd > 0) {
+      const c = (playedRepeats.get(i) ?? 0) + 1;
+      playedRepeats.set(i, c);
+      if (c < info.repeatEnd) {
+        i = repeatStart;
+        passNum = c + 1;
+        inPostRepeatEnding = false;
+        continue;
+      }
+      passNum = 1;
+      inPostRepeatEnding = false;
+      repeatStart = i + 1;
+    }
+    i++;
+  }
+
+  if (seq.length === refMeasures.length && seq.every((idx, k) => idx === k)) return xml;
+
+  // Rebuild every part with cloned measures in unfolded order
+  for (const part of parts) {
+    const orig = Array.from(part.querySelectorAll(':scope > measure'));
+    if (orig.length !== refMeasures.length) continue;
+    for (const m of orig) part.removeChild(m);
+    seq.forEach((idx, outIdx) => {
+      const clone = orig[idx].cloneNode(true) as Element;
+      clone.setAttribute('number', String(outIdx + 1));
+      // Strip repeat & ending tags so Verovio treats the unfolded score linearly
+      for (const el of Array.from(clone.querySelectorAll('barline > repeat, barline > ending'))) {
+        el.parentNode?.removeChild(el);
+      }
+      // On repeated copies of measure 0, avoid repeating initial <staves> / <clef>
+      if (outIdx > 0 && idx === 0) {
+        for (const el of Array.from(clone.querySelectorAll(':scope > attributes > staves, :scope > attributes > clef'))) {
+          el.parentNode?.removeChild(el);
+        }
+      }
+      part.appendChild(clone);
+    });
+  }
+  return new XMLSerializer().serializeToString(doc);
+}
+
 /** Import a .musicxml, .xml, .mxl, or .mei file directly in the browser and store in IndexedDB. */
 export async function importScoreFile(file: File): Promise<WorkSummary> {
   const raw = await readScoreText(file, file.name);
+  const prepared = unrollMusicXmlRepeats(raw);
   let converted: { mei: string; timemap: TimemapEntry[]; pitches: Record<string, number> };
   try {
-    converted = await renderer().importScore(raw);
+    converted = await renderer().importScore(prepared);
   } catch {
     throw new Error(tt('Le fichier musical n’a pas pu être lu.'));
   }

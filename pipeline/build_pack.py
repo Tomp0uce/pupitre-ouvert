@@ -761,6 +761,80 @@ def clean_mei(root) -> str:
     return ET.tostring(root, encoding="unicode", xml_declaration=False)
 
 
+def read_measure_map(xml: str) -> list[tuple[int, int, int]]:
+    """Optional repeat expansion map written by pipeline/cht/compile.py:
+    [(unfolded_n, printed_n, pass_num), ...]. Empty when no repeat was expanded."""
+    m = re.search(r'<miscellaneous-field\s+name="pupitre-measure-map">([^<]+)</miscellaneous-field>', xml)
+    if not m:
+        return []
+    out = []
+    for part in m.group(1).strip().split(","):
+        if not part:
+            continue
+        a, b, c = part.split(":")
+        out.append((int(a), int(b), int(c)))
+    return out
+
+
+def expand_pages_for_repeats(raw_pages: list[dict], measure_maps: dict[str, list[tuple[int, int, int]]]) -> list[dict]:
+    """Virtually duplicate physical pages for movements whose MusicXML was unfolded across repeats.
+    Every virtual page points to the same image file (no extra image bytes) and carries only the
+    measure boxes played on that pass, renumbered to the unfolded measure numbers."""
+    if not measure_maps:
+        return raw_pages
+    out: list[dict] = []
+    # Keep pages belonging to movements without a measure map untouched; expand movements that have one.
+    handled_mvs: set[str] = set()
+    by_mv_printed: dict[tuple[str, int], tuple[int, dict]] = {}
+    for pi, pg in enumerate(raw_pages):
+        for box in pg["measures"]:
+            by_mv_printed[(box["mv"], int(box["n"]))] = (pi, box)
+    for pg in raw_pages:
+        mvs_on_page = {box["mv"] for box in pg["measures"]}
+        if not (mvs_on_page & set(measure_maps)):
+            out.append(pg)
+            continue
+        for mv_id in [box["mv"] for box in pg["measures"]]:
+            if mv_id in handled_mvs or mv_id not in measure_maps:
+                continue
+            handled_mvs.add(mv_id)
+            vpages: list[tuple[int, dict]] = []  # (physical_page_idx, virtual_page_dict)
+            cur_pi: int | None = None
+            cur_pass: int | None = None
+            cur_pg: dict | None = None
+            for unfolded_n, printed_n, pass_num in measure_maps[mv_id]:
+                hit = by_mv_printed.get((mv_id, printed_n))
+                if hit is None:
+                    continue
+                pi, orig_box = hit
+                if pi != cur_pi or pass_num != cur_pass:
+                    src_pg = raw_pages[pi]
+                    cur_pg = {
+                        "page": src_pg["page"],
+                        "img": src_pg["img"],
+                        "w": src_pg["w"],
+                        "h": src_pg["h"],
+                        "systems": src_pg["systems"],
+                        "measures": [],
+                    }
+                    vpages.append((pi, cur_pg))
+                    cur_pi, cur_pass = pi, pass_num
+                box_copy = dict(orig_box)
+                box_copy["n"] = unfolded_n
+                cur_pg["measures"].append(box_copy)
+            # Mark `pass` (1, 2, …) on physical pages that appear more than once
+            counts: dict[int, int] = {}
+            for pi, _ in vpages:
+                counts[pi] = counts.get(pi, 0) + 1
+            seen: dict[int, int] = {}
+            for pi, vpg in vpages:
+                if counts[pi] > 1:
+                    seen[pi] = seen.get(pi, 0) + 1
+                    vpg["pass"] = seen[pi]
+                out.append(vpg)
+    return out
+
+
 def build(work_dir: Path, out_dir: Path | None = None) -> Path:
     cfg = yaml.safe_load((work_dir / "work.yaml").read_text(encoding="utf-8"))
     out_dir = out_dir or work_dir / "pack"
@@ -769,12 +843,17 @@ def build(work_dir: Path, out_dir: Path | None = None) -> Path:
         old.unlink()
     movements = []
     by_number = {}  # movement number in work.yaml (1-based) -> pack movement id
+    measure_maps: dict[str, list[tuple[int, int, int]]] = {}
     for i, mv in enumerate(cfg["movements"]):
         if not (work_dir / mv["file"]).exists():   # draft work.yaml: movement not compiled yet
             print(f"skip {work_dir.name}/{mv['file']}: not found")
             continue
         movements.append(build_movement(work_dir, mv, i, cfg, out_dir))
-        by_number[i + 1] = movements[-1]["id"]
+        mv_id = movements[-1]["id"]
+        by_number[i + 1] = mv_id
+        mmap = read_measure_map(read_musicxml(work_dir / mv["file"]))
+        if mmap:
+            measure_maps[mv_id] = mmap
     pages = []
     pages_dir = work_dir / "pages"
     if (pages_dir / "pages.json").exists():
@@ -782,6 +861,7 @@ def build(work_dir: Path, out_dir: Path | None = None) -> Path:
         (out_dir / "pages").mkdir(exist_ok=True)
         for old in (out_dir / "pages").glob("*.webp"):
             old.unlink()
+        raw_pages = []
         for pg in json.loads((pages_dir / "pages.json").read_text(encoding="utf-8")):
             for m in pg["measures"]:
                 m["mv"] = by_number.get(m["mv"])
@@ -790,7 +870,8 @@ def build(work_dir: Path, out_dir: Path | None = None) -> Path:
                 continue
             shutil.copy2(pages_dir / pg["img"], out_dir / "pages" / pg["img"])
             pg["img"] = "pages/" + pg["img"]
-            pages.append(pg)
+            raw_pages.append(pg)
+        pages = expand_pages_for_repeats(raw_pages, measure_maps)
     pack = {
         "version": PACK_VERSION,
         "id": cfg["id"],

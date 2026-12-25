@@ -294,6 +294,8 @@ export const en: Record<string, string> = {
   'Pas de mesure {n}.': 'No bar {n}.',
   'Mouvement {mv}, mesures {first} à {last}': 'Movement {mv}, bars {first} to {last}',
   'Mesures {first} à {last}': 'Bars {first} to {last}',
+  '{n} (1re)': '{n} (1st)',
+  '{n} ({k}e)': '{n} (×{k})',
   'Enregistrer ma voix': 'Record my voice',
   'Entendre ma voix enregistrée': 'Hear my recorded voice',
   'Ma voix enregistrée est entendue avec la musique (toucher pour la couper)': 'My recorded voice is heard with the music (touch to mute it)',

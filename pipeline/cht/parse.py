@@ -104,6 +104,11 @@ class Measure:
     voice_lines: dict[str, int] = field(default_factory=dict)
     lyrics: dict[tuple[str, str], list[Syllable]] = field(default_factory=dict)
     lyric_lines: dict[tuple[str, str], int] = field(default_factory=dict)
+    lyrics_pass: dict[tuple[str, str, int], list[Syllable]] = field(default_factory=dict)
+    lyric_pass_lines: dict[tuple[str, str, int], int] = field(default_factory=dict)
+    repeat_start: bool = False
+    repeat_end: int = 0                      # 0 = none, 2 = standard repeat, N = play N times
+    endings: tuple[int, ...] = ()            # e.g. (1,) or (2,) or (1, 2)
 
 
 @dataclass
@@ -308,14 +313,24 @@ def parse_text(text: str, path: str = "?") -> Page:
                 if voice not in ALL_VOICES:
                     raise ValueError(f"unknown voice '{voice}'")
                 if lang:
-                    if lang not in page.lyric_langs:
+                    base_lang, sep, pass_str = lang.partition("@")
+                    if base_lang not in page.lyric_langs:
                         declared = (f"this page declares 'lyrics {' '.join(page.lyric_langs)}'" if page.lyric_langs
-                                    else f"add 'lyrics {lang}' to the header of the page")
+                                    else f"add 'lyrics {base_lang}' to the header of the page")
                         raise ValueError(f"unknown lyric line '{head}' ({declared})")
-                    if (voice, lang) in cur.lyrics:
-                        raise ValueError(f"duplicate line '{head}'")
-                    cur.lyrics[(voice, lang)] = parse_lyrics(body, lang)
-                    cur.lyric_lines[(voice, lang)] = ln
+                    if sep:
+                        if not pass_str.isdigit() or int(pass_str) < 1:
+                            raise ValueError(f"invalid repeat pass in '{head}' (expected e.g. '{voice}.{base_lang}@2')")
+                        pnum = int(pass_str)
+                        if (voice, base_lang, pnum) in cur.lyrics_pass:
+                            raise ValueError(f"duplicate line '{head}'")
+                        cur.lyrics_pass[(voice, base_lang, pnum)] = parse_lyrics(body, base_lang)
+                        cur.lyric_pass_lines[(voice, base_lang, pnum)] = ln
+                    else:
+                        if (voice, base_lang) in cur.lyrics:
+                            raise ValueError(f"duplicate line '{head}'")
+                        cur.lyrics[(voice, base_lang)] = parse_lyrics(body, base_lang)
+                        cur.lyric_lines[(voice, base_lang)] = ln
                 else:
                     if voice in cur.voices:
                         raise ValueError(f"duplicate voice '{voice}' in measure {cur.number}")
@@ -377,6 +392,25 @@ def parse_text(text: str, path: str = "?") -> Page:
                     elif k == "dur":
                         a, _, b = v.partition("/")
                         cur.dur = Fraction(4 * int(a), int(b))
+                    elif k == "repeat":
+                        kind, _, times_str = v.partition(":")
+                        times = int(times_str) if times_str else 2
+                        if times < 2:
+                            raise ValueError(f"repeat count must be >= 2 in '{opt}'")
+                        if kind == "start":
+                            cur.repeat_start = True
+                        elif kind == "end":
+                            cur.repeat_end = times
+                        elif kind == "both":
+                            cur.repeat_start = True
+                            cur.repeat_end = times
+                        else:
+                            raise ValueError(f"unknown repeat option '{opt}' (use start, end, end:N, both)")
+                    elif k == "ending":
+                        nums = tuple(int(x) for x in v.split(",") if x)
+                        if not nums or any(n < 1 for n in nums):
+                            raise ValueError(f"invalid ending option '{opt}' (expected e.g. ending=1 or ending=1,2)")
+                        cur.endings = nums
                     else:
                         raise ValueError(f"unknown measure option '{opt}'")
                 page.measures.append(cur)

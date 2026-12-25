@@ -8,18 +8,21 @@ system 1
 m 12
 S   | r:4 r:8 e4:8 a4:8 g4:8 f#4:8 g4:8~
 S.en| You're just like an an-
+S.en@2| I‿want a per- fect bod-
 PR  | d#4:8 b3:8 f#3:8 b3:8~ b3:8 f#3:8 d#4:8 b3:8
 PL  | b1:4~ b1:8. f#1:16 b1:8 b1:4 b1:8
 
 m 13
 S   | g4:8 e4:4. r:2
 S.en| gel,
+S.en@2| y,
 PR  | r:8 g3:8 e4:8 g3:8 c4:8 e4:4 c4:8
 PL  | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
 m 14
 S   | r:4 r:8 c4:8 a4:8 g4:8 f#4:8 g4:8~
 S.en| your skin makes me cry.
+S.en@2| I‿want a per- fect soul.
 PR  | e4:8 c4:8 g3:8 c4:8~ c4:8 g3:8 c4:8 eb4:8~
 PL  | c2:4~ c2:8. g1:16 c2:8 c2:4 b1:8
 
@@ -32,12 +35,14 @@ PL  | c2:4~ c2:8. g1:16 c2:8 c2:4 b1:8
 m 16
 S   | r:4 r:8 c4:8 a4:8 g4:8 f#4:8 g4:8~
 S.en| You float like a feath-
+S.en@2| I want you to no-
 PR  | eb4:8 g3:8 c4:8 g3:8 c4:8 eb4:8 g3:8 c4:8
 PL  | c2:4 d2:4 eb2:4 f2:4
 
 m 17
 S   | g4:8 d4:4 c4:16 b3:16~ b3:8 r:8 r:4
 S.en| er _ _
+S.en@2| tice _ _
 PR  | r:8 d3:8 b3:8 d3:8 g3:8 b3:4 g3:8
 PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
 
@@ -45,6 +50,7 @@ system 3
 m 18
 S   | r:4 r:8 b3:16 b3:16 a4:16 a4:16 g4:4 f#4:8~
 S.en| in a beau- ti- ful world.
+S.en@2| when I'm _ not a- round.
 PR  | <b3 g4>:8 d4:8 b3:8 d4:8~ d4:8 b3:8 <d4 g4>:8 b3:8
 PL  | g1:4~ g1:8. g1:16 g1:8 g1:4 g1:8
 
@@ -56,5 +62,6 @@ PL  | b1:4~ b1:8. f#1:16 b1:8 b1:4 f#1:8
 m 20
 S   | r:4 r:8. a4:16 a4:8 a4:8 g4:8 bb4:8~
 S.en| I wish I was spe-
+S.en@2| You're so fuck- ing spe-
 PR  | b4:8 f#4:8 d#4:8 f#4:8~ f#4:8 d#4:8 <f#4 b4>:8 d#4:8
 PL  | b1:4~ b1:8. f#1:16 b1:8 b1:4 b1:8

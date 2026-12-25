@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { strToU8, zipSync } from 'fflate';
-import { buildPackFromMei, isScoreFile, readScoreText } from '../src/pack/importScore';
+import { buildPackFromMei, isScoreFile, readScoreText, unrollMusicXmlRepeats } from '../src/pack/importScore';
 import type { TimemapEntry } from '../src/score/renderer';
 
 const SAMPLE_MEI = `<?xml version="1.0" encoding="UTF-8"?>
@@ -148,5 +148,26 @@ describe('importScore', () => {
     expect(pack.movements[0].measures[1].fifths).toBe(-3);
     // Eb4 = 63 (from 3 flats key change across <sb/>)
     expect(pack.movements[0].notes.map((n) => n.midi)).toEqual([60, 63]);
+  });
+
+  it('unrolls MusicXML repeats with 1st and 2nd endings into linear playback order', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <part-list><score-part id="P1"><part-name>Voix</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1"><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure>
+    <measure number="2"><barline location="left"><repeat direction="forward"/></barline><note><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure>
+    <measure number="3"><barline location="left"><ending number="1" type="start"/></barline><note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note><barline location="right"><ending number="1" type="stop"/><repeat direction="backward"/></barline></measure>
+    <measure number="4"><barline location="left"><ending number="2" type="start"/></barline><note><pitch><step>F</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note><barline location="right"><ending number="2" type="discontinue"/></barline></measure>
+    <measure number="5"><note><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure>
+  </part>
+</score-partwise>`;
+    const out = unrollMusicXmlRepeats(xml);
+    const doc = new DOMParser().parseFromString(out, 'application/xml');
+    const steps = Array.from(doc.querySelectorAll('measure > note > pitch > step')).map((el) => el.textContent);
+    // m1 (C) -> m2 (D) -> m3 1st ending (E) -> repeat back to m2 (D) -> skip m3 -> m4 2nd ending (F) -> m5 (G)
+    expect(steps).toEqual(['C', 'D', 'E', 'D', 'F', 'G']);
+    expect(doc.querySelectorAll('repeat, ending')).toHaveLength(0);
+    expect(Array.from(doc.querySelectorAll('measure')).map((m) => m.getAttribute('number'))).toEqual(['1', '2', '3', '4', '5', '6']);
   });
 });

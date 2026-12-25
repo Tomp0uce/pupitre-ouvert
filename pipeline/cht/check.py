@@ -87,6 +87,8 @@ def check_pages(pages: list[Page], mtable=None, focus: set[str] | None = None,
         prev_num: int | None = None
         prev_page: Page | None = None
         open_ties: dict[str, tuple[set[int], Page, int, int]] = {}
+        pre_ending_ties: dict[str, tuple[set[int], Page, int, int]] | None = None
+        in_ending: tuple[int, ...] = ()
         last_tops: dict[str, int] = {}          # previous sung top note per voice
         for pg in plist:
             # ---- measures.tsv agreement
@@ -133,6 +135,13 @@ def check_pages(pages: list[Page], mtable=None, focus: set[str] | None = None,
                 used = {v for m in pg.measures for v in m.voices}
                 expected = [v for v in CHOIR if v in pg.parts or v in used]
             for m in pg.measures:
+                if m.endings and not in_ending:
+                    pre_ending_ties = {k: (set(v[0]), v[1], v[2], v[3]) for k, v in open_ties.items()}
+                elif m.endings and m.endings != in_ending and pre_ending_ties is not None:
+                    open_ties = {k: (set(v[0]), v[1], v[2], v[3]) for k, v in pre_ending_ties.items()}
+                elif not m.endings:
+                    pre_ending_ties = None
+                in_ending = m.endings
                 ctx.apply(m.meta)
                 mdur = ctx.measure_dur(m)
                 # numbering
@@ -194,6 +203,10 @@ def check_pages(pages: list[Page], mtable=None, focus: set[str] | None = None,
                             if len(syl) != attacks:
                                 add("E", pg, m.lyric_lines[(v, lang)], m.number,
                                     f"{v}.{lang}: {len(syl)} syllables for {attacks} sung notes")
+                        for (lv, llang, pnum), psyl in m.lyrics_pass.items():
+                            if lv == v and len(psyl) != attacks:
+                                add("E", pg, m.lyric_pass_lines[(lv, llang, pnum)], m.number,
+                                    f"{v}.{llang}@{pnum}: {len(psyl)} syllables for {attacks} sung notes")
                 for (v, lang), line in m.lyric_lines.items():
                     if v not in m.voices:
                         add("E", pg, line, m.number, f"lyrics for '{v}' but no '{v} |' line")
