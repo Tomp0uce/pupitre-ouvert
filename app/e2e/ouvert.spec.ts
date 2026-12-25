@@ -4,8 +4,10 @@ import { readFileSync } from 'node:fs';
 import { EXAMPLE_ZIP, FIXTURES } from './setup';
 
 const FIRST = 'Creep — Radiohead'; // the work the app opens on
+const SECOND = 'Perfect Day — Lou Reed';
 const EXAMPLE = 'Locus iste — Anton Bruckner';
-const EXAMPLES = [FIRST, EXAMPLE, 'Messe en sol — Kyrie — Franz Schubert']; // the works that come with the app
+const EXAMPLES = [FIRST, SECOND]; // the works visible by default (Bruckner & Schubert are hidden by default)
+const ALL_EXAMPLES = [FIRST, SECOND, EXAMPLE, 'Messe en sol — Kyrie — Franz Schubert'];
 const IMPORT = '__import__';
 const MANAGE = '__manage__';
 const ACTIONS = ['Ajouter une partition (.zip, MusicXML, MEI)…', 'Gérer mes partitions…']; // what the list of works ends with
@@ -27,7 +29,10 @@ async function ready(page: Page) {
 
 async function readyLocus(page: Page) {
   const errors = await ready(page);
-  await page.locator('.work-select').selectOption({ label: EXAMPLE });
+  const panel = await manage(page);
+  await panel.getByRole('button', { name: 'Remettre « Locus iste »' }).click();
+  await panel.locator('button.lib-work', { hasText: 'Locus iste' }).click();
+  await expect(panel).toHaveCount(0);
   await expect.poll(() => current(page)).toBe(EXAMPLE);
   await lane(page);
   return errors;
@@ -63,15 +68,10 @@ test('the app opens on the example: its pages, the line of a voice, and it plays
   await expect(page).toHaveTitle('Pupitre Ouvert');
   await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
   await expect(page.locator('.lane-voice')).toHaveText('Voix');
-  // the list: the examples, then its two actions
+  // the list: the default visible examples (Creep, Perfect Day), then its two actions
   expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
   await plays(page);
   await expect(page.locator('.pn-page')).toContainText('1');
-  // switching to Locus iste keeps its printed page numbers (Page 8) and Tenor voice
-  await page.locator('.work-select').selectOption({ label: EXAMPLE });
-  await lane(page);
-  await expect(page.locator('img[alt="Page 8"]')).toBeVisible();
-  await expect(page.locator('.lane-voice')).toHaveText('Ténor');
   // nothing of the app is kept under the names of its sibling on the same site (bolevo.github.io/Pupitre)
   const keys = await page.evaluate(() => Object.keys(localStorage));
   expect(keys.length).toBeGreaterThan(0);
@@ -80,19 +80,19 @@ test('the app opens on the example: its pages, the line of a voice, and it plays
   expect(errors).toEqual([]);
 });
 
-test('the second example opens too: a soloist, the choir and the piano', async ({ page }) => {
+test('the second example opens too: voice and piano', async ({ page }) => {
   const errors = await ready(page);
-  await page.locator('.work-select').selectOption({ label: EXAMPLES[2] });
-  await expect.poll(() => current(page)).toBe(EXAMPLES[2]);
+  await page.locator('.work-select').selectOption({ label: SECOND });
+  await expect.poll(() => current(page)).toBe(SECOND);
   await lane(page);
   await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
-  // four voices and the accompaniment, each with its track
-  await expect(page.locator('.track-rows .t-name')).toHaveText(['Soprano', 'Alto', 'Ténor', 'Basse', 'Piano']);
+  // voice and piano accompaniment, each with its track
+  await expect(page.locator('.track-rows .t-name')).toHaveText(['Voix', 'Piano']);
   await plays(page);
   // the work left open is the one found at the next visit
   await page.reload();
   await lane(page);
-  await expect.poll(() => current(page)).toBe(EXAMPLES[2]);
+  await expect.poll(() => current(page)).toBe(SECOND);
   expect(errors).toEqual([]);
 });
 
@@ -121,20 +121,20 @@ test('a work added stays: there after a reload, replaced by a new version, remov
 
   // « Mes partitions »: the work on the screen is marked; a work added can be removed, an example hidden
   const panel = await manage(page);
-  const rows = panel.locator('.lib-list > li');
-  await expect(rows.locator('.lib-work b')).toHaveText(['Creep', 'Locus iste', 'Messe en sol — Kyrie', 'Deux chorals, corrigés']);
-  await expect(rows.nth(3).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
-  await expect(rows.locator('.lib-act')).toHaveText(['Masquer', 'Masquer', 'Masquer', '', 'Retirer']); // (the fourth: save its archive)
+  const rows = panel.locator('.lib-list:not(.lib-hidden) > li');
+  await expect(rows.locator('.lib-work b')).toHaveText(['Creep', 'Perfect Day', 'Deux chorals, corrigés']);
+  await expect(rows.nth(2).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
+  await expect(rows.locator('.lib-act')).toHaveText(['Masquer', 'Masquer', '', 'Retirer']); // (the third: save its archive)
   // declined: nothing happens; accepted: the work goes, the first example is on the screen, also after a reload
   await panel.getByRole('button', { name: 'Retirer « Deux chorals, corrigés »' }).click();
   await expect(panel.locator('.lib-ask')).toContainText('Retirer « Deux chorals, corrigés » de cet appareil ?');
   await expect(panel.getByRole('button', { name: 'Annuler' })).toBeFocused();
   await panel.getByRole('button', { name: 'Annuler' }).click();
   await expect(panel.locator('.lib-ask')).toHaveCount(0);
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(3);
   await panel.getByRole('button', { name: 'Retirer « Deux chorals, corrigés »' }).click();
   await panel.locator('.lib-ask').getByRole('button', { name: 'Retirer' }).click();
-  await expect(rows).toHaveCount(3);
+  await expect(rows).toHaveCount(2);
   await expect(rows.nth(0).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
@@ -156,22 +156,22 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await expect(page.locator('.play')).toHaveAttribute('aria-label', 'Lecture');
   // the example on the screen is hidden: the first remaining one (Creep) takes its place, nothing is erased
   await panel.getByRole('button', { name: 'Masquer « Locus iste »' }).click();
-  await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Creep', 'Messe en sol — Kyrie']);
-  await expect(panel.locator('.lib-hidden .lib-work b')).toHaveText(['Locus iste']);
+  await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Creep', 'Perfect Day']);
+  await expect(panel.locator('.lib-hidden .lib-work b')).toHaveText(['Locus iste', 'Messe en sol — Kyrie']);
   await panel.getByRole('button', { name: 'Fermer' }).click();
   await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
   await lane(page);
-  expect(await works(page)).toEqual([EXAMPLES[0], EXAMPLES[2], ...ACTIONS]);
+  expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
   // kept by the browser: still hidden at the next visit
   await page.reload();
   await lane(page);
   await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
-  expect(await works(page)).toEqual([EXAMPLES[0], EXAMPLES[2], ...ACTIONS]);
+  expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
 
   // the remaining examples hidden too: the empty screen offers to add a score or to put the examples back
   panel = await manage(page);
   await panel.getByRole('button', { name: 'Masquer « Creep »' }).click();
-  await panel.getByRole('button', { name: 'Masquer « Messe en sol — Kyrie »' }).click();
+  await panel.getByRole('button', { name: 'Masquer « Perfect Day »' }).click();
   await expect(panel.locator('.lib-none')).toBeVisible();
   await page.mouse.click(1200, 700); // a press beside the panel closes it
   await expect(panel).toHaveCount(0);
@@ -195,7 +195,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Messe en sol — Kyrie', 'Deux chorals (solo)']);
   await panel.locator('button.lib-work', { hasText: 'Messe en sol — Kyrie' }).click();
   await expect(panel).toHaveCount(0);
-  await expect.poll(() => current(page)).toBe(EXAMPLES[2]);
+  await expect.poll(() => current(page)).toBe('Messe en sol — Kyrie — Franz Schubert');
   await lane(page);
   // (its pages show, although the screen came back with a work that has none)
   await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
@@ -215,7 +215,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await page.getByRole('button', { name: 'Remettre les exemples' }).click();
   await lane(page);
   await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
-  expect(await works(page)).toEqual([...EXAMPLES, ...ACTIONS]);
+  expect(await works(page)).toEqual([...ALL_EXAMPLES, ...ACTIONS]);
   // (the key that did nothing behind the panel does start the music here)
   await page.keyboard.press('r');
   await expect(page.locator('.play')).toHaveAttribute('aria-label', 'Pause');
@@ -275,10 +275,10 @@ test('an archive added with its sources is saved again with them, from « Mes pa
     if (name !== 'pack.json') expect(Buffer.from(saved[name]).equals(Buffer.from(given[name])), name).toBe(true);
   }
   expect(JSON.parse(Buffer.from(saved['pack.json']).toString('utf8'))).toEqual(JSON.parse(Buffer.from(given['pack.json']).toString('utf8')));
-  // removed: the example that comes with the app is back, which is hidden, not saved
+  // removed: the example that comes with the app is back (in the hidden examples list by default)
   await mine.getByRole('button', { name: 'Retirer « Locus iste »' }).click();
   await panel.locator('.lib-ask').getByRole('button', { name: 'Retirer' }).click();
-  await expect(mine.locator('.lib-act')).toHaveText(['Masquer']);
+  await expect(panel.locator('.lib-hidden > li', { hasText: 'Locus iste' }).locator('.lib-act')).toHaveText(['Remettre']);
   expect(errors).toEqual([]);
 });
 
@@ -305,8 +305,8 @@ for (const [name, voice] of [
       await page.reload();
       await lane(page);
       await expect(page.locator('.engraved-sheet > svg')).toBeVisible({ timeout: 15_000 });
-      await page.locator('.work-select').selectOption({ label: EXAMPLE });
-      await expect(page.locator('img[alt="Page 8"]')).toBeVisible();
+      await page.locator('.work-select').selectOption({ label: FIRST });
+      await expect(page.locator('img[alt="Page 1"]')).toBeVisible();
     }
     expect(errors).toEqual([]);
   });
@@ -371,7 +371,7 @@ test('English: chosen in the settings, kept, asked by ?lang=en, and the pages of
   await expect(page.locator('.lane-voice')).toHaveText('Tenor');
   await expect(page.locator('.play')).toHaveAttribute('aria-label', 'Play');
   await expect(page.locator('.tracks-help')).toHaveAttribute('href', 'help.html');
-  expect(await works(page)).toEqual([...EXAMPLES, 'Add a score (.zip, MusicXML, MEI)…', 'Manage my scores…']);
+  expect(await works(page)).toEqual([...EXAMPLES, EXAMPLE, 'Add a score (.zip, MusicXML, MEI)…', 'Manage my scores…']);
   // an archive that is refused says why in the same language (the check runs in a worker)
   await add(page, { name: 'photo.zip', mimeType: 'application/zip', buffer: Buffer.from('not a zip') });
   await expect(page.locator('.error')).toContainText('This file is not a readable .zip archive.');

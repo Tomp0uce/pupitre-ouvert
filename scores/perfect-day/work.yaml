@@ -1,0 +1,10 @@
+# python tools/source.py scores/perfect-day source.pdf
+id: perfect-day
+title: "Perfect Day"
+composer: "Lou Reed"
+staves: [S, PR, PL]
+defaultPart: S
+movements:
+  - {file: mvt1.musicxml, id: mvt1, title: "Perfect Day"}
+lyrics:
+  1: {id: en, label: "English", lang: en}

@@ -100,6 +100,9 @@ def find_staves(ink: np.ndarray) -> list[Staff]:
 def staves_at(lines: np.ndarray, centres: list[tuple[float, float]]) -> list[Staff]:
     """Fit 5 lines around each known staff centre (from dewarp tracking):
     choose spacing and offset maximising the line-mask row profile."""
+    if len(centres) >= 3:
+        med_sp = float(np.median([sp for _, sp in centres]))
+        centres = [(c, sp) for c, sp in centres if sp >= 0.78 * med_sp]
     h, w = lines.shape
     k = cv2.getStructuringElement(cv2.MORPH_RECT, (max(30, w // 25), 1))
     hl = cv2.morphologyEx(lines, cv2.MORPH_OPEN, k) > 0
@@ -298,8 +301,8 @@ def find_barlines(ink: np.ndarray, sysm: System, strict: np.ndarray | None = Non
         sysm.start_x = centers.pop(0)
     else:
         sysm.start_x = x0
-    # ignore anything inside the clef/key area right after the opening line
-    bars = [c for c in centers if c - sysm.start_x > 6 * sp]
+    # ignore anything inside the clef/key/opening-repeat area right after the opening line
+    bars = [c for c in centers if c - sysm.start_x > 9 * sp]
     # the system always ends with a barline at the end of its staff lines
     if not bars or x1 - bars[-1] > 2 * sp:
         bars.append(x1)

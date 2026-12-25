@@ -53,10 +53,12 @@ interface Prefs {
 export type EndMode = 'stop' | 'loop' | 'next';
 export type SideView = 'line' | 'page' | 'both';
 const SIDE_VIEWS: readonly unknown[] = ['line', 'page', 'both'];
-const DEFAULTS: Prefs = { work: null, mv: null, part: 'T', tracks: {}, rate: 1, laneSize: 1, lyrics: 'auto' };
+export const DEFAULT_HIDDEN: readonly string[] = ['bruckner-locus-iste', 'schubert-messe-sol-kyrie'];
+const DEFAULTS: Prefs = { work: null, mv: null, part: 'T', tracks: {}, rate: 1, laneSize: 1, lyrics: 'auto', hidden: [...DEFAULT_HIDDEN] };
 
 /** Saved preferences (any version, possibly damaged) brought to the current shape. */
 export function migratePrefs(raw: unknown): Prefs {
+  const hasHidden = !!(raw && typeof raw === 'object' && 'hidden' in raw && (raw as Partial<Prefs>).hidden !== undefined);
   const p: Prefs = { ...DEFAULTS, ...(raw && typeof raw === 'object' ? (raw as Partial<Prefs>) : {}) };
   if (typeof p.tracks !== 'object' || !p.tracks) p.tracks = {};
   p.rate = Math.max(RATE_MIN, Math.min(RATE_MAX, Number(p.rate) || 1)); // the speed control's bounds
@@ -102,9 +104,10 @@ export function migratePrefs(raw: unknown): Prefs {
     };
   }
   if (p.lang !== undefined && !isLang(p.lang)) delete p.lang;
-  if (p.hidden !== undefined) {
-    p.hidden = Array.isArray(p.hidden) ? [...new Set(p.hidden.filter((id) => typeof id === 'string'))] : [];
-    if (!p.hidden.length) delete p.hidden;
+  if (!hasHidden) {
+    p.hidden = [...DEFAULT_HIDDEN];
+  } else {
+    p.hidden = Array.isArray(p.hidden) ? [...new Set(p.hidden.filter((id) => typeof id === 'string'))] : [...DEFAULT_HIDDEN];
   }
   return p;
 }
@@ -785,7 +788,7 @@ export async function hideExample(id: string) {
 export async function restoreExamples(id?: string) {
   const back = hiddenExamples.value.filter((x) => id === undefined || x.id === id);
   const hidden = (prefs.value.hidden ?? []).filter((x) => id !== undefined && x !== id);
-  setPrefs({ hidden: hidden.length ? hidden : undefined });
+  setPrefs({ hidden });
   if (!work.value && back[0]) await openWork(back[0].id);
 }
 

@@ -71,7 +71,12 @@ def main() -> int:
     ap.add_argument("works", nargs="*", help="folder names in scores/ (default: all, and the app's built-in works)")
     ap.add_argument("--builtin", action="store_true", help="also make the named works the app's built-in works")
     a = ap.parse_args()
-    works = [Path(w).name for w in a.works] or sorted(p.parent.name for p in (ROOT / "scores").glob("*/work.yaml"))
+    preferred = ("creep", "perfect-day")
+    all_works = sorted(
+        (p.parent.name for p in (ROOT / "scores").glob("*/work.yaml")),
+        key=lambda n: (preferred.index(n) if n in preferred else len(preferred), n),
+    )
+    works = [Path(w).name for w in a.works] or all_works
     builtin = a.builtin or not a.works
     public = ROOT / "app" / "public" / "packs"
     zips = ROOT / "packs"
