@@ -102,4 +102,14 @@ describe('audioMidiShift', () => {
     expect(audioMidiShift(fromBbConcert, true)).toBe(-2);
     expect(audioMidiShift(fromBbConcert, false)).toBe(-2);
   });
+
+  it('supports Eb alto sax (+M6), F horn (+P5), bass-clef C (F4), and instrument-to-instrument combinations', () => {
+    expect(verovioTransposeInterval(cfg({ target: 'sax-eb' }))).toBe('+M6');
+    expect(transposedFifths(0, cfg({ target: 'sax-eb' }))).toBe(3); // C -> A major
+    expect(verovioTransposeInterval(cfg({ target: 'horn-f' }))).toBe('+P5');
+    expect(transposedFifths(0, cfg({ target: 'horn-f' }))).toBe(1); // C -> G major
+    expect(verovioTransposeInterval(cfg({ target: 'bass-c' }))).toBe('');
+    expect(verovioTransposeInterval(cfg({ source: 'sax-eb', target: 'clarinet-bb' }))).toBe('-P5');
+    expect(verovioTransposeInterval(cfg({ source: 'clarinet-bb', target: 'horn-f' }))).toBe('+P4');
+  });
 });

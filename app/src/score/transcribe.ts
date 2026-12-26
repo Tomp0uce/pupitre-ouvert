@@ -3,7 +3,7 @@
 import type { Clef, PackNote } from '../pack/types';
 import { ttKey } from '../i18n';
 
-export type InstrumentId = 'concert' | 'clarinet-bb';
+export type InstrumentId = 'concert' | 'clarinet-bb' | 'sax-eb' | 'horn-f' | 'bass-c';
 export type AudioPitchMode = 'concert' | 'written';
 
 export interface InstrumentRange {
@@ -62,6 +62,42 @@ export const INSTRUMENT_PROFILES: readonly InstrumentProfile[] = [
     clef: { sign: 'G', line: 2 },
     // Standard Boehm Bb clarinet written range: E3 (52) to C7 (96); comfortable G3 (55) to C6 (84, altissimo starts at C#6 = 85)
     range: { min: 52, max: 96, comfortMin: 55, comfortMax: 84 },
+  },
+  {
+    id: 'sax-eb',
+    label: ttKey('Saxophone Alto Mi♭'),
+    shortLabel: ttKey('Saxo Mi♭'),
+    hint: ttKey('+sixte maj. · clé de Sol · Ré♭2–La♭4'),
+    semitones: 9,
+    diatonicSteps: 5,
+    fifthsDelta: 3,
+    clef: { sign: 'G', line: 2 },
+    // Standard Eb alto saxophone written range: Db3 (49) to Ab5 (80); comfortable Eb3 (51) to F5 (77)
+    range: { min: 49, max: 80, comfortMin: 51, comfortMax: 77 },
+  },
+  {
+    id: 'horn-f',
+    label: ttKey('Cor en Fa'),
+    shortLabel: ttKey('Cor Fa'),
+    hint: ttKey('+quinte · clé de Sol · Fa1–Do4'),
+    semitones: 7,
+    diatonicSteps: 4,
+    fifthsDelta: 1,
+    clef: { sign: 'G', line: 2 },
+    // Standard F horn written range: F2 (41) to C5 (72); comfortable C3 (48) to G4 (67)
+    range: { min: 41, max: 72, comfortMin: 48, comfortMax: 67 },
+  },
+  {
+    id: 'bass-c',
+    label: ttKey('Violoncelle / Basson (Ut)'),
+    shortLabel: ttKey('Clé de Fa'),
+    hint: ttKey('Ut · clé de Fa · Do1–La3'),
+    semitones: 0,
+    diatonicSteps: 0,
+    fifthsDelta: 0,
+    clef: { sign: 'F', line: 4 },
+    // Bass-clef concert range (cello / bassoon / trombone): C2 (36) to A4 (69); comfortable C2 (36) to E4 (64)
+    range: { min: 36, max: 69, comfortMin: 36, comfortMax: 64 },
   },
 ];
 
