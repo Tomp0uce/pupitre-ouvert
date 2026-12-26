@@ -463,6 +463,23 @@ test('transcribing a voice to Bb clarinet updates the lane, tessitura and audio 
   expect(errors).toEqual([]);
 });
 
+test('He Sleeps (melody: PR) opens on Mélodie, plays clarinet + piano, and transposes cleanly to Bb clarinet', async ({ page }) => {
+  const errors = await ready(page);
+  await page.locator('.work-select').selectOption({ label: FOURTH });
+  await expect.poll(() => current(page)).toBe(FOURTH);
+  await lane(page);
+  await expect(page.locator('.lane-voice')).toHaveText('Mélodie');
+  await expect(page.locator('.track-rows .t-name')).toHaveText(['Mélodie', 'Piano']);
+  await page.locator('.lane-tr').click();
+  await page.locator('.tr-pop').getByRole('radio', { name: /Clarinette Si♭/ }).click();
+  await expect(page.locator('.lane-tr')).toContainText('Clar. Si♭');
+  // G major (1#) transposed +M2 for Bb clarinet -> A major (3#)
+  await expect(page.locator('.lane-info')).toHaveAttribute('aria-label', /3 dièses/);
+  await expect(page.locator('.lane-svg svg g.note').first()).toBeVisible({ timeout: 15_000 });
+  await plays(page);
+  expect(errors).toEqual([]);
+});
+
 test('importing a MusicXML score directly renders the engraved score and lane', async ({ page }) => {
   const errors = await ready(page);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

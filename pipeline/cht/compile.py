@@ -747,6 +747,68 @@ def movement_divisi(work: Path, movement: int) -> dict[str, str]:
     return {}
 
 
+def movement_melody(work: Path, movement: int) -> str | None:
+    """work.yaml, the movement's `melody: PR`: extract the monophonic top line of that staff into
+    a dedicated vocal/melody part `S` ("Mélodie") so solo piano scores can be followed and
+    transposed cleanly without duplicating `S |` lines in every .cht measure."""
+    import yaml
+    cfg = work / "work.yaml"
+    if not cfg.exists():
+        return None
+    for mv in (yaml.safe_load(cfg.read_text(encoding="utf-8")) or {}).get("movements", []):
+        if mv.get("file") == f"mvt{movement}.musicxml":
+            val = mv.get("melody")
+            return str(val) if val else None
+    return None
+
+
+def extract_melody(pages: list[Page], src_voice: str, name: str = "Mélodie") -> list[Page]:
+    """Derive a monophonic `S` melody line from the highest pitch of each event in `src_voice`
+    (keeping any explicit `S |` line already written on a measure, and clearing ties that do not
+    continue onto the same top pitch)."""
+    out: list[Page] = []
+    # Flatten to check cross-measure top-pitch continuity for ties
+    all_s: list[list[Event]] = []
+    built: list[tuple[Page, list[Measure]]] = []
+    for pg in pages:
+        parts = dict(pg.parts)
+        parts.setdefault("S", name)
+        measures = []
+        for m in pg.measures:
+            voices = dict(m.voices)
+            if "S" not in voices:
+                evs: list[Event] = []
+                for e in voices.get(src_voice, []):
+                    if e.kind == "clef":
+                        continue
+                    if e.kind == "space":
+                        evs.append(dataclasses.replace(e, kind="rest"))
+                    elif e.kind == "note" and e.pitches:
+                        idx = max(range(len(e.pitches)), key=lambda i: e.pitches[i].midi)
+                        evs.append(dataclasses.replace(
+                            e,
+                            pitches=[e.pitches[idx]],
+                            ties=[e.ties[idx]],
+                            dynamics=list(e.dynamics),
+                        ))
+                    else:
+                        evs.append(dataclasses.replace(e, dynamics=list(e.dynamics)))
+                voices["S"] = evs or [Event("mrest")]
+            all_s.append(voices["S"])
+            measures.append(dataclasses.replace(m, voices=voices))
+        built.append((dataclasses.replace(pg, parts=parts), measures))
+    # Clear any tie on the extracted line whose next event is not the same pitch
+    flat_evs = [e for evs in all_s for e in evs if e.kind != "clef"]
+    for i, e in enumerate(flat_evs):
+        if e.kind == "note" and e.ties and e.ties[0]:
+            nxt = flat_evs[i + 1] if i + 1 < len(flat_evs) else None
+            if not (nxt and nxt.kind == "note" and nxt.pitches and nxt.pitches[0].midi == e.pitches[0].midi):
+                e.ties[0] = False
+    for pg, measures in built:
+        out.append(dataclasses.replace(pg, measures=measures))
+    return out
+
+
 def compile_movement(work: Path, movement: int, out: Path | None = None, force: bool = False) -> Path:
     if out is None and xml_is_source(work, movement) and not force:
         raise SystemExit(f"mvt{movement}.musicxml is the maintained source (work.yaml: source: musicxml); "
@@ -756,6 +818,9 @@ def compile_movement(work: Path, movement: int, out: Path | None = None, force: 
         raise SystemExit(f"no .cht page for movement {movement} in {work / 'src'}")
     shared = movement_divisi(work, movement)
     pages = arrange(pages, shared)
+    mel = movement_melody(work, movement)
+    if mel:
+        pages = extract_melody(pages, mel)
     order = movement_order(work, movement)
     if order:
         pages = unroll(pages, order)

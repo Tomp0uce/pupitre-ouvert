@@ -7,4 +7,7 @@ defaultPart: S
 parts:
   Mélodie: {id: S, name: "Mélodie", kind: voice}
 movements:
-  - {file: mvt1.musicxml, id: mvt1, title: "He Sleeps (Love Theme)"}
+  - file: mvt1.musicxml
+    id: mvt1
+    title: "He Sleeps (Love Theme)"
+    melody: PR
