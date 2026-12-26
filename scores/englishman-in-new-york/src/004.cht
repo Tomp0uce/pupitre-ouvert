@@ -1,0 +1,65 @@
+page 4
+movement 1
+lyrics en
+meta key=2 time=4/4 tempo=102
+
+system 1
+m 25
+S    | d5:4 d5:8 d5:16 d5:16~ d5:16 c#5:16 b4:8 r:4 # melisma slur from f#5 in m24
+S.en | _ I'm an a- li- en,
+PR   | d5:4 d5:8 d5:16 d5:16~ d5:16 c#5:16 b4:8 r:4
+PR2  | r:8 <g4 b4>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL   | e2:4 e2:4 a2:4 a2:4
+
+m 26
+S    | c#5:8 c#5:16 e5:16~ e5:16 e5:8 d5:16~ d5:16 c#5:16 b4:8 b4:8 c#5:8
+S.en | I'm a le- gal a- li- en, I'm an
+PR   | c#5:8 c#5:16 e5:16~ e5:16 e5:8 d5:16~ d5:16 c#5:16 b4:8 b4:8 c#5:8
+PR2  | r:8 <f#4 b4>:8 r:8 <f#4 b4>:8 r:8 <d4 f#4>:8 r:8 <d4 f#4>:8
+PL   | b2:4 b2:4 b2:8 c#3:8 d3:8 f#2:8
+
+system 2
+m 27
+S    | d5:8. d5:16~ d5:8 d5:8 c#5:8. a4:16~ a4:8 b4:8~
+S.en | En- glish- man in New York.
+PR   | d5:8. d5:16~ d5:8 d5:8 c#5:8. a4:16~ a4:8 b4:8~
+PR2  | r:8 <g4 b4>:8 r:8 <g4 b4>:8 r:8 <c#4 e4>:8~ <c#4 e4>:4
+PL   | e2:4 e2:4 a2:4 a2:4
+
+m 28
+# 1st ending (1.)
+S    | b4:2 r:2
+PR   | b4:2 r:2
+PR2  | <d4 f#4>:8 <d4 f#4>:4 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <c#4 e4>:8
+PL   | b2:4 b2:4 b2:4 a2:4
+
+system 3
+m 29
+# 2nd ending (2.)
+S    | b4:2 r:2 # tied from m27
+S.en | _
+PR   | b4:2 r:2 # tied from m27
+PR2  | <d4 f#4>:8 <d4 f#4>:4 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <e4 a4>:8
+PL   | b2:4 b2:4 b2:4 c#3:4
+
+m 30
+S    | f#5:16 f#5:8 f#5:16~ f#5:16 f#5:8 a5:16~ a5:16 a5:16 f#5:8 r:8. f#5:16
+S.en | Mo- des- ty pro- pri- e- ty, can
+PR   | f#5:16 f#5:8. f#5:8 f#5:8 a5:16 a5:16 f#5:8 r:8. f#5:16
+PR2  | r:8 <a4 d5>:8 r:8 <a4 d5>:8 r:8 <a4 d5>:8 r:8 <a4 d5>:8
+PL   | d3:4 d3:4 f#3:4 d3:4
+
+system 4
+m 31
+S    | e5:8 e5:16 e5:16~ e5:16 e5:8 g5:16~ g5:16 g5:16 e5:8 r:8. c#5:16
+S.en | lead to no- to- ri- e- ty but
+PR   | e5:8 e5:16 e5:16~ e5:16 e5:8 g5:16~ g5:16 g5:16 e5:8 r:8. c#5:16
+PR2  | r:8 <a4 c#5>:8 r:8 <a4 c#5>:8 r:8 <a4 c#5>:8 r:8 <e4 a4>:8
+PL   | a2:4 a2:4 a2:4 a2:4
+
+m 32
+S    | d5:16 d5:8 d5:16~ d5:16 d5:8 f#5:16~ f#5:16 f#5:8 d5:16~ d5:16 d5:8 c#5:16~
+S.en | you could end up as the on- ly one.
+PR   | d5:16 d5:8 d5:16~ d5:8 d5:8 f#5:16 f#5:8 d5:16~ d5:8 d5:8
+PR2  | r:8 <f#4 b4>:8 r:8 <f#4 b4>:8 r:8 <f#4 b4>:8 r:8 <f#4 b4>:8
+PL   | b2:4 b2:4 b2:4 b2:4

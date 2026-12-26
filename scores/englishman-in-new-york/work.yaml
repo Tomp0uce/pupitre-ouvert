@@ -1,0 +1,24 @@
+# python tools/source.py scores/englishman-in-new-york source.pdf
+id: englishman-in-new-york
+title: "Englishman In New York"
+composer: "Sting"
+staves: [S, PR, PL]
+defaultPart: S
+movements:
+  - file: mvt1.musicxml
+    id: mvt1
+    title: "Englishman In New York"
+    keys: [{m: 1, name: "si mineur"}]
+    order:
+      - {measures: 1-4, label: "Intro (1/2)"}
+      - {measures: 1-4, label: "Intro (2/2)"}
+      - {measures: 5-28, label: "Couplet 1 & Refrain"}
+      - {measures: 13-27, label: "Couplet 2 & Refrain"}
+      - {measures: 29-41, label: "Pont & Solo (1/2)"}
+      - {measures: 38-41, label: "Solo (2/2)"}
+      - {measures: 42-45, label: "Break (D.S.)"}
+      - {measures: 5-17, label: "D.S. al Coda"}
+      - {measures: 46-52, label: "Coda (1/2)"}
+      - {measures: 49-52, label: "Coda (2/2)"}
+lyrics:
+  1: {id: en, label: "English", lang: en}

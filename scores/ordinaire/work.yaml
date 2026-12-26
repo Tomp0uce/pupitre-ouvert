@@ -1,0 +1,10 @@
+# python tools/source.py scores/ordinaire source.pdf
+id: ordinaire
+title: "Ordinaire"
+composer: "Robert Charlebois (arr. Alain Prost)"
+staves: [S, A, T, B]
+defaultPart: T
+movements:
+  - {file: mvt1.musicxml, id: mvt1, title: "Ordinaire", keys: [{m: 1, name: "mi mineur"}, {m: 49, name: "do# mineur"}]}
+lyrics:
+  1: {id: fr, label: "Français", lang: fr}

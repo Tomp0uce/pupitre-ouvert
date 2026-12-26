@@ -1,0 +1,87 @@
+page 5
+movement 1
+lyrics en
+meta key=2 time=4/4 tempo=102
+
+system 1
+m 33
+# F# (S tied from m. 32 "one.")
+S   | c#5:2 r:2
+PR  | c#5:1
+PR2 | r:8 <f#4 a#4>:8 r:8 <f#4 a#4>:8 r:8 <f#4 a#4>:8 r:8 <f#4 a#4>:8
+PL  | f#2:4 f#2:4 f#2:4. f#2:8
+
+m 34
+# G
+S   | b4:16 b4:8 b4:16~ b4:16 b4:8 d5:16~ d5:16 d5:16 b4:8 r:8. b4:16
+S.en| Gen- tle- ness, so- bri- e- ty, are
+PR  | b4:16 b4:8 b4:16~ b4:8 b4:8 d5:16 d5:16 b4:8 r:8. b4:16
+PR2 | r:8 <d4 g4>:8 r:8 <d4 g4>:8 r:8 <d4 g4>:8 r:8 <d4 g4>:8
+PL  | g2:4 g2:4 g2:4 g2:8 g2:8
+
+system 2
+m 35
+# A
+S   | c#5:8 c#5:16 c#5:16~ c#5:16 c#5:8 e5:16~ e5:16 e5:16 c#5:8 r:8. a4:16
+S.en| rare in this so- ci- e- ty, at
+PR  | c#5:8 c#5:8 c#5:8 c#5:8 e5:16 e5:16 c#5:8 r:8. a4:16
+PR2 | r:8 <e4 a4>:8 r:8 <e4 a4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL  | a2:4 a2:4 a2:4 a2:4
+
+m 36
+# F#/A#
+S   | e5:16 e5:8 e5:16~ e5:16 f#5:8 g5:16~ g5:16 f#5:8 e5:16~ e5:16 f#5:8 f#5:16~
+S.en| night a can- dle's bright- er than the sun.
+PR  | e5:16 e5:8 e5:16~ e5:8 f#5:8 g5:16 f#5:8 e5:16~ e5:8 f#5:8
+PR2 | r:8 <f#4 c#5>:8 r:8 <f#4 c#5>:8 r:8 <f#4 c#5>:8 r:8 <f#4 c#5>:8
+PL  | a#2:4 a#2:4 a#2:2
+
+m 37
+# Bm (S tied from m. 36 "sun.")
+S   | f#5:2 r:2
+PR  | f#5:2~ f#5:8 r:8 r:4
+PR2 | <b4 d5>:8 <b4 d5>:4 <b4 d5>:8 <b4 d5>:8 s:8 s:4
+PL  | b2:2 b2:8 r:8 r:4
+
+system 3
+m 38
+meta text="Solo ad lib."
+# Em | A (repeat start)
+S   | R
+PR  | r:8 <e4 g4 b4>:8 r:8 <e4 g4 b4>:8 r:8 <e4 a4 c#5>:8 r:8 <e4 a4 c#5>:8
+PL  | e2:4 e2:4 a2:4 a2:4
+
+m 39
+# Bm
+S   | R
+PR  | r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8
+PL  | b2:4 b2:4 b2:8 c#3:8 d3:8 f#2:8
+
+m 40
+# Em | A
+S   | R
+PR  | r:8 <e4 g4 b4>:8 r:8 <e4 g4 b4>:8 r:8 <e4 a4 c#5>:8 r:8 <e4 a4 c#5>:8
+PL  | e2:4 e2:4 a2:4 a2:4
+
+m 41
+# Bm (repeat end)
+S   | R
+PR  | r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8
+PL  | b2:4 b2:4 b2:8 c#3:8 d3:8 f#2:8
+
+system 4
+m 42
+# N.C. (1-line unpitched percussion break between PR and PL; piano rests)
+S   | R
+PR  | R
+PL  | R
+
+m 43
+S   | R
+PR  | R
+PL  | R
+
+m 44
+S   | R
+PR  | R
+PL  | R

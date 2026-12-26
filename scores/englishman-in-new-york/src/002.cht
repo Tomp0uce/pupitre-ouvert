@@ -1,0 +1,70 @@
+page 2
+movement 1
+lyrics en
+meta key=2 time=4/4 tempo=102
+
+system 1
+m 9
+S     | r:8. d4:16 b4:16 d5:8 f#5:16~ f#5:16 c#5:8 a4:16~ a4:16 g4:8 f#4:16~
+S.en  | And you can hear it in my ac-
+S.en@2| Con- front your en- e- mies, a- void
+PR    | r:8. d4:16 b4:8 d5:8 e5:8 c#5:8 a4:8 g4:8
+PR2   | r:8 <g3 b3>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL    | e2:2 a2:4 a2:4
+
+m 10
+S     | f#4:16 c#5:8 c#5:16~ c#5:16 b4:16 c#5:8~ c#5:4 r:8 b4:16 c#5:16
+S.en  | cent when I talk, I'm an
+S.en@2| them when you can, a _
+PR    | f#4:8 c#5:8 c#5:8 b4:8 c#5:4 r:8 b4:16 c#5:16
+PR2   | r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <e4 g4>:8
+PL    | b2:2 b2:4 a2:4
+
+system 2
+m 11
+S     | d5:8. d5:16~ d5:8 d5:8 c#5:8. a4:16~ a4:8 b4:8~
+S.en  | En- glish- man in New York.
+S.en@2| gentle- man will walk but+ne- ver+run.
+PR    | d5:8. d5:16~ d5:8 d5:8 c#5:8. a4:16~ a4:8 b4:8~
+PR2   | r:8 <g4 b4>:8 r:8 <g4 b4>:8 r:8 <c#4 e4>:8~ <c#4 e4>:4
+PL    | e2:2 a2:4 a2:4
+
+m 12
+S     | b4:2 r:2
+PR    | b4:2 r:2
+PR2   | r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <b3 d4 f#4>:8 r:8 <b3 d4 f#4>:8
+PL    | b2:4.. f#2:16 b2:8 c#3:8 d3:8 f#2:8
+
+system 3
+m 13
+S     | r:8. d4:16 b4:16 d5:8 f#5:16~ f#5:16 c#5:8 a4:16~ a4:16 g4:8 f#4:16~
+S.en  | You see me walk- ing down Fifth Av-
+S.en@2| If "man- ners mak- eth man" as some-
+PR    | r:8. d4:16 b4:8 d5:8 e5:8 c#5:8 a4:8 g4:8
+PR2   | r:8 <g3 b3>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL    | e2:4 e2:4 a2:4 a2:4
+
+m 14
+S     | f#4:16 c#5:8 c#5:16~ c#5:4 r:2
+S.en  | en- ue
+S.en@2| one said
+PR    | f#4:8 c#5:8 c#5:4 r:2
+PR2   | r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <b3 d4 f#4>:8
+PL    | b2:4.. f#2:16 b2:8 c#3:8 d3:4
+
+system 4
+m 15
+S     | r:8. d4:16 b4:16 d5:8 f#5:16~ f#5:16 c#5:8 a4:16~ a4:16 g4:8.
+S.en  | a walk- ing cane here at my
+S.en@2| _ he's the he- ro of the
+PR    | r:8. d4:16 b4:8 d5:8 e5:8 c#5:8 a4:8 g4:8
+PR2   | r:8 <g3 b3>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL    | e2:4 e2:4 a2:4 a2:4
+
+m 16
+S     | f#4:2 r:2
+S.en  | side.
+S.en@2| day.
+PR    | f#4:2 r:2
+PR2   | r:8 <b3 d4>:8 r:8 <b3 d4>:8 r:8 <b3 d4>:8 r:8 <a3 c#4>:8
+PL    | b2:4.. f#2:16 b2:4 a2:4

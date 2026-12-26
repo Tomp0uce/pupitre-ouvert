@@ -1,0 +1,138 @@
+page 6
+movement 1
+lyrics fr
+meta key=4 time=4/4 tempo=72
+
+system 1
+m 61
+S   | c#5:2 a4:2
+S.fr| ou ou
+A   | f#4:2 d#4:2
+A.fr| ou ou
+T   | r:8 g#3:8 g#3:8 g#3:16 g#3:2 r:16
+T.fr| au- tour de moi
+B   | r:8 g#3:8 g#3:8 g#3:16 g#3:2 r:16
+B.fr| au- tour de moi
+
+m 62
+S   | c#5:1
+S.fr| ou
+A   | e#4:1
+A.fr| ou
+T   | r:8 g#3:8 {3 g#3:8 e#3:8 c#3:8~} c#3:8 r:4 r:8
+T.fr| il y'a la guerre
+B   | r:8 g#3:8 {3 g#3:8 e#3:8 c#3:8~} c#3:8 r:4 r:8
+B.fr| il y'a la guerre
+
+m 63
+S   | c#5:2 a4:2
+S.fr| ou ou
+A   | f#4:2 d#4:2
+A.fr| ou ou
+T   | r:8 g#3:8 g#3:8 g#3:16 g#3:2 r:16
+T.fr| la peur la faim
+B   | r:8 g#3:8 g#3:8 g#3:16 g#3:2 r:16
+B.fr| la peur la faim
+
+m 64
+S   | c#5:1
+S.fr| ou
+A   | e#4:2. a4:4
+A.fr| ou ou
+T   | r:8 g#3:4. {3 g#3:8 a3:8 b3:8~} b3:8 r:8
+T.fr| et la mi- sère
+B   | r:8 g#3:4. {3 g#3:8 a3:8 b3:8~} b3:8 r:8
+B.fr| et la mi- sère
+
+m 65
+S   | d5:1
+S.fr| ou
+A   | b4:2 f#4:2
+A.fr| ou ou
+T   | r:8 b3:16 b3:2 r:4 f#3:16
+T.fr| j'vou- drais qu'on
+B   | r:8 b3:16 b3:2 r:4 f#3:16
+B.fr| j'vou- drais qu'on
+
+system 2
+m 66
+S   | b4:1
+S.fr| ou
+A   | e4:2 g#4:2~
+A.fr| ou ou
+T   | g#3:8 g#3:8 f#3:8 g#3:4 r:4.
+T.fr| soit tous des frères
+B   | g#3:8 g#3:8 f#3:8 g#3:4 r:4.
+B.fr| soit tous des frères
+
+m 67
+S   | a4:2 a4:2
+S.fr| ou ou
+A   | g#4:2 f#4:2
+A.fr| ou
+T   | r:4 g#3:16 g#3:16 g#3:4 r:8 r:4
+T.fr| c'est pour ça
+B   | r:4 g#3:16 g#3:16 g#3:4 r:8 r:4
+B.fr| c'est pour ça
+
+m 68
+S   | f#4:4 g#4:4 a4:4 a4:4
+S.fr| ha ha ha ha
+A   | d4:4 d4:4 d4:4 d4:4
+A.fr| ha ha ha ha
+T   | r:8 {3 f#3:8 f#3:8 f#3:8} a3:8 f#3:4 r:4
+T.fr| qu'on est sur la terre
+B   | r:8 {3 f#3:8 f#3:8 f#3:8} a3:8 f#3:4 r:4
+B.fr| qu'on est sur la terre
+
+m 69
+S   | b4:4 b4:4 b4:4 b4:4
+S.fr| ha ha ha ha
+A   | d4:4 d4:4 d4:4 d4:4
+A.fr| ha ha ha ha
+T   | r:8 f#3:8 {3 f#3:8 f#3:8 f#3:8} f#3:4 r:4
+T.fr| j'suis pas un chan- teur
+B   | r:8 f#3:8 {3 f#3:8 f#3:8 f#3:8} f#3:4 r:4
+B.fr| j'suis pas un chan- teur
+
+system 3
+m 70
+S   | c#5:1
+S.fr| ou
+A   | e#4:1
+A.fr| ou
+T   | r:4 f#3:16 f#3:16 g#3:4 r:8 r:4
+T.fr| po- pu- laire
+B   | r:4 f#3:16 f#3:16 g#3:4 r:8 r:4
+B.fr| po- pu- laire
+
+m 71
+S   | c#5:2. r:4
+S.fr| ou
+A   | g#4:2. r:4
+A.fr| ou
+T   | r:8 g#3:8 g#3:8 g#3:8 g#3:8 b3:4 b3:16 a3:16
+T.fr| j'suis rien qu'un gars ben or- di-
+B   | r:8 g#3:8 g#3:8 g#3:8 g#3:8 b3:4 b3:16 a3:16
+B.fr| j'suis rien qu'un gars ben or- di-
+
+m 72
+meta text="rit."
+S   | r:2 !mf b4:4 d5:4
+S.fr| or- di-
+A   | r:2 !mf g#4:4 g#4:4
+A.fr| or- di-
+T   | g#3:4 r:4 c#4:4 b3:4
+T.fr| naire or- di-
+B   | g#3:4 r:4 c#4:4 b3:4
+B.fr| naire or- di-
+
+m 73
+S   | f#5:1
+S.fr| naire
+A   | a#4:1
+A.fr| naire
+T   | c#4:1^
+T.fr| naire
+B   | a#3:1^
+B.fr| naire

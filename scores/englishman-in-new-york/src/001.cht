@@ -1,0 +1,62 @@
+page 1
+movement 1
+lyrics en
+meta key=2 time=4/4 tempo=102 text="Brightly"
+
+system 1
+m 1
+S   | R
+PR  | f#5:1~
+PR2 | r:8 <e4 g4 b4>:8 r:8 <e4 g4 b4>:8 r:8 <e4 a4 c#5>:8 r:8 <e4 a4 c#5>:8
+PL  | e2:2 a2:4 a2:4
+
+m 2
+S   | R
+PR  | f#5:1
+PR2 | r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <e4 g4 a4 c#5>:8
+PL  | b2:2 b2:4 a2:4
+
+m 3
+S   | R
+PR  | f#5:1~
+PR2 | r:8 <e4 g4 b4>:8 r:8 <e4 g4 b4>:8 r:8 <e4 a4 c#5>:8 r:8 <e4 a4 c#5>:8
+PL  | e2:2 a2:4 a2:4
+
+m 4
+S   | R
+PR  | f#5:1
+PR2 | r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <f#4 b4 d5>:8 r:8 <e4 g4 a4 c#5>:8
+PL  | b2:2 b2:4 a2:4
+
+system 2
+m 5
+S   | r:8. d4:16 b4:16 d5:8 e5:16~ e5:16 c#5:8 a4:16~ a4:16 g4:8 f#4:16~
+S.en| I don't drink cof- fee I take tea
+S.en@2| Takes more than com- bat gear to make
+PR  | r:8. d4:16 b4:8 d5:8 e5:8 c#5:8 a4:8 g4:8
+PR2 | r:8 <g3 b3>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL  | e2:2 a2:4 a2:4
+
+m 6
+S   | f#4:16 b4:8 b4:16~ b4:4 r:2
+S.en| my dear,
+S.en@2| a man,
+PR  | f#4:8 b4:8 b4:4 r:2
+PR2 | r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <c#4 e4>:8
+PL  | b2:2 b2:4 a2:4
+
+system 3
+# Note: printed system 3 shows a 3rd sharp (G#) in the key signature by engraving error; key remains Bm (2 sharps, Em has G natural).
+m 7
+S   | r:8. d4:16 b4:16 d5:8 e5:16 e5:16 c#5:8 a4:16~ a4:16 g4:8 f#4:16~
+S.en| I like my toast _ done on one side.
+S.en@2| Takes more than a li- cence for a gun.
+PR  | r:8. d4:16 b4:8 d5:8 e5:8 c#5:8 a4:8 g4:8
+PR2 | r:8 <g3 b3>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
+PL  | e2:2 a2:4 a2:4
+
+m 8
+S   | f#4:2 r:2
+PR  | f#4:2 r:2
+PR2 | r:8 <b3 d4>:8 r:8 <b3 d4>:8 r:8 <b3 d4>:8 r:8 <a3 c#4>:8
+PL  | b2:2 b2:4 a2:4

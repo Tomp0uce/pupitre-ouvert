@@ -1,0 +1,127 @@
+page 4
+movement 1
+lyrics fr
+meta key=0 time=4/4 tempo=72
+
+system 1
+m 37
+S   | r:2 r:8 !mp b4:16 a4:16 b4:4~
+S.fr| la la la
+A   | r:2 r:8 !mp e4:16 e4:16 e4:4
+A.fr| la la la
+T   | r:8 g3:4 g3:16 g3:16 g3:4 r:4
+T.fr| J'aime mon pro- chain
+B   | r:8 g3:4 g3:16 g3:16 g3:4 r:4
+B.fr| J'aime mon pro- chain
+
+m 38
+S   | b4:4. a4:8 r:4 {3 a4:8 b4:8 a4:8}
+S.fr| la la la la
+A   | d#4:4. d#4:8 r:4 {3 a4:8 b4:8 a4:8}
+A.fr| _ la la la la
+T   | r:8 f#3:4 f#3:16 d#3:16 b2:4 r:4
+T.fr| j'aime mon pu- blic
+B   | r:8 f#3:4 f#3:16 d#3:16 b2:4 r:4
+B.fr| j'aime mon pu- blic
+
+m 39
+S   | b4:2 r:4 {3 g4:8 a4:8 a#4:8}
+S.fr| la la la la
+A   | g4:2 r:4 {3 g4:8 f#4:8 g4:8}
+A.fr| la la la la
+T   | r:8 g3:4 g3:16 g3:16 g3:4 r:4
+T.fr| tout c'que je veux
+B   | r:8 g3:4 g3:16 g3:16 g3:4 r:4
+B.fr| tout c'que je veux
+
+m 40
+S   | b4:4 d#5:4. r:4 b4:8
+S.fr| ou ou ou
+A   | g4:4 a4:4. r:4.
+A.fr| ou ou
+T   | r:4 {3 f#3:8 f#3:8 g3:8} a3:4 r:4
+T.fr| c'est que ça clique
+B   | r:4 {3 f#3:8 f#3:8 g3:8} a3:4 r:4
+B.fr| c'est que ça clique
+
+system 2
+m 41
+S   | c5:2 r:4 {3 g4:8 a4:8 f4:8}
+S.fr| ou la la la
+A   | r:4 g4:4 f#4:2~
+A.fr| ou ou
+T   | r:4 {3 c4:8 c4:8 c4:8} c4:4 r:4
+T.fr| j'me fous pas mal
+B   | r:4 {3 a3:8 a3:8 g3:8} a3:4 r:4
+B.fr| j'me fous pas mal
+
+m 42
+S   | a4:2 r:4 {3 d4:8 c5:8 b4:8}
+S.fr| ou la la la
+A   | f#4:4 e4:4 d4:2
+A.fr| ou ou
+T   | r:4 a3:8 a3:8 g3:16 f#3:16 g3:4 r:8
+T.fr| des cri- ti- _ ques
+B   | r:4 f#3:8 e3:8 f#3:16 e3:16 d3:4 r:8
+B.fr| des cri- ti- _ ques
+
+m 43
+S   | b4:2 r:4 {3 g4:8 a4:8 g4:8}
+S.fr| ou la la la
+A   | r:4 f#4:4 e4:2~
+A.fr| ou ou
+T   | r:4 b3:16 b3:8 d4:8 b3:8 b3:4 r:16
+T.fr| ce sont des ra- tés
+B   | r:4 f#3:16 f#3:8 f#3:8 f#3:8 f#3:4 r:16
+B.fr| ce sont des ra- tés
+
+m 44
+S   | c5:2 r:4 {3 b4:8 a4:8 g4:8}
+S.fr| ou la la la
+A   | e4:4 d4:4 c4:2
+A.fr| ou ou
+T   | r:4 g3:8 g3:16 b3:8. g3:4 r:8
+T.fr| sym- pa- thi- ques
+B   | r:4 e3:8 a3:16 e3:8. e3:4 r:8
+B.fr| sym- pa- thi- ques
+
+system 3
+m 45
+S   | f#4:2. a4:4
+S.fr| ou ou
+A   | r:4 c4:4 a3:4 e4:4
+A.fr| ou ou ou
+T   | r:4 a3:16 a3:8 a3:8 a3:4 r:8.
+T.fr| J'suis pas un clown
+B   | r:4 e3:16 e3:8 e3:8 e3:4 r:8.
+B.fr| J'suis pas un clown
+
+m 46
+S   | b4:2 r:4 f#4:4
+S.fr| ou _
+A   | d#4:2 r:4 d#4:4
+A.fr| ou _
+T   | r:4 {3 b3:8 b3:8 d#4:8} b3:4 r:4
+T.fr| psy- ché- dé- lique
+B   | r:4 {3 f#3:8 f#3:8 e3:8} f#3:4 r:4
+B.fr| psy- ché- dé- lique
+
+m 47
+S   | r:4 {3 b4:8 b4:8 b4:8} b4:8 c5:4 c5:16 c5:16
+S.fr| ma vie à moi c'est la mu-
+A   | r:4 {3 g4:8 g4:8 g4:8} g4:8 g4:4 g4:16 g4:16
+A.fr| ma vie à moi c'est la mu-
+T   | r:4 {3 b3:8 b3:8 c#4:8} d#4:8 f#4:4 f#4:16 d#4:16
+T.fr| ma vie à moi c'est la mu-
+B   | r:4 {3 f#3:8 f#3:8 f#3:8} f#3:8 a3:4 a3:16 g3:16
+B.fr| ma vie à moi c'est la mu-
+
+m 48
+S   | c5:8 b4:4 b4:4. c5:4
+S.fr| si- _ que ou
+A   | a4:8 f#4:4 d#4:4. f#4:4
+A.fr| si- _ que ou
+T   | d#4:2 b3:4 r:4
+T.fr| si- que
+B   | f#3:2 a3:4 r:4
+B.fr| si- que

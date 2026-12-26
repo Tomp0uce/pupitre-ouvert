@@ -1,0 +1,126 @@
+page 3
+movement 1
+lyrics fr
+meta key=-1 time=4/4 tempo=72
+
+system 1
+m 39
+S   | r:8. e5:16 e5:8 e5:8 e5:8 g5:8~ g5:16 g5:8 f5:16
+S.fr| pour faire dan- ser les bou- ga-
+PR  | <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8
+PL  | a2:2.~ a2:8 e2:8
+
+m 40
+S   | e5:4~ e5:8 a5:8~ a5:4 r:4
+S.fr| lous _
+PR  | <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8
+PL  | a2:2 a2:4 a2:4
+
+m 41
+S   | R
+PR  | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL  | d3:2.~ d3:8 d3:8
+
+m 42
+S   | r:8. e5:16 {3 e5:8 e5:8 e5:8} {3 e5:8 e5:8 e5:8} c#5:16 a4:8.
+S.fr| J'aime mon pro- chain _ J'aime mon pu- blic
+PR  | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL  | c3:2.~ c3:8 c3:8 # printed C3 (no sharp despite A/C#)
+
+system 2
+m 43
+S   | R
+PR  | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL  | d3:2.~ d3:8 d3:8
+
+m 44
+S   | r:4 {3 e5:8 e5:8 e5:8~} e5:16 f5:16 g5:8 e5:16 g5:8.
+S.fr| Tout c'que j'veux C'est que ça clique
+PR  | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL  | c#3:2.~ c#3:8 c#3:8
+
+m 45
+S   | r:2 r:4 g5:16 g5:8 g5:16
+S.fr| J'me fous pas
+PR  | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL  | g2:2.~ g2:8 g2:8
+
+m 46
+S   | g5:8. e5:16~ e5:8 d5:8 e5:4~ e5:8 c5:8~
+S.fr| mal des cri- ti- ques
+PR  | <bb3 e4 a4>:8 g3:8 <bb3 e4 a4>:8 g3:8 <bb3 e4 a4>:8 g3:8 <bb3 e4 a4>:8 g3:8
+PL  | c3:2.~ c3:8 c3:8
+
+system 3
+m 47
+S   | c5:4 c5:16 c5:16 e5:8~ e5:8. e5:16~ e5:8 e5:16 e5:16~
+S.fr| _ Ce sont des ra- tés
+PR  | <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8
+PL  | f2:2.~ f2:8 f2:8
+
+m 48
+S   | e5:8 d5:8 d5:8 f5:8 d5:2
+S.fr| _ sym- pa- thiques
+PR  | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL  | bb2:2.~ bb2:8 a2:8
+
+m 49
+S   | r:4 r:8. d5:16 d5:16 d5:16 d5:8~ d5:8 g5:8
+S.fr| J'suis pas un clown psy-
+PR  | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL  | g2:2.~ g2:8 f2:8
+
+m 50
+S   | e5:8 d5:16 e5:16~ e5:2 r:4
+S.fr| ché- dé- liques
+PR  | <bb3 db4>:8 g3:8 <bb3 db4 e4>:8 g3:8 <db4 e4 g4>:8 g3:8 <bb3 db4 e4>:8 g3:8
+PL  | e2:2.~ e2:8 e2:8
+
+system 4
+m 51
+S   | r:8 e5:8 e5:8 e5:16 e5:16 r:8 g5:8 g5:8 f5:8
+S.fr| Ma vie à moi c'est la mu-
+PR  | <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8
+PL  | a2:2.~ a2:8 e2:8
+
+m 52
+S   | e5:2 a5:2
+S.fr| si- que
+PR  | <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8
+PL  | a2:2 a2:4 a2:4
+
+m 53
+S   | R
+PR  | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL  | d3:2.~ d3:8 d3:8
+
+m 54
+S   | r:16 e5:16 e5:16 e5:16~ {3 e5:8 e5:8 e5:8} f5:16 e5:8 c#5:16~ c#5:16 a4:8.
+S.fr| Si je chante _ c'est pour qu'on m'en- tende
+PR  | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL  | c#3:2.~ c#3:8 c#3:8
+
+system 5
+m 55
+S   | r:2 r:4 g5:8. f5:16
+S.fr| Quand je
+PR  | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL  | d3:2.~ d3:8 d3:8
+
+m 56
+S   | g5:4 g5:8 g5:8 g5:16 e5:8 a4:16~ a4:4
+S.fr| crie c'est pour me dé- fendre
+PR  | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL  | c#3:2.~ c#3:8 c#3:8
+
+m 57
+S   | r:2 r:8 g5:16 g5:16 g5:8 e5:8~
+S.fr| J'aime- rais bien _
+PR  | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL  | g2:2.~ g2:8 g2:8
+
+m 58
+S   | e5:16 e5:16 e5:8~ e5:8 d5:8 e5:4 c5:4~
+S.fr| me faire com- prendre _
+PR  | <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8
+PL  | c3:2.~ c3:8 c3:8

@@ -1,0 +1,93 @@
+# Robert Charlebois, Ordinaire (arr. Alain Prost) — page 1
+# Armure imprimée sans dièse (key=0), altérations accidentelles explicites.
+page 1
+movement 1
+lyrics fr
+meta key=0 time=4/4 tempo=72 text="a tempo"
+system 1
+m 1
+S   | R
+A   | R
+T   | !mf r:4 {3 b2:8 e3:8 f#3:8} g3:4 r:4
+T.fr| Je suis un gars
+B   | !mf r:4 {3 b2:8 e3:8 f#3:8} g3:4 r:4
+B.fr| Je suis un gars
+m 2
+S   | R
+A   | R
+T   | r:4 f#3:8 {3 f#3:8 d#3:8 b2:8~} b2:8 r:4
+T.fr| ben or- di- naire.
+B   | r:4 f#3:8 {3 f#3:8 d#3:8 b2:8~} b2:8 r:4
+B.fr| ben or- di- naire.
+m 3
+S   | R
+A   | R
+T   | r:4 g3:16 g3:4 r:16 r:8 r:4
+T.fr| des fois
+B   | r:4 g3:16 g3:4 r:16 r:8 r:4
+B.fr| des fois
+m 4
+S   | R
+A   | R
+T   | r:8 f#3:16 f#3:16 f#3:16 a3:16 f#3:16 b2:4 r:16 r:4
+T.fr| j'ai pu l'gout de rien faire
+B   | r:8 f#3:16 f#3:16 f#3:16 a3:16 f#3:16 b2:4 r:16 r:4
+B.fr| j'ai pu l'gout de rien faire
+system 2
+m 5
+S   | R
+A   | R
+T   | r:8 c4:8 c4:16 c4:8. c4:4 r:4
+T.fr| J'fum'- rais du pot
+B   | r:8 a3:8 a3:16 g3:8. a3:4 r:4
+B.fr| J'fum'- rais du pot
+m 6
+S   | R
+A   | R
+T   | r:4 a3:16 a3:8 c4:16 a3:4 r:4
+T.fr| j'boi- rais d'la bière
+B   | r:4 f#3:16 f#3:8 e3:16 f#3:4 r:4
+B.fr| j'boi- rais d'la bière
+m 7
+S   | R
+A   | R
+T   | r:4 b3:16 b3:8 a3:16 b3:4 r:4
+T.fr| j'f'rais d'la mu- sique
+B   | r:4 f#3:16 f#3:8 f#3:16 f#3:4 r:4
+B.fr| j'f'rais d'la mu- sique
+m 8
+S   | R
+A   | R
+T   | r:8 g3:16 g3:16 g3:16 a3:8 g3:4 r:16 r:4
+T.fr| a- vec le gros Pierre
+B   | r:8 e3:16 e3:16 e3:16 a3:8 e3:4 r:16 r:4
+B.fr| a- vec le gros Pierre
+system 3
+m 9
+S   | R
+A   | R
+T   | r:8 a3:16 a3:8. a3:16 a3:8 g3:8 r:16 r:4
+T.fr| mais faut que j'pense _
+B   | r:8 e3:16 e3:8. e3:16 e3:4 r:16 r:4
+B.fr| mais faut que j'pense
+m 10
+S   | R
+A   | R
+T   | r:8 a3:16 a3:8. c4:16 a3:4 r:16 r:4
+T.fr| à ma car- rière
+B   | r:8 f#3:16 f#3:8. e3:16 f#3:4 r:16 r:4
+B.fr| à ma car- rière
+m 11
+S   | R
+A   | R
+T   | r:4 b3:16 b3:16 b3:16 b3:8 c#4:4 r:16 d#4:16 c#4:16
+T.fr| je suis un chan- teur po- pu-
+B   | r:4 f#3:16 f#3:16 f#3:16 f#3:8 a3:4 r:16 a3:16 g3:16
+B.fr| je suis un chan- teur po- pu-
+m 12
+S   | R
+A   | R
+T   | b3:1
+T.fr| laire
+B   | f#3:1
+B.fr| laire

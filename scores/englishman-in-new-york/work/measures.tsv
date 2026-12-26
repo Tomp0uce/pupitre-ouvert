@@ -1,0 +1,11 @@
+# Measures per system, page by page: the numbers on the crops, in the .cht files and in the app come from here.
+# Written from the barlines found: check each page against work/img/pNNN_overlay.png.
+# To correct: `systems` (measures per system, e.g. 4,5,4), `movement`; a movement that starts with a pickup:
+# `first` = 0 on its first page. Then run tools/omr/pages.py again: count, first and last are recomputed.
+page	movement	systems	count	first	last	note
+1	1	4,2,2	8	1	8	from the barlines found: check the overlay
+2	1	2,2,2,2	8	9	16	from the barlines found: check the overlay
+3	1	2,2,2,2	8	17	24	from the barlines found: check the overlay
+4	1	2,2,2,2	8	25	32	from the barlines found: check the overlay
+5	1	2,3,4,3	12	33	44	corrected: 4 systems (ignore guitar-chord row)
+6	1	2,2,2,2	8	45	52	corrected: split D.S. al Coda / CODA system has 2 measures

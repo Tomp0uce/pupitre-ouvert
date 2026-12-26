@@ -1,0 +1,35 @@
+page 5
+movement 1
+lyrics fr
+meta key=-1 time=4/4 tempo=72
+
+system 1
+m 83
+S   | R
+PR  | <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8
+PL  | f2:2.~ f2:8 f2:8
+
+m 84
+S   | R
+PR  | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL  | bb2:2.~ bb2:8 a2:8
+
+m 85
+S   | R
+PR  | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL  | g2:2.~ g2:8 f2:8
+
+m 86
+S   | R
+PR  | <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8
+PL  | e2:2.~ e2:8 e2:8
+
+m 87
+S   | R
+PR  | <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8
+PL  | a2:2.~ a2:8 e2:8
+
+m 88
+S   | R
+PR  | <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8
+PL  | a2:2 a2:4 a2:4

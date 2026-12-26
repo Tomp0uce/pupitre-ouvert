@@ -1,0 +1,18 @@
+# python tools/source.py scores/ordinaire-piano source.pdf
+id: ordinaire-piano
+title: "Ordinaire (Piano-Voix)"
+composer: "Robert Charlebois & Pierre Nadeau"
+staves: [S, PR, PL]
+defaultPart: S
+movements:
+  - file: mvt1.musicxml
+    id: mvt1
+    title: "Ordinaire (Piano-Voix)"
+    keys: [{m: 1, name: "ré mineur"}]
+    order:
+      - {measures: 0-64, label: "1re partie"}
+      - {measures: 53-64, label: "Reprise"}
+      - {measures: 65-88, label: "Fin (1/2)"}
+      - {measures: 77-88, label: "Outro (2/2)"}
+lyrics:
+  1: {id: fr, label: "Français", lang: fr}

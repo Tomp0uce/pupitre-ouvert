@@ -123,7 +123,9 @@ def staves_at(lines: np.ndarray, centres: list[tuple[float, float]]) -> list[Sta
         best = [y + int(np.argmax(prof[y - 1:y + 2])) - 1 for y in best]   # snap to the ink
         present = np.stack([hl[y - 2:y + 3].any(axis=0) for y in best]).sum(axis=0)
         cols = np.where(present >= 4)[0]
-        x0, x1 = (int(cols.min()), int(cols.max())) if cols.size else (0, w - 1)
+        if not cols.size:
+            continue
+        x0, x1 = int(cols.min()), int(cols.max())
         # a beam, a slur one staff space above or below can be tracked as a line of the staff: the
         # five lines are then found one line off. A staff line is inked from end to end: the least
         # inked of the true five is more so than that of the five shifted by one
@@ -136,6 +138,8 @@ def staves_at(lines: np.ndarray, centres: list[tuple[float, float]]) -> list[Sta
             alt = [y + int(np.argmax(prof[y - 1:y + 2])) - 1 for y in alt]
             if inked(alt) > 1.1 * inked(best):
                 best = alt
+        if inked(best) < 0.35:
+            continue
         out.append(Staff(best, x0, x1))
     return out
 

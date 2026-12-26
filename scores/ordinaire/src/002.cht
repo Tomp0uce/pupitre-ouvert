@@ -1,0 +1,130 @@
+page 2
+movement 1
+lyrics fr
+meta key=0 time=4/4 tempo=72
+
+system 1
+
+m 13
+S    | r:2 r:8 !mp b4:16 a4:16 b4:4~
+S.fr | la la la
+A    | r:2 r:8 !mp e4:16 e4:16 e4:4~
+A.fr | la la la
+T    | r:4 !f b3:16 b3:16 b3:2 r:8
+T.fr | vous vou- lez
+B    | r:4 !f g3:16 g3:16 g3:2 r:8
+B.fr | vous vou- lez
+
+m 14
+S    | b4:4. a4:8 r:4 {3 a4:8 b4:8 a4:8}
+S.fr | la la la la
+A    | e4:4. d#4:8 r:4 {3 g4:8 a4:8 g4:8}
+A.fr | la la la la
+T    | r:8 f#3:16 f#3:16 {3 f#3:8 d#3:8 b2:8~} b2:4. r:8
+T.fr | que je sois un dieu
+B    | r:8 f#3:16 f#3:16 {3 f#3:8 d#3:8 b2:8~} b2:4. r:8
+B.fr | que je sois un dieu
+
+m 15
+S    | b4:2 r:4 {3 g4:8 a4:8 a#4:8}
+S.fr | la la la la
+A    | g4:2 r:4 {3 g4:8 f#4:8 g4:8}
+A.fr | la la la la
+T    | r:4 {3 g3:8 g3:8 g3:8} g3:4 r:4
+T.fr | si vous sa- viez
+B    | r:4 {3 g3:8 g3:8 g3:8} g3:4 r:4
+B.fr | si vous sa- viez
+
+m 16
+S    | b4:4 d#5:4. r:4 b4:8
+S.fr | la la la
+A    | g4:4 a4:4. r:4.
+A.fr | la la
+T    | r:4 {3 f#3:8 f#3:8 g3:8~} g3:8 a3:4 r:8
+T.fr | comme j'me sens vieux
+B    | r:4 {3 f#3:8 f#3:8 g3:8~} g3:8 a3:4 r:8
+B.fr | comme j'me sens vieux
+
+system 2
+
+m 17
+S    | c5:2 r:4 {3 a4:8 b4:8 g4:8}
+S.fr | la la la la
+A    | r:4 g4:4 f#4:2~
+A.fr | ou ou
+T    | r:4 !mf {3 c4:8 c4:8 c4:8} c4:2
+T.fr | j'peux pu dor- mir
+B    | r:4 !mf {3 a3:8 a3:8 g3:8} a3:2
+B.fr | j'peux pu dor- mir
+
+m 18
+S    | a4:2 r:4 {3 d4:8 c5:8 b4:8}
+S.fr | ou la la la
+A    | f#4:4 e4:4 d4:2
+A.fr | ou la
+T    | r:4 {3 a3:8 a3:8 c4:8} a3:4 r:4
+T.fr | j'suis trop ner- veux
+B    | r:4 {3 f#3:8 f#3:8 e3:8} f#3:4 r:4
+B.fr | j'suis trop ner- veux
+
+m 19
+S    | b4:2 r:4 {3 g4:8 a4:8 g4:8}
+S.fr | ou la la la
+A    | r:4 f#4:4 e4:2~
+A.fr | ou ou
+T    | r:4 b3:16 a3:16 b3:4. r:4
+T.fr | Quand je chante
+B    | r:4 f#3:16 f#3:16 f#3:4. r:4
+B.fr | Quand je chante
+
+m 20
+S    | c5:2 r:4 {3 b4:8 a4:8 g4:8}
+S.fr | ou la la la
+A    | e4:4 d4:4 c4:2
+A.fr | ou ou
+T    | r:4 g3:16 g3:16 g3:8 a3:16 g3:4 r:16 r:8
+T.fr | ça va un peu mieux
+B    | r:4 e3:16 e3:16 e3:8 g3:16 e3:4 r:16 r:8
+B.fr | ça va un peu mieux
+
+system 3
+
+m 21
+S    | f#4:2. a4:4
+S.fr | ou ou
+A    | r:4 c4:4 a3:4 e4:4
+A.fr | ou ou ou
+T    | r:4 a3:8 a3:16 c4:16 a3:4 r:4
+T.fr | mais c'mé- tier là
+B    | r:4 e3:8 e3:16 e3:16 e3:4 r:4
+B.fr | mais c'mé- tier là
+
+m 22
+S    | b4:4 r:4 r:4 f#4:4
+S.fr | ou la
+A    | d#4:4 r:4 r:4 d#4:4
+A.fr | ou la
+T    | r:4 {3 a3:8 a3:8 c4:8} a3:4 r:4
+T.fr | c'est dan- ge- reux
+B    | r:4 {3 f#3:8 f#3:8 e3:8} f#3:4 r:4
+B.fr | c'est dan- ge- reux
+
+m 23
+S    | r:8 b4:8 b4:8 b4:8 b4:8 c5:8 c5:4~
+S.fr | Plus on en donne plus l'mond'
+A    | r:8 a4:8 a4:8 a4:8 a4:8 a4:8 a4:4~
+A.fr | Plus on en donne plus l'mond'
+T    | r:8 d#4:8 d#4:8 d#4:8 c#4:8 d#4:8 d#4:4~
+T.fr | Plus on en donne plus l'mond'
+B    | r:8 f#3:8 f#3:8 f#3:8 f#3:8 a3:8 a3:4~
+B.fr | Plus on en donne plus l'mond'
+
+m 24
+S    | c5:8 b4:4 a4:4 r:8 d#5:4
+S.fr | en veut ou
+A    | a4:8 f#4:4 d#4:4 r:8 b4:4
+A.fr | en veut ou
+T    | d#4:8 b3:4 b3:2 r:8
+T.fr | en veut
+B    | a3:8 g3:4 f#3:2 r:8
+B.fr | en veut

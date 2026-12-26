@@ -1,0 +1,147 @@
+page 4
+movement 1
+lyrics fr
+meta key=-1 time=4/4 tempo=72
+
+system 1
+m 59
+S    | c5:4 r:4 r:16 e5:16 e5:16 e5:16~ e5:8 e5:16 e5:16~
+S.fr | J'vou- drais faire le tour
+PR   | <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8
+PL   | f2:2.~ f2:8 f2:8
+
+m 60
+S    | e5:8. d5:16 f5:8 d5:8 d5:4 r:4
+S.fr | de la Terre _
+PR   | <d4 f4>:8 g3:8 <d4 f4>:8 g3:8 <d4 f4>:8 g3:8 <d4 f4>:8 g3:8
+PL   | bb2:2.~ bb2:8 a2:8
+
+m 61
+S    | r:8. d5:16 d5:8 d5:16 d5:16~ d5:4 r:4
+S.fr | A- vant d'mou- rir
+PR   | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL   | g2:2.~ g2:8 f2:8
+
+m 62
+S    | r:8. d5:16 e5:16 e5:8 e5:16~ e5:4 r:4
+S.fr | et qu'on m'en- terre
+PR   | <c#4 e4 g4>:8 bb3:8 <c#4 e4 g4>:8 bb3:8 <c#4 e4 g4>:8 bb3:8 <c#4 e4 g4>:8 bb3:8
+PL   | e2:2.~ e2:8 e2:8
+
+system 2
+m 63
+S    | r:8 e5:8~ e5:8 e5:16 e5:16 e5:8 g5:16 g5:16~ g5:8. f5:16
+S.fr | Voir de quoi l'reste du monde a
+PR   | <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8
+PL   | a2:2.~ a2:8 e2:8
+
+m 64
+S    | e5:2 r:2
+S.fr | l'air
+PR   | <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8
+PL   | a2:2 a2:4 a2:4
+
+m 65
+S    | r:2 r:4 r:16 f5:16 f5:16 f5:16
+S.fr | Au- tour de
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:2.~ d3:8 d3:8
+
+m 66
+S    | f5:4 r:4 r:16 e5:16 g5:16 e5:16 a4:4
+S.fr | moi il y'a la guerre
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:2.~ c#3:8 c#3:8
+
+m 67
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:2.~ d3:8 d3:8
+
+system 3
+m 68
+S    | {3 r:8 e5:8 e5:8} {3 f5:8 e5:4} r:16 e5:16 f5:16 e5:16 f5:4
+S.fr | La peur la faim et la mi- sère
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:2.~ c#3:8 c#3:8
+
+m 69
+S    | R
+PR   | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL   | g2:2.~ g2:8 g2:8
+
+m 70
+S    | r:16 g5:16 g5:8~ {3 g5:8 g5:8 g5:8} e5:8 d5:16 e5:16~ e5:4
+S.fr | J'vou- drais qu'on soit tous des frères
+PR   | <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8
+PL   | c3:2.~ c3:8 c3:8
+
+m 71
+S    | r:2 r:8. e5:16 e5:8 e5:8~
+S.fr | C'est pour ça
+PR   | <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8 <c4 e4 a4>:8 a3:8
+PL   | f2:2.~ f2:8 f2:8
+
+system 4
+m 72
+S    | e5:8 d5:8 r:8. d5:16 d5:8 d5:8 f5:8 d5:8~
+S.fr | _ qu'on est sur la Terre
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | bb2:2.~ bb2:8 a2:8
+
+m 73
+S    | d5:4 r:4 r:4 r:16 d5:16 d5:16 d5:16
+S.fr | J'suis pas un
+PR   | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL   | g2:2.~ g2:8 f2:8
+
+m 74
+S    | e5:8 e5:8~ e5:8 e5:16 d5:16 e5:4 r:4
+S.fr | chan- teur po- pu- laire
+PR   | <c#4 e4 g4>:8 bb3:8 <c#4 e4 g4>:8 bb3:8 <c#4 e4 g4>:8 bb3:8 <c#4 e4 g4>:8 bb3:8
+PL   | e2:2.~ e2:8 e2:8
+
+m 75
+S    | r:8 e5:8 e5:8 e5:16 e5:16~ e5:8 g5:8~ g5:16 g5:8 f5:16
+S.fr | Je suis un gars ben or- di-
+PR   | <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8 <d4 e4 g4>:8 a3:8
+PL   | e2:2.~ e2:8 e2:8
+
+system 5
+m 76
+S    | e5:2 r:4 r:8 g5:16 g5:16
+S.fr | naire Or- di-
+PR   | <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8 <c#4 e4 g4>:8 a3:8
+PL   | a2:2 a2:4 a2:4
+
+m 77
+S    | a5:1
+S.fr | naire
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:2.~ d3:8 d3:8
+
+m 78
+S    | a5:2. r:4
+S.fr | _
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:2.~ c#3:8 c#3:8
+
+m 79
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:2.~ d3:8 d3:8
+
+m 80
+S    | R
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:2.~ c#3:8 c#3:8
+
+m 81
+S    | R
+PR   | <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8 <bb3 d4 f4>:8 g3:8
+PL   | g2:2.~ g2:8 g2:8
+
+m 82
+S    | R
+PR   | <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8
+PL   | c3:2.~ c3:8 c3:8

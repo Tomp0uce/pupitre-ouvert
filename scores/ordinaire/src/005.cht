@@ -1,0 +1,124 @@
+page 5
+movement 1
+lyrics fr
+meta key=0 time=4/4 tempo=72
+
+system 1
+m 49
+meta key=4
+S    | !p c#5:1
+S.fr | ou
+A    | !p g#4:1
+A.fr | ou
+T    | R
+B    | r:4 e3:16 e3:16 e3:2 r:8
+B.fr | si je chante
+
+m 50
+S    | b#4:1
+S.fr | ou
+A    | f#4:1
+A.fr | ou
+T    | R
+B    | r:8 d#3:16 d#3:16 d#3:16 b#2:16 g#2:8 g#2:8 r:4.
+B.fr | c'est pour qu'on m'en- ten- de
+
+m 51
+S    | c#5:2 b4:2
+S.fr | ou ou
+A    | e4:1
+A.fr | ou
+T    | R
+B    | r:4 e3:8. e3:16 e3:4 r:4
+B.fr | quand je crie
+
+m 52
+S    | b#4:1
+S.fr | ou
+A    | d#4:1
+A.fr | ou
+T    | R
+B    | r:4 d#3:16 {3 d#3:8 d#3:8 e3:8} f#3:4 r:8.
+B.fr | c'est pour me dé- fendre
+
+system 2
+m 53
+S    | c#5:1
+S.fr | ou
+A    | d#4:2 c#4:2
+A.fr | ou ou
+T    | r:4 a3:8 a3:16 a3:16 a3:4 r:4
+T.fr | j'ai- me- rais bien
+B    | r:4 f#3:8 f#3:16 f#3:16 f#3:4 r:4
+B.fr | j'ai- me- rais bien
+
+m 54
+S    | d#5:1
+S.fr | ou
+A    | b3:2. d#4:4
+A.fr | ou ou
+T    | r:4 b3:16 b3:8 b3:8 b3:16 c#4:16 b3:4 r:16
+T.fr | me faire com- pren- _ dre
+B    | r:4 c#3:16 d#3:8 c#3:8 d#3:16 c#3:16 b2:4 r:16
+B.fr | me faire com- pren- _ dre
+
+m 55
+S    | g#4:2. b4:4
+S.fr | ou ou
+A    | b3:2 e4:2
+A.fr | ou ou
+T    | r:8 g#3:8 g#3:8 g#3:8 b3:4 r:4
+T.fr | je vou- drais faire
+B    | r:8 c#3:8 d#3:8 c#3:8 d#3:4 r:4
+B.fr | je vou- drais faire
+
+m 56
+S    | a4:1~
+S.fr | ou
+A    | e4:2. d#4:4
+A.fr | ou ou
+T    | r:4 a3:16 a3:8. a3:16 g#3:16 f#3:4 r:8
+T.fr | le tour de la terre
+B    | r:4 c#3:16 e3:8. d#3:16 c#3:16 c#3:4 r:8
+B.fr | le tour de la terre
+
+system 3
+m 57
+S    | a4:2 f#4:2
+S.fr | ou
+A    | c#4:2 e4:2~
+A.fr | ou ou
+T    | r:4 f#3:16 f#3:8 f#3:8 f#3:4 r:8.
+T.fr | a- vant d'mou- rir
+B    | r:4 b2:16 c#3:8 b2:8 b2:4 r:8.
+B.fr | a- vant d'mou- rir
+
+m 58
+S    | g#4:1
+S.fr | ou
+A    | e4:4 d#4:2.
+A.fr | ou
+T    | r:8 g#3:8 g#3:8 b#3:8 a3:8 g#3:8 r:4
+T.fr | et qu'on m'en- terre _
+B    | r:8 c#3:8 d#3:8 d#3:8 d#3:4 r:4
+B.fr | et qu'on m'en- terre
+
+m 59
+S    | r:4 d#5:16 d#5:16 d#5:16 c5:16 c5:16 c5:16 d#5:4.
+S.fr | voir de quoi le rest' du monde
+A    | r:4 f#4:16 f#4:16 f#4:16 f#4:16 f#4:16 g#4:16 a4:4.
+A.fr | voir de quoi le rest' du monde
+T    | r:4 g#3:16 g#3:16 g#3:16 a3:16 a3:16 c4:16 c4:4.
+T.fr | voir de quoi le rest' du monde
+B    | r:4 d#3:16 d#3:16 d#3:16 d#3:16 d#3:16 f#3:16 f#3:4.
+B.fr | voir de quoi le rest' du monde
+
+m 60
+S    | d#5:8 c5:2 r:8 !mp c5:4
+S.fr | a l'air ou
+A    | g#4:8 f#4:2 r:8 !mp g#4:4
+A.fr | a l'air ou
+T    | c4:8 c4:2 r:8 r:4
+T.fr | a l'air
+B    | f#3:8 d#3:2 r:8 r:4
+B.fr | a l'air

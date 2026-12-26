@@ -1,0 +1,119 @@
+page 1
+movement 1
+lyrics fr
+meta key=-1 time=4/4 tempo=72
+
+system 1
+m 0
+S    | R
+PR   | R
+PL   | d3:4 d3:4 d3:4 d3:4
+
+m 1
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:1
+
+m 2
+S    | R
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:1
+
+m 3
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:1
+
+m 4
+S    | R
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | e3:1
+
+m 5
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:1
+
+m 6
+S    | {3 e4:8 e4:8 e4:8} e4:8. d4:16 e4:16 c4:16 a3:8~ a3:4
+S.fr | Je suis un gars ben or- di- naire
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:1
+
+system 2
+m 7
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:1
+
+m 8
+S    | r:8 e4:16 e4:16~ e4:16 e4:16 e4:16 f4:16 g4:16 e4:8 a3:16~ a3:4
+S.fr | Des fois j'ai en- vie de rien faire
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | e3:1
+
+m 9
+S    | R
+PR   | <bb3 d4 g4>:8 g3:8 <bb3 d4 g4>:8 g3:8 <bb3 d4 g4>:8 g3:8 <bb3 d4 g4>:8 g3:8
+PL   | d3:1
+
+m 10
+S    | r:8. g4:16 g4:16 g4:16 g4:8 r:16 f4:16 g4:16 f4:16 g4:4
+S.fr | J'fum- rais du pot j'boi- rais d'la bière
+PR   | <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8 <bb3 e4 g4>:8 g3:8
+PL   | c3:1
+
+system 3
+m 11
+S    | r:2 r:4 f4:16 f4:16 f4:16 f4:16~
+S.fr | j'f'rais d'la mu- sique
+PR   | <c4 f4 a4>:8 a3:8 <c4 f4 a4>:8 a3:8 <c4 f4 a4>:8 a3:8 <c4 f4 a4>:8 a3:8
+PL   | f2:1
+
+m 12
+S    | f4:4 r:8. e4:16 {3 f4:8 f4:8 e4:8} d4:4
+S.fr | a- vec le gros Pierre
+PR   | <d4 f4 a4>:8 a3:8 <d4 f4 a4>:8 a3:8 <d4 f4 a4>:8 a3:8 <d4 f4 a4>:8 a3:8
+PL   | bb2:1
+
+m 13
+S    | r:2 r:4 r:16 d4:16 d4:16 d4:16
+S.fr | Mais faut que
+PR   | <bb3 d4 g4>:8 g3:8 <bb3 d4 g4>:8 g3:8 <bb3 d4 g4>:8 g3:8 <bb3 d4 g4>:8 g3:8
+PL   | d3:1
+
+m 14
+S    | d4:4 r:16 e4:16 e4:16 d4:16 e4:4 r:4
+S.fr | j'pense à ma car- rière
+PR   | <c#4 e4 g4>:8 g3:8 <c#4 e4 g4>:8 g3:8 <c#4 e4 g4>:8 g3:8 <c#4 e4 g4>:8 g3:8
+PL   | e3:1
+
+system 4
+m 15
+S    | r:8. e4:16 e4:8 e4:8 e4:8 g4:8~ g4:8 g4:16 f4:16
+S.fr | Je suis un chan- teur po- pu-
+PR   | <c#4 e4>:8 a3:8 <c#4 e4 a4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | a2:1~
+
+m 16
+S    | e4:2 a4:2
+S.fr | lai- re
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | a2:1
+
+m 17
+S    | R
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:1
+
+m 18
+S    | r:4 e4:16 e4:16 e4:8~ e4:16 e4:16 f4:16 g4:16~ g4:16 e4:8 a3:16~
+S.fr | Vous vou- lez que je sois un dieu
+PR   | <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8 <c#4 e4>:8 a3:8
+PL   | c#3:1
+
+m 19
+S    | a3:16 a3:16 a3:8 r:4 r:2
+S.fr | _ _
+PR   | <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8 <d4 f4>:8 a3:8
+PL   | d3:1
