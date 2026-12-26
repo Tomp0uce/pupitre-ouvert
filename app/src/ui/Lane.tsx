@@ -143,8 +143,8 @@ export function Lane() {
     pendingBuild.current = false;
     const render = async () => {
       const staves = mv.parts.find((p) => p.id === me)?.staves ?? [];
-      const origFifths = mv.measures[0] ? fifthsOf(mv.measures[0]) : 0;
-      const trInterval = verovioTransposeInterval(tr, origFifths);
+      const allFifths = mv.measures.map(fifthsOf);
+      const trInterval = verovioTransposeInterval(tr, allFifths);
       const trClef = targetClefOf(tr);
       // the filtered MEI (DOMParser + serialisation of a 2 MB document, on the main thread) is
       // kept: changing only the size of the line renders it again without filtering again
@@ -1164,7 +1164,7 @@ function LaneInfo({ staves }: { staves: number[] }) {
   if (!mv || !m) return null;
   const trClef = targetClefOf(tr);
   const clefs = trClef ? [trClef] : staves.map((st) => clefAt(mv, st, i)).filter((c) => c !== null);
-  const fifths = transposedFifths(fifthsOf(m), tr);
+  const fifths = transposedFifths(fifthsOf(m), tr, mv.measures.map(fifthsOf));
   const key = isTranscribeActive(tr) ? null : keyNameAt(mv, i);
   const name = key && keyLabel(key); // in the language shown
   const [num, den] = m.ts;

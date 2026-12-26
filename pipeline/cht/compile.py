@@ -766,6 +766,12 @@ def extract_melody(pages: list[Page], src_voice: str, name: str = "Mélodie") ->
     """Derive a monophonic `S` melody line from the highest pitch of each event in `src_voice`
     (keeping any explicit `S |` line already written on a measure, and clearing ties that do not
     continue onto the same top pitch)."""
+    has_notes = any(
+        e.kind == "note"
+        for pg in pages for m in pg.measures for e in m.voices.get(src_voice, [])
+    )
+    if not has_notes:
+        raise ValueError(f"melody: voice '{src_voice}' has no notes in this movement")
     out: list[Page] = []
     # Flatten to check cross-measure top-pitch continuity for ties
     all_s: list[list[Event]] = []
@@ -818,12 +824,12 @@ def compile_movement(work: Path, movement: int, out: Path | None = None, force: 
         raise SystemExit(f"no .cht page for movement {movement} in {work / 'src'}")
     shared = movement_divisi(work, movement)
     pages = arrange(pages, shared)
-    mel = movement_melody(work, movement)
-    if mel:
-        pages = extract_melody(pages, mel)
     order = movement_order(work, movement)
     if order:
         pages = unroll(pages, order)
+    mel = movement_melody(work, movement)
+    if mel:
+        pages = extract_melody(pages, mel)
     sc = build(pages, Options(parts=sung_voices(pages), title=f"Movement {movement}", shared=tuple(shared.values())))
     out = out or work / f"mvt{movement}.musicxml"
     out.write_text(to_musicxml(sc), encoding="utf-8")

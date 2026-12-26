@@ -4277,7 +4277,7 @@ button.lane-voice > svg:last-child {
   }
 }
 
-/* Phone held sideways (short viewport): open downwards, never clip bottom or right in Les deux */
+/* Phone held sideways (short viewport): open downwards, compact 3-col grid + sticky header */
 @media (orientation: landscape) and (max-height: 500px), (orientation: landscape) and (max-height: 760px) and (hover: none) {
   .tr-pick {
     position: static;
@@ -4285,10 +4285,25 @@ button.lane-voice > svg:last-child {
   .tr-pop {
     left: 0;
     right: 0;
-    width: min(360px, 100%);
+    width: min(560px, calc(100vw - 16px));
     bottom: auto;
     top: calc(100% + 4px);
     max-height: calc(100dvh - 156px - var(--safe-top) - var(--safe-bottom));
+  }
+  .tr-head {
+    position: sticky;
+    top: -12px;
+    background: var(--chrome-2);
+    z-index: 2;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    margin-top: -4px;
+  }
+  .tr-choices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tr-choice span {
+    display: none;
   }
 }
 

@@ -67,25 +67,25 @@ export const INSTRUMENT_PROFILES: readonly InstrumentProfile[] = [
     id: 'sax-eb',
     label: ttKey('Saxophone Alto Mi♭'),
     shortLabel: ttKey('Saxo Mi♭'),
-    hint: ttKey('+sixte maj. · clé de Sol · Ré♭2–La♭4'),
+    hint: ttKey('+sixte maj. · clé de Sol · Si♭2–Fa5'),
     semitones: 9,
     diatonicSteps: 5,
     fifthsDelta: 3,
     clef: { sign: 'G', line: 2 },
-    // Standard Eb alto saxophone written range: Db3 (49) to Ab5 (80); comfortable Eb3 (51) to F5 (77)
-    range: { min: 49, max: 80, comfortMin: 51, comfortMax: 77 },
+    // Standard Eb alto saxophone written range: Bb3 (58) to F6 (89); comfortable C4 (60) to C6 (84)
+    range: { min: 58, max: 89, comfortMin: 60, comfortMax: 84 },
   },
   {
     id: 'horn-f',
     label: ttKey('Cor en Fa'),
     shortLabel: ttKey('Cor Fa'),
-    hint: ttKey('+quinte · clé de Sol · Fa1–Do4'),
+    hint: ttKey('+quinte · clé de Sol · Fa♯1–Do5'),
     semitones: 7,
     diatonicSteps: 4,
     fifthsDelta: 1,
     clef: { sign: 'G', line: 2 },
-    // Standard F horn written range: F2 (41) to C5 (72); comfortable C3 (48) to G4 (67)
-    range: { min: 41, max: 72, comfortMin: 48, comfortMax: 67 },
+    // Standard F horn written range: F#2 (42) to C6 (84); comfortable G3 (55) to G5 (79)
+    range: { min: 42, max: 84, comfortMin: 55, comfortMax: 79 },
   },
   {
     id: 'bass-c',
@@ -148,14 +148,32 @@ export function netFifthsDelta(cfg: TranscribeConfig): number {
   return dst.fifthsDelta - src.fifthsDelta;
 }
 
-/** Transposed key signature fifths, wrapped to [-6..+6] when transposing (unchanged if shift = 0). */
-export function transposedFifths(origFifths: number, cfg: TranscribeConfig): number {
+/** Choose one consistent fifths shift (`delta`, `delta - 12`, or `delta + 12`) across all
+ *  measures of a movement, minimizing the largest |fifths| so the Verovio staff and the header
+ *  key signature always agree even across mid-score key changes. Returns 0 when fifthsDelta === 0. */
+export function movementFifthsShift(cfg: TranscribeConfig, allFifths: readonly number[] | number = 0): number {
   const delta = netFifthsDelta(cfg);
-  if (delta === 0) return origFifths;
-  let f = origFifths + delta;
-  while (f > 6) f -= 12;
-  while (f < -6) f += 12;
-  return f;
+  if (delta === 0) return 0;
+  const list = typeof allFifths === 'number' ? [allFifths] : allFifths.length ? allFifths : [0];
+  const unique = [...new Set(list)];
+  let best = delta;
+  let bestScore = Infinity;
+  for (const cand of [delta, delta - 12, delta + 12]) {
+    const worst = Math.max(...unique.map((f) => Math.abs(f + cand)));
+    // Prefer the canonical shift `delta` when it already stays within [-6..+6]
+    const score = worst * 100 + (cand === delta ? 0 : 1);
+    if (score < bestScore) {
+      bestScore = score;
+      best = cand;
+    }
+  }
+  return best;
+}
+
+/** Transposed key signature fifths using the movement-wide enharmonic shift (unchanged if shift = 0). */
+export function transposedFifths(origFifths: number, cfg: TranscribeConfig, allFifths?: readonly number[]): number {
+  const shift = movementFifthsShift(cfg, allFifths ?? origFifths);
+  return origFifths + shift;
 }
 
 // Major / perfect semitone distances within one octave for diatonic steps 0..6 (1st..7th)
@@ -163,19 +181,19 @@ const BASE_SEMI = [0, 2, 4, 5, 7, 9, 11];
 const IS_PERFECT = [true, false, false, true, true, false, false];
 
 /** Exact Verovio `transpose` interval string (e.g. "+M2", "-M2", "+d3", "+M9", "-m7", "+P8"),
- *  or "" when no pitch transposition is needed. When `origFifths` is provided and the resulting
- *  key signature would exceed ±6 fifths (e.g. B major -> C# major), uses the enharmonic spelling
- *  (e.g. "+d3" -> Db major) so Verovio's staff and the header key signature always agree. */
-export function verovioTransposeInterval(cfg: TranscribeConfig, origFifths = 0): string {
+ *  or "" when no pitch transposition is needed. Uses the movement-wide enharmonic shift so
+ *  Verovio's staff and the header key signature always agree across key changes. */
+export function verovioTransposeInterval(cfg: TranscribeConfig, origFifths: number | readonly number[] = 0): string {
   const src = instrumentProfile(cfg.source);
   const dst = instrumentProfile(cfg.target);
   const deltaSemi = dst.semitones - src.semitones + cfg.octave * 12;
   let deltaDiatonic = dst.diatonicSteps - src.diatonicSteps + cfg.octave * 7;
   if (deltaSemi === 0 && deltaDiatonic === 0) return '';
 
-  const rawFifths = origFifths + (dst.fifthsDelta - src.fifthsDelta);
-  if (rawFifths > 6) deltaDiatonic += 1;
-  else if (rawFifths < -6) deltaDiatonic -= 1;
+  const rawDelta = dst.fifthsDelta - src.fifthsDelta;
+  const chosenShift = movementFifthsShift(cfg, origFifths);
+  if (chosenShift < rawDelta) deltaDiatonic += 1;
+  else if (chosenShift > rawDelta) deltaDiatonic -= 1;
 
   const sign = deltaSemi >= 0 ? '+' : '-';
   const s = Math.abs(deltaSemi);

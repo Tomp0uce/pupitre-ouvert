@@ -303,14 +303,18 @@ def find_barlines(ink: np.ndarray, sysm: System, strict: np.ndarray | None = Non
         sysm.start_x = x0
     # ignore anything inside the clef/key/opening-repeat area right after the opening line
     bars = [c for c in centers if c - sysm.start_x > 10.5 * sp]
+    skipped_open = [c for c in centers if 3 * sp < c - sysm.start_x <= 10.5 * sp]
     # the system always ends with a barline at the end of its staff lines
     # (ignore cautionary time signatures / clefs occupying <= 5.5 spaces past the final barline)
+    skipped_end: list[int] = []
     if not bars or x1 - bars[-1] > 5.5 * sp:
         bars.append(x1)
+    elif x1 - bars[-1] > 2 * sp:
+        skipped_end.append(x1)
     sysm.barlines = bars
     # what may be a barline too, best first: used when the count of the page says some are missing
     sysm.weak = [x for _, x in sorted(doubt, reverse=True)
-                 if x - sysm.start_x > 3 * sp and all(abs(x - b) >= 3 * sp for b in bars)]
+                 if x - sysm.start_x > 3 * sp and all(abs(x - b) >= 3 * sp for b in bars)] + skipped_open + skipped_end
     # piano grand staff = last two staves joined by most barlines
     if len(st) >= 2:
         a, b = st[-2], st[-1]

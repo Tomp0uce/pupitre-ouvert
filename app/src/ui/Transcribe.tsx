@@ -27,11 +27,11 @@ export function TranscribePicker() {
   const wasOpen = useRef(false);
   useDismiss(open, box, () => setOpen(false));
 
-  // Move focus into the dialog on open and restore it to the trigger button on close.
+  // Move focus into the dialog on open (selected instrument first) and restore to trigger on close.
   useEffect(() => {
     if (open) {
       wasOpen.current = true;
-      popRef.current?.querySelector<HTMLElement>('button[aria-checked="true"], button, select')?.focus();
+      (popRef.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]') ?? popRef.current?.querySelector<HTMLElement>('button'))?.focus();
     } else if (wasOpen.current) {
       wasOpen.current = false;
       trigger.current?.focus();
@@ -89,7 +89,7 @@ export function TranscribePicker() {
         onClick={() => setOpen((o) => !o)}
       >
         <span class="tr-clef" aria-hidden="true">
-          <ClefGlyph clef={TREBLE_CLEF} px={13} />
+          <ClefGlyph clef={target.clef ? { m: 0, sign: target.clef.sign, line: target.clef.line } : TREBLE_CLEF} px={13} />
         </span>
         <span class="tr-lbl">{pillLabel}</span>
         {octBadge && <span class="tr-oct-tag">{octBadge}</span>}
@@ -142,6 +142,7 @@ export function TranscribePicker() {
                   key={inst.id}
                   role="radio"
                   aria-checked={cfg.target === inst.id}
+                  tabIndex={cfg.target === inst.id ? 0 : -1}
                   class={`tr-choice ${cfg.target === inst.id ? 'on' : ''}`}
                   onClick={() => setTranscribe({ target: inst.id })}
                 >

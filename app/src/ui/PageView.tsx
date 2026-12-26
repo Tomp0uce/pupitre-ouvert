@@ -1048,8 +1048,8 @@ function EngravedPages() {
     const run = async () => {
       let mei = await w.getFile(mv.mei);
       const active = isTranscribeActive(tr);
-      const origFifths = mv.measures[0] ? fifthsOf(mv.measures[0]) : 0;
-      const trInterval = verovioTransposeInterval(tr, origFifths);
+      const allFifths = mv.measures.map(fifthsOf);
+      const trInterval = verovioTransposeInterval(tr, allFifths);
       const trClef = targetClefOf(tr);
       if (active) {
         const staves = mv.parts.find((p) => p.id === me)?.staves ?? [];

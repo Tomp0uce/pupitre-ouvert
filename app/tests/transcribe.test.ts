@@ -111,5 +111,25 @@ describe('audioMidiShift', () => {
     expect(verovioTransposeInterval(cfg({ target: 'bass-c' }))).toBe('');
     expect(verovioTransposeInterval(cfg({ source: 'sax-eb', target: 'clarinet-bb' }))).toBe('-P5');
     expect(verovioTransposeInterval(cfg({ source: 'clarinet-bb', target: 'horn-f' }))).toBe('+P4');
+    // Written range check: concert C4-C5 on Eb alto sax -> written A4-A5 (0 out, suggest 0)
+    const saxRange = analyzeRange(
+      [
+        { id: 'a', part: 'S', m: 0, t: 0, d: 500, midi: 60 },
+        { id: 'b', part: 'S', m: 0, t: 500, d: 500, midi: 72 },
+      ],
+      'S',
+      cfg({ target: 'sax-eb' }),
+    );
+    expect(saxRange.outLow).toBe(0);
+    expect(saxRange.outHigh).toBe(0);
+    expect(saxRange.suggestedOctave).toBe(0);
+    // Movement-wide enharmonic consistency across key change (C -> E on Eb sax: +3 -> 3 and 7 vs -9 -> -9 and -5)
+    const modFifths = [0, 4];
+    expect(transposedFifths(0, cfg({ target: 'sax-eb' }), modFifths)).toBe(3);
+    expect(transposedFifths(4, cfg({ target: 'sax-eb' }), modFifths)).toBe(7);
+    expect(verovioTransposeInterval(cfg({ target: 'sax-eb' }), modFifths)).toBe('+M6');
+    // Octave-only shift in C# major (7#) does not enharmonically respell the staff
+    expect(verovioTransposeInterval(cfg({ octave: 1 }), 7)).toBe('+P8');
+    expect(transposedFifths(7, cfg({ octave: 1 }))).toBe(7);
   });
 });

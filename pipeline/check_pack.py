@@ -141,7 +141,7 @@ def check(files: dict[str, bytes]) -> tuple[list[str], list[str], list[str]]:
                     err(f"{at}: two parts have the id {p['id']!r}")
                 parts[p["id"]] = p["kind"]
             if parts and "voice" not in parts.values():
-                info.append(f"{at}: instruments only (no part of kind 'voice'): the app follows the first part")
+                warn(f"{at}: no part of kind 'voice' (instruments only): the app follows the first part")
 
         measures = mv.get("measures") if isinstance(mv.get("measures"), list) else []
         ok_measures = bool(measures) and all(
