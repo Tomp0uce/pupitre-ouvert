@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { FIXTURES } from './setup';
 
 const IMPORT = '__import__';
-const KYRIE = 'Franz Schubert — Messe en sol — Kyrie';
+const KYRIE = 'Messe en sol — Kyrie — Franz Schubert';
 const NS = 'pupitre-ouvert';
 const lane = (page: Page) => expect(page.locator('.lane-svg > svg')).toBeAttached({ timeout: 20000 });
 const laneLeft = (page: Page) => page.locator('.lane-svg').evaluate((e) => e.getBoundingClientRect().left);
@@ -20,6 +20,11 @@ const start = async (page: Page) => {
 const prefs = (page: Page) => page.evaluate((ns) => JSON.parse(localStorage.getItem(ns) ?? '{}'), NS);
 
 async function ready(page: Page, work?: string) {
+  await page.addInitScript((ns) => {
+    if (!localStorage.getItem(ns)) {
+      localStorage.setItem(ns, JSON.stringify({ hidden: [], firstShown: 'creep', work: 'bruckner-locus-iste', mv: 'mvt1' }));
+    }
+  }, NS);
   await page.goto('/');
   await lane(page);
   if (work) {
