@@ -3,6 +3,8 @@ id: he-sleeps
 title: "He Sleeps (Pretty Woman)"
 composer: "James Newton Howard"
 staves: [PR, PL]
-defaultPart: P
+defaultPart: S
+parts:
+  Mélodie: {id: S, name: "Mélodie", kind: voice}
 movements:
   - {file: mvt1.musicxml, id: mvt1, title: "He Sleeps (Love Theme)"}
