@@ -52,7 +52,7 @@ PL  | g3:4. f3:4. eb3:4.~ eb3:4 f3:8
 
 system 4
 meta time=6/8
-m 15 ending=1
+m 15
 S   | bb4:4 bb4:8 c5:8 bb4:8 a4:8
 S.en| keep me hang- _ ing
 PR  | bb4:4 bb4:8 c5:8 bb4:8 a4:8
@@ -60,13 +60,13 @@ PR2 | <d4 g4>:4. <c4 f4>:4.
 PL  | g3:4. f3:4.
 
 meta time=12/8
-m 16 ending=1 repeat=end
+m 16
 S   | g4:2. r:2.
 S.en| on.
 PR  | <bb3 eb4 g4>:1.
 PL  | eb3:2.~ eb3:4.~ eb3:8 d3:8 c3:8
 
-m 17 ending=2
+m 17
 S   | bb4:4 bb4:8 c5:8 bb4:8 a4:8 g4:2.
 S.en| keep me hang- _ ing on.
 PR  | bb4:4 bb4:8 c5:8 bb4:8 a4:8 g4:2.

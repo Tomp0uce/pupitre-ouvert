@@ -5,6 +5,12 @@ composer: "Radiohead"
 staves: [S, PR, PL]
 defaultPart: S
 movements:
-  - {file: mvt1.musicxml, id: mvt1, title: "Creep"}
+  - file: mvt1.musicxml
+    id: mvt1
+    title: "Creep"
+    order:
+      - {measures: 1-32, label: "1re fois"}
+      - {measures: 9-30, label: "2e fois"}
+      - {measures: 33-67, label: "Suite et fin"}
 lyrics:
   1: {id: en, label: "English", lang: en}

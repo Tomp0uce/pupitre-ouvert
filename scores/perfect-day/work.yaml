@@ -5,6 +5,17 @@ composer: "Lou Reed"
 staves: [S, PR, PL]
 defaultPart: S
 movements:
-  - {file: mvt1.musicxml, id: mvt1, title: "Perfect Day"}
+  - file: mvt1.musicxml
+    id: mvt1
+    title: "Perfect Day"
+    order:
+      - {measures: 1-16, label: "1re fois"}
+      - {measures: 3-14, label: "2e fois"}
+      - {measures: 17-22, label: "Coda (1/4)"}
+      - {measures: 21-22, label: "Coda (2/4)"}
+      - {measures: 21-22, label: "Coda (3/4)"}
+      - {measures: 21-22, label: "Coda (4/4)"}
+      - {measures: 23-24, label: "Fin (1/2)"}
+      - {measures: 23-24, label: "Fin (2/2)"}
 lyrics:
   1: {id: en, label: "English", lang: en}

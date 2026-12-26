@@ -70,25 +70,25 @@ PR   | <d3 g3 d4>:4 <d3 g3 d4>:4 <d3 g3 d4>:4 <d3 g3 d4>:4
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
 system 4
-m 31 ending=1
+m 31
 S    | bb4:8 g4:4. r:2
 S.en | here.
 PR   | <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
-m 32 ending=1 repeat=end
-S    | r:4 r:8. c4:16 a4:8 g4:8 f#4:16 f#4:16 g4:8~
+m 32
+S    | r:4 r:8. c4:16 a4:8 g4:8 f#4:16 f#4:16 g4:8
 S.en | I don't care if it hurts,
 PR   | !mp <f3 f4>:1
 PL   | c2:1
 
-m 33 ending=2
+m 33
 S    | bb4:8 g4:4. r:4 r:8 d5:8~ # 2nd ending, tied from m30
-S.en | here, oh,
+S.en | _ here, oh,
 PR   | !cresc <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4 <eb3 g3 eb4>:4
 PL   | c2:4~ c2:8. g1:16 c2:8 c2:4 g1:8
 
-m 34 ending=2
+m 34
 S    | d5:8 c5:8 r:8 c5:16 d5:16~ d5:8 c5:8 r:4
 S.en | _ oh. _ _
 PR   | <f3 f4>:4 <f3 f4>:4 <f3 f4>:4 <f3 f4>:4

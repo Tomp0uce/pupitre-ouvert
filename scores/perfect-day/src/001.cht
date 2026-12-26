@@ -18,7 +18,7 @@ PR2 | s:2. db4:8 bb3:8 f3:8~ f3:4.
 PL  | f2:2. bb2:4.~ bb2:4 bb2:8
 
 system 2
-m 3 repeat=start
+m 3
 S   | r:4. r:8 bb3:8 f4:8 eb4:16 f4:16 eb4:4~ eb4:4.
 S.en| Just a per- fect day
 S.en@2| Just a per- fect day
