@@ -302,9 +302,10 @@ def find_barlines(ink: np.ndarray, sysm: System, strict: np.ndarray | None = Non
     else:
         sysm.start_x = x0
     # ignore anything inside the clef/key/opening-repeat area right after the opening line
-    bars = [c for c in centers if c - sysm.start_x > 9 * sp]
+    bars = [c for c in centers if c - sysm.start_x > 10.5 * sp]
     # the system always ends with a barline at the end of its staff lines
-    if not bars or x1 - bars[-1] > 2 * sp:
+    # (ignore cautionary time signatures / clefs occupying <= 5.5 spaces past the final barline)
+    if not bars or x1 - bars[-1] > 5.5 * sp:
         bars.append(x1)
     sysm.barlines = bars
     # what may be a barline too, best first: used when the count of the page says some are missing

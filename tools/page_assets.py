@@ -127,13 +127,15 @@ def process(args):
         # extend the band to lyrics below / marks above, halfway to the neighbours
         pad_top = 20
         pad_bot = 35
-        sys_out.append({"top": round((top - pad_top) * scale), "bottom": round((bottom + pad_bot) * scale)})
+        y0 = max(0, round((top - pad_top) * scale))
+        y1 = min(small.shape[0], round((bottom + pad_bot) * scale))
+        sys_out.append({"top": y0, "bottom": y1})
         for i in range(want):
             mv = sys_mv[k]
             measures.append({
                 "mv": mv, "n": n, "sys": k,
-                "x0": round(edges[i] * scale), "x1": round(edges[i + 1] * scale),
-                "y0": round((top - pad_top) * scale), "y1": round((bottom + pad_bot) * scale),
+                "x0": max(0, round(edges[i] * scale)), "x1": min(small.shape[1], round(edges[i + 1] * scale)),
+                "y0": y0, "y1": y1,
             })
             n += 1
     return {"page": page, "img": f"p{page:03d}.webp", "w": small.shape[1], "h": small.shape[0],

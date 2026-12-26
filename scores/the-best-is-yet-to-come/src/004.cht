@@ -1,0 +1,97 @@
+page 4
+movement 1
+part S "Voix"
+lyrics en
+meta key=-4 time=4/4 tempo=112
+
+system 1
+m 38
+S    | bb4:8 b4:4 ab4:8 b4:8 bb4:8 ab4:4
+S.en | come the day _ you're
+PR   | bb4:8 b4:4 ab4:8 b4:8 bb4:8 ab4:4
+PR2  | db4:1
+PL   | <eb3 g3>:1
+
+m 39
+S    | ab4:1~
+S.en | mine.
+PR   | ab4:1~
+PL   | c3:8 g3:4 c3:8 gb3:4 c3:8 f3:8~
+PL2  | ab2:1
+
+m 40
+S    | ab4:2 r:2
+PR   | ab4:1
+PL   | f3:8 c3:8 e3:4 c3:8 eb3:4 c3:8
+PL2  | ab2:1
+
+m 41
+S    | ab4:1
+S.en | mine.
+PR   | ab4:1~
+PR2  | r:8 <c4 eb4 g4>:4 <c4 eb4 g4>:8 <c4 eb4 gb4>:4 <c4 eb4 gb4>:4
+PL   | ab2:4 r:4 eb2:4 r:4
+
+system 2
+m 42
+S    | r:8 ab4:8 g4:8 f4:8 ab4:8 g4:8 f4:4
+S.en | Come _ the day _ you're
+PR   | <c4 eb4 f4 ab4>:8 ab4:8 g4:8 f4:8 ab4:8 g4:8 f4:4
+PL   | ab2:8 r:8 r:4 r:2
+
+m 43
+S    | f4:1~
+S.en | mine,
+PR   | f4:1~
+PR2  | r:8 <ab3 c4>:4 <ab3 c4>:8 <ab3 cb4 db4>:4 <ab3 cb4 db4>:4
+PL   | f2:4 r:4 f2:4 r:4
+
+m 44
+S    | f4:8 ab4:8 g4:8 f4:8 ab4:8 g4:8 f4:4
+S.en | I'm gon- na teach you to
+PR   | f4:8 ab4:8 g4:8 f4:8 ab4:8 g4:8 f4:4
+PR2  | <ab3 c4 d4>:2 <cb4 db4>:2
+PL   | f2:4 r:4 f2:4 r:4
+
+system 3
+m 45
+S    | f4:1
+S.en | fly.
+PR   | f4:1~
+PR2  | r:8 <ab3 c4>:4 <ab3 c4>:8 <ab3 cb4 db4>:4 <ab3 cb4 db4>:4
+PL   | f2:4 r:4 f2:4 r:4
+
+m 46
+S    | r:8 cb5:8 bb4:8 ab4:8 cb5:8 bb4:8 ab4:4
+S.en | We've on- ly tast- ed the
+PR   | f4:8 cb5:8 bb4:8 ab4:8 cb5:8 bb4:8 ab4:4
+PR2  | <ab3 cb4 d4>:4 r:4 <db4 g4>:2
+PL   | f2:4 r:4 eb2:2
+
+m 47
+S    | ab4:1~
+S.en | wine,
+PR   | ab4:1~
+PR2  | r:8 <c4 eb4>:4 <c4 eb4>:8 <b3 d4 e4>:4 <b3 d4 e4>:4
+PL   | ab2:4 r:4 ab2:4 r:4
+
+system 4
+m 48
+S    | ab4:8 cb5:8 bb4:8 ab4:8 cb5:8 bb4:8 ab4:4
+S.en | we're gon- na drain the cup
+PR   | ab4:8 cb5:8 bb4:8 ab4:8 cb5:8 bb4:8 ab4:4
+PR2  | <cb4 db4 f4>:2 <b3 d4 e4>:2
+PL   | ab2:4 r:4 ab2:4 r:4
+
+m 49
+S    | ab4:1~
+S.en | dry.
+PR   | ab4:1~
+PR2  | r:8 <c4 eb4>:4 <c4 eb4>:8 <b3 d4 e4>:4 <b3 d4 e4>:4
+PL   | ab2:4 r:4 ab2:4 r:4
+
+m 50
+S    | ab4:2 r:2
+PR   | ab4:1
+PR2  | <bb3 db4 f4>:4 <bb3 db4 f4>:8 <bb3 e4>:8~ <bb3 e4>:2
+PL   | g2:4 r:4 c3:4 r:4

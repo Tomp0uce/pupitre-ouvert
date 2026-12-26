@@ -1,0 +1,92 @@
+page 5
+movement 1
+part S "Voix"
+lyrics en
+meta key=-4 time=4/4 tempo=112
+
+system 1
+m 51
+S    | f4:8 c5:4 f4:8 cb5:4 f4:8 ab4:8~
+S.en | Wait till your charms are ripe
+PR   | f4:8 c5:4 f4:8 cb5:4 f4:8 ab4:8~
+PR2  | c4:1
+PL   | ab3:1
+PL2  | f3:4 r:4 c3:4 r:4
+
+m 52
+S    | ab4:8 f4:8 a4:4 f4:8 ab4:4 f4:8
+S.en | for these arms to sur-
+PR   | ab4:8 f4:8 a4:4 f4:8 ab4:4 f4:8
+PR2  | db4:1
+PL   | cb4:1
+PL2  | f3:4 r:4 db3:4 r:4
+
+m 53
+S    | g4:8 f4:4.~ f4:2~
+S.en | round. _
+PR   | g4:8 f4:4.~ f4:2~
+PR2  | d4:1
+PL   | f3:8 c4:4 f3:8 cb4:4 f3:8 bb3:8~
+
+system 2
+m 54
+S    | f4:2. r:4
+PR   | <db4 f4>:1
+PL   | bb3:8 f3:8 a3:4 f3:8 ab3:4 f3:8
+
+m 55
+S    | f4:8 c5:4 f4:8 cb5:4 f4:8 ab4:8~
+S.en | You think you've flown be- fore,
+PR   | f4:8 c5:4 f4:8 cb5:4 f4:8 ab4:8~
+PR2  | c4:1
+PL   | ab3:1
+PL2  | f3:4 r:4 c3:4 r:4
+
+m 56
+S    | ab4:8 f4:8 a4:4 f4:8 ab4:4 f4:8
+S.en | but you ain't left the
+PR   | ab4:8 f4:8 a4:4 f4:8 ab4:4 f4:8
+PR2  | db4:1
+PL   | cb4:1
+PL2  | f3:4 r:4 db3:4 r:4
+
+system 3
+m 57
+S    | g4:8 f4:4.~ f4:2~
+S.en | ground. _
+PR   | g4:8 f4:4.~ f4:2~
+PR2  | eb4:1
+PL   | f3:8 c4:4 f3:8 cb4:4 f3:8 bb3:8~
+
+m 58
+S    | f4:2. r:4
+PR   | <d4 f4>:1
+PL   | bb3:8 f3:8 a3:4 f3:8 ab3:4 f3:8
+
+m 59
+S    | eb4:8 ab4:4 eb4:8 ab4:4 eb4:4
+S.en | Wait till you're locked in
+PR   | eb4:8 ab4:4 eb4:8 ab4:4 eb4:4
+PR2  | db4:2 c4:2
+PL   | eb2:2 f2:2
+
+system 4
+m 60
+S    | ab4:4 ab4:8 eb4:8~ eb4:2
+S.en | my em- brace,
+PR   | ab4:4 ab4:8 eb4:8~ eb4:2
+PR2  | <bb3 db4>:4. <gb3 c4>:8~ <gb3 c4>:2
+PL   | gb2:4. ab2:8~ ab2:4 c3:4
+
+m 61
+S    | bb4:8 db5:4 bb4:8 db5:4 bb4:8 db5:8~
+S.en | wait till I draw you near.
+PR   | bb4:8 db5:4 bb4:8 db5:4 bb4:8 db5:8~
+PR2  | f4:2 gb4:4. g4:8~
+PL   | db3:2 eb3:4. e3:8~
+
+m 62
+S    | db5:2. r:4
+PR   | db5:1
+PR2  | g4:4. ab4:8~ ab4:2
+PL   | e3:4. f3:8~ f3:4 ab2:4

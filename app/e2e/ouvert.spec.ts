@@ -5,9 +5,11 @@ import { EXAMPLE_ZIP, FIXTURES } from './setup';
 
 const FIRST = 'Creep — Radiohead'; // the work the app opens on
 const SECOND = 'Perfect Day — Lou Reed';
+const THIRD = 'The Best Is Yet to Come — Cy Coleman';
+const FOURTH = 'He Sleeps (Pretty Woman) — James Newton Howard';
 const EXAMPLE = 'Locus iste — Anton Bruckner';
-const EXAMPLES = [FIRST, SECOND]; // the works visible by default (Bruckner & Schubert are hidden by default)
-const ALL_EXAMPLES = [FIRST, SECOND, EXAMPLE, 'Messe en sol — Kyrie — Franz Schubert'];
+const EXAMPLES = [FIRST, SECOND, THIRD, FOURTH]; // the works visible by default (Bruckner & Schubert are hidden by default)
+const ALL_EXAMPLES = [FIRST, SECOND, THIRD, FOURTH, EXAMPLE, 'Messe en sol — Kyrie — Franz Schubert'];
 const IMPORT = '__import__';
 const MANAGE = '__manage__';
 const ACTIONS = ['Ajouter une partition (.zip, MusicXML, MEI)…', 'Gérer mes partitions…']; // what the list of works ends with
@@ -122,19 +124,19 @@ test('a work added stays: there after a reload, replaced by a new version, remov
   // « Mes partitions »: the work on the screen is marked; a work added can be removed, an example hidden
   const panel = await manage(page);
   const rows = panel.locator('.lib-list:not(.lib-hidden) > li');
-  await expect(rows.locator('.lib-work b')).toHaveText(['Creep', 'Perfect Day', 'Deux chorals, corrigés']);
-  await expect(rows.nth(2).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
-  await expect(rows.locator('.lib-act')).toHaveText(['Masquer', 'Masquer', '', 'Retirer']); // (the third: save its archive)
+  await expect(rows.locator('.lib-work b')).toHaveText(['Creep', 'Perfect Day', 'The Best Is Yet to Come', 'He Sleeps (Pretty Woman)', 'Deux chorals, corrigés']);
+  await expect(rows.nth(4).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
+  await expect(rows.locator('.lib-act')).toHaveText(['Masquer', 'Masquer', 'Masquer', 'Masquer', '', 'Retirer']); // (the fifth: save its archive)
   // declined: nothing happens; accepted: the work goes, the first example is on the screen, also after a reload
   await panel.getByRole('button', { name: 'Retirer « Deux chorals, corrigés »' }).click();
   await expect(panel.locator('.lib-ask')).toContainText('Retirer « Deux chorals, corrigés » de cet appareil ?');
   await expect(panel.getByRole('button', { name: 'Annuler' })).toBeFocused();
   await panel.getByRole('button', { name: 'Annuler' }).click();
   await expect(panel.locator('.lib-ask')).toHaveCount(0);
-  await expect(rows).toHaveCount(3);
+  await expect(rows).toHaveCount(5);
   await panel.getByRole('button', { name: 'Retirer « Deux chorals, corrigés »' }).click();
   await panel.locator('.lib-ask').getByRole('button', { name: 'Retirer' }).click();
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveCount(4);
   await expect(rows.nth(0).locator('.lib-work')).toHaveAttribute('aria-current', 'true');
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
@@ -156,7 +158,7 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   await expect(page.locator('.play')).toHaveAttribute('aria-label', 'Lecture');
   // the example on the screen is hidden: the first remaining one (Creep) takes its place, nothing is erased
   await panel.getByRole('button', { name: 'Masquer « Locus iste »' }).click();
-  await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Creep', 'Perfect Day']);
+  await expect(panel.locator('.lib-list:not(.lib-hidden) .lib-work b')).toHaveText(['Creep', 'Perfect Day', 'The Best Is Yet to Come', 'He Sleeps (Pretty Woman)']);
   await expect(panel.locator('.lib-hidden .lib-work b')).toHaveText(['Locus iste', 'Messe en sol — Kyrie']);
   await panel.getByRole('button', { name: 'Fermer' }).click();
   await expect.poll(() => current(page)).toBe(EXAMPLES[0]);
@@ -172,6 +174,8 @@ test('« Mes partitions »: an example is hidden on this device and put back; a 
   panel = await manage(page);
   await panel.getByRole('button', { name: 'Masquer « Creep »' }).click();
   await panel.getByRole('button', { name: 'Masquer « Perfect Day »' }).click();
+  await panel.getByRole('button', { name: 'Masquer « The Best Is Yet to Come »' }).click();
+  await panel.getByRole('button', { name: 'Masquer « He Sleeps (Pretty Woman) »' }).click();
   await expect(panel.locator('.lib-none')).toBeVisible();
   await page.mouse.click(1200, 700); // a press beside the panel closes it
   await expect(panel).toHaveCount(0);

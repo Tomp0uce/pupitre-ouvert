@@ -1,0 +1,83 @@
+page 1
+movement 1
+meta key=1 time=6/4 tempo=80
+
+system 1
+m 1
+PR  | !p <g4 d5>:4 <b4 g5>:4 <a4 d5>:1
+PL  | <g3 d4>:2 <d3 a3>:1
+
+m 2
+PR  | e5:4 d5:4 <f#4 d5>:1
+PR2 | g4:2 s:1
+PL  | <e3 c4>:2 <d3 a3>:1
+
+m 3
+meta time=4/4
+PR  | <g4 d5>:4 <b4 g5>:4 <a4 d5>:4 <g4 b4>:4
+PL  | <g3 d4>:2 <e3 b3>:2
+
+m 4
+meta time=5/4
+PR  | g4:8 d5:8 g5:8 d5:8 a5:8 g5:8 d6:2
+PR2 | <e4 g4~>:2 <d4~ g4~>:2 <d4 g4>:4
+PL  | <c3 g3>:1~ <c3 g3>:4
+PL2 | g3:2 d3:2.
+
+system 2
+m 5
+meta time=4/4
+PR  | e4:4 a4:4 <f#4 b4>:2
+PR2 | c4:2 s:2
+PL  | s:2. b3:4
+PL2 | <a2 e3>:2 <d3 b3>:2
+
+m 6
+PR  | c5:4 b4:4 g4:2
+PR2 | e4:2 d4:4 d4:4
+PL  | c4:4 b3:4 g3:4 d3:4
+PL2 | <a2 e3>:2 b2:2
+
+m 7
+PR  | <c4 e4>:1
+PL  | <c3 e3 g3>:1
+
+m 8
+PR  | <a3 d4>:1
+PL  | g3:2 f#3:2
+PL2 | d3:1
+
+system 3
+m 9
+PR  | !p g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PL  | clef:G g3:4 d4:4 b4:4 d4:4
+
+m 10
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PL  | clef:F e3:4 b3:4 g4:4 b3:4
+
+m 11
+PR  | g5:1
+PL  | c3:4 g3:4 e4:4 g3:4
+
+m 12
+PR  | d5:4. d5:8 a5:8 g5:8 f#5:4
+PL  | d3:4 a3:4 f#4:2
+
+system 4
+m 13
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PL  | clef:G g3:4 d4:4 b4:4 d4:4
+
+m 14
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 g5:8
+PL  | clef:F e3:4 b3:4 g4:4 b3:4
+
+m 15
+PR  | <f#5 d6~>:1
+PL  | b2:4 f#3:4 d4:4 f#3:4
+
+m 16
+PR  | d6:1
+PR2 | e5:2 f#5:2
+PL  | c3:4 g3:4 d3:4 a3:4 clef:G

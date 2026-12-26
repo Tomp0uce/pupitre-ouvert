@@ -1,0 +1,88 @@
+page 3
+movement 1
+part S "Voix"
+lyrics en
+meta key=-4 time=4/4 tempo=112
+
+system 1
+m 26
+S    | f4:4 f4:8 d4:8~ d4:2
+S.en | un- der- way,
+PR   | <c4 f4>:4 f4:8 <b3 d4>:8~ <b3 d4>:2
+PL   | d3:4 r:8 g2:8~ g2:4 b2:4
+
+m 27
+S    | a4:8 c5:4 a4:8 c5:4 a4:8 c5:8~
+S.en | wait till our lips have met,
+PR   | <e4 a4>:8 c5:4 a4:8 <f4 c5>:4 a4:8 c5:8~
+PR2  | s:2. s:8 f#4:8~
+PL   | c3:4 r:4 d3:4 r:8 d#3:8~
+
+m 28
+S    | c5:2. r:4
+PR   | c5:1
+PR2  | f#4:4. g4:8~ g4:2
+PL   | d#3:4. e3:8~ e3:4 g2:4
+
+system 2
+m 29
+S    | d4:8 g4:4 d4:8 g4:4 d4:4
+S.en | wait till you see that
+PR   | <c4 d4>:8 g4:4 d4:8 <b3 g4>:4 d4:4
+PL   | d3:4 r:4 g2:4 r:4
+
+m 30
+S    | f4:4 f4:8 d4:8~ d4:2
+S.en | sun- shine day,
+PR   | <c4 f4>:4 f4:8 <b3 d4>:8~ <b3 d4>:2
+PL   | d3:4 r:8 g2:8~ g2:4 b2:4
+
+m 31
+S    | a4:8 c5:4 a4:8 c5:4 a4:8 c5:8~
+S.en | you ain't seen noth- in' yet!
+PR   | a4:8 c5:4 a4:8 c5:4 a4:8 c5:8~
+PR2  | e4:1
+PL   | c3:1
+
+system 3
+m 32
+S    | c5:2. r:4
+PR   | c5:1
+PR2  | r:8 <db4 g4>:4. <db4 ab4>:4 <db4 bb4>:4
+PL   | r:8 eb2:4. f2:4 g2:4
+
+m 33
+S    | c4:8 g4:4 c4:8 gb4:4 c4:8 f4:8~
+S.en | The best is yet to come
+PR   | c4:8 g4:4 c4:8 gb4:4 c4:8 f4:8~
+PR2  | ab3:1
+PL   | ab2:4 r:4 eb2:4 r:4
+
+m 34
+S    | f4:8 c4:8 e4:4 c4:8 eb4:4 c4:8
+S.en | and, babe, won't it be
+PR   | f4:8 c4:8 e4:4 c4:8 eb4:4 c4:8
+PR2  | ab3:1
+PL   | ab2:4 r:4 eb2:4 r:4
+
+system 4
+m 35
+S    | eb4:8 c4:4.~ c4:2~
+S.en | fine? _
+PR   | eb4:8 c4:4.~ c4:2~
+PR2  | a3:1
+PL   | c3:8 g3:4 c3:8 gb3:4 c3:8 f3:8~
+PL2  | f2:1
+
+m 36
+S    | c4:2. r:4
+PR   | c4:1
+PL   | f3:8 c3:8 e3:4 c3:8 eb3:4 c3:8
+PL2  | f2:1
+
+m 37
+S    | f4:8 c5:4 f4:8 b4:4 f4:8 bb4:8~
+S.en | The best is yet to come,
+PR   | f4:8 c5:4 f4:8 b4:4 f4:8 bb4:8~
+PR2  | d4:2. d4:8 db4:8~
+PL   | <bb2 ab3>:2. <bb2 ab3>:8 <eb3 g3>:8~

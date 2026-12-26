@@ -1,0 +1,96 @@
+page 6
+movement 1
+part S "Voix"
+lyrics en
+meta key=-4 time=4/4 tempo=112
+
+system 1
+m 63
+S   | eb4:8 ab4:4 eb4:8 ab4:4 eb4:4
+S.en| Wait till you see that
+PR  | eb4:8 ab4:4 eb4:8 ab4:4 eb4:4
+PR2 | db4:2 c4:2
+PL  | eb2:2 f2:2
+
+m 64
+S   | ab4:4 ab4:4 eb4:2
+S.en| sun- shine place,
+PR  | ab4:4 ab4:4 eb4:2
+PR2 | <bb3 db4>:2 <gb3 c4>:2
+PL  | gb2:2 ab2:4 c3:4
+
+m 65
+S   | bb4:8 db5:4 bb4:8 db5:4 bb4:8 db5:8~
+S.en| ain't noth- in' like it here!
+PR  | <db4 f4 bb4>:8 db5:4 bb4:8 db5:4 bb4:8 db5:8~
+PL  | db3:8 r:8 r:4 r:2
+
+system 2
+m 66
+S   | db5:1
+PR  | db5:1
+PR2 | r:8 <d4 g#4>:4. <d4 a4>:4 <d4 b4>:4
+PL  | r:8 e2:4. f#2:4 g#2:4
+
+meta key=3
+m 67
+S   | c#4:8 g#4:4 c#4:8 g4:4 c#4:8 f#4:8~
+S.en| The best is yet to come
+PR  | c#4:8 g#4:4 c#4:8 g4:4 c#4:8 f#4:8~
+PR2 | a3:1
+PL  | a2:4 r:4 e2:4 r:4
+
+m 68
+S   | f#4:8 c#4:8 f4:4 c#4:8 e4:4 c#4:8
+S.en| and, babe, won't it be
+PR  | f#4:8 c#4:8 f4:4 c#4:8 e4:4 c#4:8
+PR2 | a3:1
+PL  | a2:4 r:4 e2:4 r:4
+
+system 3
+m 69
+S   | e4:8 c#4:4.~ c#4:2~
+S.en| fine? _
+PR  | e4:8 c#4:4.~ c#4:2~
+PR2 | a#3:1
+PL  | c#3:8 g#3:4 c#3:8 g3:4 c#3:8 f#3:8~
+PL2 | f#2:1
+
+m 70
+S   | c#4:2. r:4
+PR  | c#4:1
+PL  | f#3:8 c#3:8 f3:4 c#3:8 e3:4 c#3:8
+PL2 | f#2:1
+
+m 71
+S   | f#4:8 c#5:4 f#4:8 c5:4 f#4:8 b4:8~
+S.en| The best is yet to come,
+PR  | f#4:8 c#5:4 f#4:8 c5:4 f#4:8 b4:8~
+PR2 | d#4:2. d#4:8 d4:8~
+PL  | <b2 a3>:2. <b2 a3>:8 <e3 g#3>:8~
+
+system 4
+m 72
+S   | b4:8 c5:8 b4:8 a4:8 c5:8 b4:8 a4:4
+S.en| come _ the day _ you're
+PR  | b4:8 c5:8 b4:8 a4:8 c5:8 b4:8 a4:4
+PR2 | d4:1
+PL  | <e3 g#3>:1
+
+m 73
+S   | a4:1~
+S.en| mine.
+PR  | a4:1~
+PL  | c#3:8 g#3:4 c#3:8 g3:4 c#3:8 f#3:8~
+PL2 | a2:1
+
+m 74
+S   | a4:1~
+PR  | a4:1~
+PL  | f#3:8 c#3:8 f3:4 c#3:8 e3:4 c#3:8
+PL2 | a2:1
+
+m 75
+S   | a4:4 r:4 r:2
+PR  | <c#4 a4>:4 r:4 r:2
+PL  | <a2 e3>:4 r:4 r:2

@@ -1,0 +1,16 @@
+# python tools/source.py scores/the-best-is-yet-to-come source.pdf
+id: the-best-is-yet-to-come
+title: "The Best Is Yet to Come"
+composer: "Cy Coleman"
+staves: [S, PR, PL]
+defaultPart: S
+movements:
+  - file: mvt1.musicxml
+    id: mvt1
+    title: "The Best Is Yet to Come"
+    order:
+      - {measures: 1-40, label: "1re fois"}
+      - {measures: 5-38, label: "2e fois"}
+      - {measures: 41-75, label: "Suite et fin"}
+lyrics:
+  1: {id: en, label: "English", lang: en}

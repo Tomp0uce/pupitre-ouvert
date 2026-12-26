@@ -1,0 +1,106 @@
+page 3
+movement 1
+meta key=1 time=4/4 tempo=80
+
+system 1
+
+m 37
+PR  | !p e4:4 d4:8 c4:8 d4:2
+PR2 | <g3 c4>:2 b3:2
+PL  | <c2 g2>:2 <g2 d3>:2
+PL2 | c2:4 g2:4 d3:8 g3:8 d4:4
+
+m 38
+PR  | e4:4 d4:8 c4:8 d4:4~ <d4 d6~>:4
+PR2 | <e3 g3>:2 b3:2
+PL  | c2:2 d3:2
+PL2 | c2:4 g2:4 d3:8 g3:8 d4:4
+
+m 39
+PR  | <e4 d6~>:4 <d4 d6~>:8 <c4 d6~>:8 <d4 d6>:2
+PR2 | <g3 c4>:2 b3:2
+PL  | <c2 g2 c3>:2 <g2 d3 g3>:2
+
+m 40
+meta text="rit."
+PR  | b4:4 !dim a4:8 g4:8 a4:4 e4:4
+PR2 | b3:2 c4:2
+PL  | <e2 b2 g3>:2 <a2 e3 a3>:2
+
+system 2
+
+m 41
+meta time=3/4 tempo=80
+PR  | !p <g3 c4 e4 g4~>:2.
+PL  | <c2 g2 e3>:2.
+
+m 42
+meta time=4/4 text="rit."
+PR  | <g3 g4>:2 <f#3 f#4>:2
+PR2 | <a3 d4>:1
+PL  | r:4 d3:4 a3:2
+PL2 | <d2 a2>:1
+
+m 43
+meta tempo=80
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PR2 | <g4~ b4~>:4 <d4 g4~ b4>:4 <g4~ b4~>:4 <d4 g4 b4>:4
+PL  | <g3 d4>:1
+PL2 | g3:4 s:4 s:2
+
+m 44
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PR2 | g4:2 g4:2
+PL  | <e3 b3>:1
+PL2 | e3:4 b3:4 s:4 b3:4
+
+system 3
+
+m 45
+PR  | <g4 g5>:1
+PR2 | r:2 r:4 !mp c5:8 b4:8
+PL  | <c3 g3 c4>:1
+PL2 | c3:4 g3:4 e4:4 g3:4
+
+m 46
+PR  | a4:4. d5:8 a5:8 g5:8 f#5:4
+PR2 | g4:2 <f#4 a4>:2
+PL  | <d3 a3 d4>:1
+PL2 | d3:4 a3:4 f#4:4 a3:4
+
+m 47
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PR2 | <g4~ b4~ d5~>:4 <d4 g4~ b4 d5~>:4 <g4~ b4~ d5~>:4 <d4 g4 b4 d5>:4
+PL  | <g3 d4>:1
+PL2 | g3:4 s:4 s:2
+
+m 48
+PR  | g5:4. b5:8 c6:8 d5:8 b5:8 d5:8
+PR2 | g4:2 g4:2
+PL  | <e3 b3>:1
+PL2 | e3:4 b3:4 s:4 b3:4
+
+system 4
+
+m 49
+PR  | g5:1
+PR2 | g4:1~
+PL  | <c3 g3 c4>:1
+PL2 | c3:4 g3:4 e4:4 g3:4
+
+m 50
+PR  | d5:4~ <a4 d5>:2.
+PR2 | g4:2 f#4:2
+PL  | <d3 a3 d4>:1
+PL2 | d3:4 a3:4 f#4:2
+
+m 51
+PR  | !p d4:4 b4:4 a4:2
+PL  | g2:1
+PL2 | g2:4 d3:4 a3:2
+
+m 52
+PR  | d4:4 b4:8 g4:8 <e4 a4>:2^
+PR2 | b3:2 c4:2
+PL  | <g2 g3>:1
+PL2 | g3:4 d4:4 d3:2^

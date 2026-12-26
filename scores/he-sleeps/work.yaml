@@ -1,0 +1,8 @@
+# python tools/source.py scores/he-sleeps source.pdf
+id: he-sleeps
+title: "He Sleeps (Pretty Woman)"
+composer: "James Newton Howard"
+staves: [PR, PL]
+defaultPart: P
+movements:
+  - {file: mvt1.musicxml, id: mvt1, title: "He Sleeps (Love Theme)"}

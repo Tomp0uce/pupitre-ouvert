@@ -1,0 +1,91 @@
+page 1
+movement 1
+part S "Voix"
+lyrics en
+meta key=-4 time=4/4 tempo=112 text="Moderately, with a beat"
+
+system 1
+m 1
+S    | R
+PR   | r:8 !mf <g4 ab4 c5>:4. <gb4 ab4 c5>:2
+PL   | ab2:4 r:4 r:2
+
+m 2
+S    | R
+PR   | <f4 ab4 c5>:4. <fb4 ab4 c5>:8~ <fb4 ab4 c5>:4 <eb4 ab4 c5>:4
+PL   | r:2 r:4 r:8 eb2:8
+
+m 3
+S    | R
+PR   | r:8 <g4 ab4 c5>:4. <gb4 ab4 c5>:2
+PL   | ab2:4 r:4 r:2
+
+m 4
+S    | R
+PR   | <f4 ab4 c5>:4. <fb4 ab4 c5>:8~ <fb4 ab4 c5>:4 <eb4 ab4 c5>:4
+PL   | r:2 r:4 r:8 eb2:8
+
+system 2
+m 5
+S    | c4:8 g4:4 c4:8 gb4:4 c4:8 f4:8~
+S.en | Out of the tree of life
+PR   | c4:8 g4:4 c4:8 gb4:4 c4:8 f4:8~
+PR2  | ab3:1
+PL   | ab2:4 r:4 eb2:4 r:4
+
+m 6
+S    | f4:8 c4:8 e4:4 c4:8 eb4:4 c4:8
+S.en | I just picked me a
+PR   | f4:8 c4:8 e4:4 c4:8 eb4:4 c4:8
+PR2  | ab3:1
+PL   | ab2:4 r:4 eb2:4 r:4
+
+m 7
+S    | eb4:8 c4:4.~ c4:2~
+S.en | plum. _
+PR   | eb4:8 c4:4.~ c4:2~
+PL   | c3:8 g3:4 c3:8 gb3:4 c3:8 f3:8~
+PL2  | ab2:1
+
+system 3
+m 8
+S    | c4:2. r:4
+PR   | c4:1
+PL   | f3:8 c3:8 e3:4 c3:8 eb3:4 c3:8
+PL2  | ab2:1
+
+m 9
+S    | c4:8 g4:4 c4:8 gb4:4 c4:8 f4:8~
+S.en | You came a- long and ev-
+PR   | c4:8 g4:4 c4:8 gb4:4 c4:8 f4:8~
+PR2  | ab3:1
+PL   | ab2:4 r:4 eb2:4 r:4
+
+m 10
+S    | f4:8 c4:8 e4:4 c4:8 eb4:4 c4:8
+S.en | 'ry- thing's start- in' to
+PR   | f4:8 c4:8 e4:4 c4:8 eb4:4 c4:8
+PR2  | ab3:1
+PL   | ab2:4 r:4 eb2:4 r:4
+
+system 4
+m 11
+S    | eb4:8 c4:4.~ c4:2~
+S.en | hum. _
+PR   | eb4:8 c4:4.~ c4:2~
+PR2  | a3:1
+PL   | c3:8 g3:4 c3:8 gb3:4 c3:8 f3:8~
+PL2  | f2:1
+
+m 12
+S    | c4:2. r:4
+PR   | c4:1
+PL   | f3:8 c3:8 e3:4 c3:8 eb3:4 c3:8
+PL2  | f2:1
+
+m 13
+S    | bb3:8 eb4:4 bb3:8 eb4:4 bb3:8 eb4:8~
+S.en | Still it's a real good bet
+PR   | bb3:8 eb4:4 bb3:8 eb4:4 bb3:8 eb4:8~
+PR2  | ab3:2 g3:4. ab3:8~
+PL   | bb2:2 eb2:4. bb2:8~
