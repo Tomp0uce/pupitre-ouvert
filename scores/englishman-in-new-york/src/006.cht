@@ -38,8 +38,6 @@ m 49
 # Repeat to Fade; 2nd voice (S2) tacet 1°
 S   | d5:4 r:8 d5:8 c#5:16 b4:8 a4:16~ a4:16 b4:8 b4:16~
 S.en| No mat- ter what they say
-S2  | d5:4 d5:8 d5:16 d5:16~ d5:16 c#5:16 b4:8 r:4
-S2.en| _ I'm an a- li- en,
 PR  | d5:4 r:8 d5:8 c#5:8 b4:8 a4:8 b4:8
 PR2 | r:8 <g4 b4>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
 PL  | e2:4 e2:4 a2:4 a2:4
@@ -47,8 +45,6 @@ PL  | e2:4 e2:4 a2:4 a2:4
 m 50
 S   | b4:2 r:4 a4:16 b4:8 d5:16~
 S.en| be your- self
-S2  | c#5:8 c#5:16 e5:16~ e5:16 e5:8 d5:16~ d5:16 c#5:16 b4:8 a4:8 c#5:8
-S2.en| I'm a le- gal a- li- en, I'm an
 PR  | b4:2 r:4 a4:8 b4:8
 PR2 | r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <d4 f#4>:8~ <d4 f#4>:4
 PL  | b2:4 b2:4 b2:4 b2:8 a2:8
@@ -57,8 +53,6 @@ system 4
 m 51
 S   | d5:4 r:8 d5:8 c#5:16 b4:8 a4:16~ a4:16 b4:8 b4:16~
 S.en| no mat- ter what they say,
-S2  | d5:8. d5:16~ d5:8 d5:8 c#5:8. a4:16~ a4:8 b4:8~
-S2.en| En- glish- man in New York.
 PR  | d5:4 r:8 d5:8 c#5:8 b4:8 a4:8 b4:8
 PR2 | r:8 <g4 b4>:8 r:8 <g4 b4>:8 r:8 <e4 a4>:8 r:8 <c#4 e4>:8
 PL  | e2:4 e2:4 a2:4 a2:4
@@ -67,8 +61,6 @@ m 52
 # Repeat to Fade
 S   | b4:2 r:4 a4:16 b4:8 d5:16
 S.en| be your- self.
-S2  | b4:2 s:4 f#5:4
-S2.en| Oh
 PR  | b4:2 r:4 a4:8 b4:8
 PR2 | r:8 <d4 f#4>:8 r:8 <d4 f#4>:8 r:8 <d4 f#4>:8~ <d4 f#4>:4
 PL  | b2:4 b2:4 b2:8 c#3:8 d3:8 f#2:8
